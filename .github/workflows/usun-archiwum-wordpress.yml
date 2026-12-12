@@ -1,0 +1,27 @@
+name: Jednorazowo – usuń archiwum starego WordPressa
+# Uruchamiany tylko ręcznie. Usuwa wyłącznie folder archiwum-wordpress-2026-12-12.
+# Nie zagląda do innych folderów i niczego innego nie rusza.
+on:
+  workflow_dispatch:
+jobs:
+  usun:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Usuń folder archiwum-wordpress-2026-12-12
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            rm -r archiwum-wordpress-2026-12-12;
+            bye"
+          echo "Sprawdzenie, czy folder zniknął:"
+          if lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "set sftp:auto-confirm yes; cls -d archiwum-wordpress-2026-12-12; bye" 2>/dev/null | grep -q archiwum; then
+            echo "Folder nadal istnieje"; exit 1
+          else
+            echo "Folder archiwum-wordpress-2026-12-12 usunięty."
+          fi
