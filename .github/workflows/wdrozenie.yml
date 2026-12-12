@@ -28,20 +28,21 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: printf "<?php return ['youtube_api_key' => '%s'];\n" "$YT_API_KEY" > www/config.php
-      - name: Wyślij na serwer OVH (FTPS)
+      - name: Wyślij na serwer OVH (SFTP) – tylko folder www/marek, bez kasowania innych plików
         if: env.FTP_SERVER != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./www/
-          server-dir: ./www/marek/
-          exclude: |
-            **/cache/*.json
-            htaccess.txt
-            config.example.php
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror --reverse --verbose --parallel=4 \
+              --exclude-glob 'cache/*.json' --exclude-glob htaccess.txt --exclude-glob config.example.php \
+              www/ www/marek/;
+            bye"
       - name: Brak danych FTP
         if: env.FTP_SERVER == ''
         run: echo "::warning::Strona zbudowana, ale nie wysłana – dodaj sekrety FTP_SERVER, FTP_USERNAME i FTP_PASSWORD."
