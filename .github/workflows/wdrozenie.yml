@@ -37,7 +37,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./www/
-          server-dir: ./www/
+          server-dir: ./www/marek/
           exclude: |
             **/cache/*.json
             htaccess.txt
