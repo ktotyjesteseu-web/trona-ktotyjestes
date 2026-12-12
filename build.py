@@ -9,7 +9,7 @@ DOMAIN = "https://ktotyjestes.eu"
 YT = "https://www.youtube.com/@ktotyjesteseu"
 
 # ---- USTAWIENIA DO UZUPEŁNIENIA ------------------------------------------
-CAL_LINK = ""                             # np. "ktotyjestes/rozmowa-15-min" z Cal.com (puste = przyciski prowadzą do #zapisy)
+CAL_LINK = "ktotyjestes/rozmowa-15-min"                             # np. "ktotyjestes/rozmowa-15-min" z Cal.com (puste = przyciski prowadzą do #zapisy)
 BOOKING_URL = "/jak-pracuje/#zapisy"
 EMAIL = ""                                # np. kontakt@ktotyjestes.eu
 PHONE = "+48 456 759 584"                 # telefon i WhatsApp
