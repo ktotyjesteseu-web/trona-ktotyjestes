@@ -1,0 +1,27 @@
+name: Jednorazowo – przenieś stary WordPress do archiwum
+# Uruchamiany tylko ręcznie. Przenosi (nie kasuje) pliki starego WordPressa
+# z www/marek do folderu archiwum-wordpress-2026-12-12 poza stroną.
+# Baza danych i inne foldery na serwerze nie są ruszane.
+on:
+  workflow_dispatch:
+jobs:
+  archiwum:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Przenieś pliki WordPressa do archiwum
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          A=archiwum-wordpress-2026-12-12
+          CMDS="set sftp:auto-confirm yes; set net:max-retries 3; mkdir -p $A;"
+          for f in wp-admin wp-content wp-includes index.php license.txt readme.html xmlrpc.php \
+                   wp-activate.php wp-blog-header.php wp-comments-post.php wp-config-sample.php wp-config.php \
+                   wp-cron.php wp-links-opml.php wp-load.php wp-login.php wp-mail.php wp-settings.php \
+                   wp-signup.php wp-trackback.php; do
+            CMDS="$CMDS mv www/marek/$f $A/$f;"
+          done
+          CMDS="$CMDS echo '--- www/marek po przeniesieniu ---'; cls -1 www/marek/; echo '--- archiwum ---'; cls -1 $A/; bye"
+          lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "$CMDS"
