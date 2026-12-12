@@ -1,0 +1,47 @@
+name: Wdrożenie strony na OVH
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'   # codziennie ok. 6:17 – odświeża odcinki w kodzie strony
+concurrency: wdrozenie
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz czcionki
+        run: |
+          mkdir -p npm-fonts && cd npm-fonts
+          npm pack @fontsource/anton @fontsource/source-sans-3 --silent
+          for f in *.tgz; do mkdir "${f%.tgz}" && tar xzf "$f" -C "${f%.tgz}" --strip-components=1; done
+      - name: Przygotuj obrazy i czcionki
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 przygotuj.py
+      - name: Zbuduj strony
+        run: python3 build.py
+      - name: Klucz YouTube do config.php
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: printf "<?php return ['youtube_api_key' => '%s'];\n" "$YT_API_KEY" > www/config.php
+      - name: Wyślij na serwer OVH (FTPS)
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./www/
+          server-dir: ./www/
+          exclude: |
+            **/cache/*.json
+            htaccess.txt
+            config.example.php
+      - name: Brak danych FTP
+        if: env.FTP_SERVER == ''
+        run: echo "::warning::Strona zbudowana, ale nie wysłana – dodaj sekrety FTP_SERVER, FTP_USERNAME i FTP_PASSWORD."
