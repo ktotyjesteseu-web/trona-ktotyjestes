@@ -1,0 +1,648 @@
+#!/usr/bin/env python3
+"""Generator statycznej strony ktotyjestes.eu.
+Edytuj treść tutaj, uruchom `python3 build.py`, a gotowe pliki trafią do ./site.
+"""
+import json, os, datetime, html, re
+
+OUT = os.path.join(os.path.dirname(__file__), "www")
+DOMAIN = "https://ktotyjestes.eu"
+YT = "https://www.youtube.com/@ktotyjesteseu"
+
+# ---- USTAWIENIA DO UZUPEŁNIENIA ------------------------------------------
+CAL_LINK = ""                             # np. "ktotyjestes/rozmowa-15-min" z Cal.com (puste = przyciski prowadzą do #zapisy)
+BOOKING_URL = "/jak-pracuje/#zapisy"
+EMAIL = ""                                # np. kontakt@ktotyjestes.eu
+PHONE = "+48 456 759 584"                 # telefon i WhatsApp
+WHATSAPP = "48456759584"                  # numer do linku wa.me (bez plusa i spacji)
+LOGO = "/assets/img/logo-112.png"
+SOCIAL = {
+    "YouTube": YT,
+    "Facebook": "",
+    "Instagram": "",
+    "TikTok": "",
+}
+# --------------------------------------------------------------------------
+
+NAV = [
+    ("/alkohol/", "Alkohol"),
+    ("/benzodiazepiny/", "Leki uspokajające"),
+    ("/depresja/", "Depresja"),
+    ("/dda/", "DDA"),
+    ("/dla-bliskich/", "Dla bliskich"),
+    ("/o-mnie/", "O mnie"),
+]
+
+def yt_search(q):
+    from urllib.parse import quote
+    return f"{YT}/search?query={quote(q)}"
+
+def book(label="Umów bezpłatną rozmowę", cls="btn"):
+    if CAL_LINK:
+        return f'<a class="{cls}" href="https://cal.com/{CAL_LINK}" data-cal-link="{CAL_LINK}" data-cal-config=\'{{"layout":"month_view"}}\'>{label}</a>'
+    return f'<a class="{cls}" href="{BOOKING_URL}">{label}</a>'
+
+CAL_SCRIPT = """<script>(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", {origin:"https://cal.com"});
+Cal("ui", {theme:"dark", cssVarsPerTheme:{dark:{"cal-brand":"#ffc629"}}, hideEventTypeDetails:false});
+</script>"""
+
+def fetch_latest(limit=3):
+    """Pobiera 3 najnowsze odcinki (bez Shorts) z kanału RSS w chwili budowania strony.
+    Na serwerze i tak odświeża je co godzinę skrypt odcinki.php."""
+    import urllib.request, xml.etree.ElementTree as ET
+    url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCNusieepc7t_GyHy7hBfenw"
+    try:
+        data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ktotyjestes.eu"}), timeout=8).read()
+    except Exception:
+        return []
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "m": "http://search.yahoo.com/mrss/"}
+    out = []
+    for e in ET.fromstring(data).findall("a:entry", ns):
+        link = e.find("a:link", ns)
+        if link is not None and "/shorts/" in link.get("href", ""):
+            continue
+        vid = e.findtext("yt:videoId", "", ns)
+        desc = (e.findtext("m:group/m:description", "", ns) or "")
+        out.append({"id": vid, "title": e.findtext("a:title", "", ns), "published": e.findtext("a:published", "", ns), "description": desc})
+        if len(out) >= limit:
+            break
+    return out
+
+MONTHS = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"]
+
+def latest_cards():
+    import re as _re
+    eps = fetch_latest()
+    if not eps:  # brak połączenia przy budowaniu – karty zastępcze, które skrypt zaraz podmieni
+        return "".join(
+            f'<a class="ep ep-wait" href="{YT}/videos" rel="noopener"><div class="thumb"><span class="play">▶</span></div>'
+            f'<div class="body"><h3>Najnowszy odcinek</h3><p>Wczytuję najnowsze odcinki z kanału KTO TY JESTEŚ?…</p></div></a>' for _ in range(3))
+    cards = []
+    for v in eps:
+        d = _re.sub(r"https?://\S+", "", v["description"]).strip()
+        d = (d[:140].rsplit(" ", 1)[0] + "…") if len(d) > 140 else d
+        y, m, dd = v["published"][:10].split("-")
+        cards.append(
+            f'<a class="ep" href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener"><div class="thumb">'
+            f'<img src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>'
+            f'<div class="body"><h3>{html.escape(v["title"])}</h3><p>{html.escape(d)}</p>'
+            f'<time datetime="{v["published"]}">{int(dd)} {MONTHS[int(m)-1]} {y}</time></div></a>')
+    return "".join(cards)
+
+VIDEOS = {
+    "AsCLTkM6bQg": ("Jak przestać CHCIEĆ pić?", "93 tys."),
+    "HJQ9u3gkfZI": ("Pierwszy rok bez alkoholu – co się zmieni?", "48 tys."),
+    "-q_V_2Gs8Mk": ("Odstawić alkohol – i co dalej?", "33 tys."),
+    "8yvXhHhE3lk": ("Dlaczego nie mogę przestać pić? Głód alkoholowy", "10 tys."),
+    "T5L1AtYrNKc": ("Czy jestem alkoholikiem? Diagnoza", "6,6 tys."),
+    "xZNmkZQ0JbM": ("Benzodiazepiny – uzależnienie na receptę", "12 tys."),
+    "9crGaUYsWm4": ("Jak odstawić benzo? Poradnik bez ściemy", "3,5 tys."),
+    "J4l-YFJLg5Y": ("Co pomaga rzucić benzodiazepiny? Moja droga", "7,4 tys."),
+    "-GBQC_PhWtM": ("Jak wygląda depresja i dlaczego warto działać?", "643"),
+    "Ln_epBZff-E": ("Dlaczego wściekasz się o bzdury? Ukryte dno męskiej złości", "312"),
+    "xTRP7-LsJ7w": ("Pokolenie lęku – depresja, fobia społeczna, zagubienie", "418"),
+    "3-bq2lgvuuc": ("Syndrom DDA – dorosłe dziecko alkoholika", "1,6 tys."),
+    "kXcO_l0wW1k": ("Bohater rodziny – rola DDA", "2,1 tys."),
+    "Zm_SEvI_qtc": ("Jaka jest najtrudniejsza rola DDA? Kozioł ofiarny", "2,6 tys."),
+    "7dTnIV9nr0c": ("Współuzależnienie – w nietrzeźwym domu", "2,2 tys."),
+    "fIQm630S2MY": ("Mogę przestać pić, kiedy chcę – próby kontrolowania picia", "3,8 tys."),
+    "MK9YBX7vDrs": ("W świecie iluzji i zaprzeczeń – mechanizmy uzależnień", "5,1 tys."),
+    "F0Sbr1xoqYs": ("Samotny wilk też potrzebuje stada", "1,4 tys."),
+    "9w0wRMKHNgA": ("Zakaz reklamowania alkoholu. Serio?", "392"),
+    "S3PJThI1_3I": ("Najtrudniejszy czas dla uzależnionych: święta i sylwester", "1,8 tys."),
+}
+
+def video_cards(ids):
+    return "".join(
+        f'<a class="ep" href="https://www.youtube.com/watch?v={i}" rel="noopener"><div class="thumb">'
+        f'<img src="https://i.ytimg.com/vi/{i}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>'
+        f'<div class="body"><h3>{html.escape(VIDEOS[i][0])}</h3><time>{VIDEOS[i][1]} wyświetleń</time></div></a>' for i in ids)
+
+def topic_videos(ids, query, label):
+    return f"""<section aria-label="Odcinki na ten temat"><div class="wrap">
+<p class="kicker">Podcast KTO TY JESTEŚ?</p>
+<h2>{label}</h2>
+<div class="eps">{video_cards(ids)}</div>
+<div class="btns"><a class="btn btn-ghost" href="{yt_search(query)}" rel="noopener">Więcej odcinków na YouTube</a></div>
+</div></section>"""
+
+def contact_line():
+    parts = []
+    if EMAIL: parts.append(f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
+    if PHONE: parts.append(f'tel. <a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a>')
+    if WHATSAPP: parts.append(f'<a href="https://wa.me/{WHATSAPP}" rel="noopener">WhatsApp</a>')
+    return " · ".join(parts) if parts else "<em>(tu pojawi się e-mail i telefon)</em>"
+
+def logo_html():
+    if LOGO:
+        return f'<img src="{LOGO}" alt="" width="56" height="56"><span class="logo-text">KTO TY JESTEŚ<span>?</span></span>'
+    return '<span class="logo-text">KTO TY JESTEŚ<span>?</span></span>'
+
+CRISIS_BAR = ('<div class="crisis-bar"><div class="wrap">W kryzysie lub myślach samobójczych dzwoń: '
+              '<a href="tel:112">112</a> · telefon zaufania dla dorosłych <a href="tel:116123">116 123</a></div></div>')
+
+def page(path, title, description, body, schema=None, active=None, noindex=False):
+    canonical = DOMAIN + path
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=page" if href == active else ""}>{label}</a>' for href, label in NAV
+    )
+    social = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL.items() if u)
+    schemas = [SITE_SCHEMA] + (schema or [])
+    ld = "\n".join(
+        f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas
+    )
+    doc = f"""<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(description)}">
+{"<meta name=robots content=noindex>" if noindex else f'<link rel="canonical" href="{canonical}">'}
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="KTO TY JESTEŚ?">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/anton-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/img/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+{ld}
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+{CRISIS_BAR}
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="/" aria-label="KTO TY JESTEŚ? – strona główna">{logo_html()}</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Główne menu">{nav}{book("Bezpłatna rozmowa")}</nav>
+  </div>
+</header>
+<main id="tresc">
+{body}
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/img/logo.png" alt="Logo KTO TY JESTEŚ? – Marek Środziński" width="140" height="140" loading="lazy" style="margin-bottom:1rem">
+        <p>Marek Środziński · wsparcie w wychodzeniu z uzależnień, depresji i kryzysu. Szczecin i online.</p>
+        <p>{contact_line()}</p>
+      </div>
+      <div><h3>Tematy</h3><ul>{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV[:5])}<li><a href="/grupa-wsparcia/">Grupa wsparcia</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h3>Podcast</h3><ul>{social}</ul></div>
+    </div>
+    <p class="legal">Spotkania to wsparcie i psychoedukacja, nie leczenie ani psychoterapia. Nie zastępują pomocy lekarza.
+    Leczenie uzależnień w Polsce jest dostępne bezpłatnie w ramach NFZ.
+    W sytuacji zagrożenia życia dzwoń pod 112. · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · © {datetime.date.today().year} Marek Środziński</p>
+  </div>
+</footer>
+<script src="/assets/main.js" defer></script>
+{CAL_SCRIPT if CAL_LINK else ""}
+</body>
+</html>
+"""
+    target = os.path.join(OUT, path.strip("/"), "index.html") if path != "/404" else os.path.join(OUT, "404.html")
+    if path == "/":
+        target = os.path.join(OUT, "index.html")
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(doc)
+    return path
+
+PERSON = {
+    "@type": "Person",
+    "@id": DOMAIN + "/#marek",
+    "name": "Marek Środziński",
+    "jobTitle": "Terapeuta środowiskowy, twórca podcastu KTO TY JESTEŚ?",
+    "url": DOMAIN + "/o-mnie/",
+    "image": DOMAIN + "/assets/img/marek-portret.jpg",
+    "knowsAbout": ["uzależnienie od alkoholu", "benzodiazepiny", "DDA", "depresja", "trzeźwienie"],
+    "sameAs": [u for u in SOCIAL.values() if u],
+    "telephone": PHONE,
+}
+SITE_SCHEMA = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {"@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/", "name": "KTO TY JESTEŚ?", "inLanguage": "pl-PL", "publisher": {"@id": DOMAIN + "/#marek"}},
+        PERSON,
+        {"@type": "ProfessionalService", "@id": DOMAIN + "/#usluga", "name": "KTO TY JESTEŚ? – Marek Środziński",
+         "url": DOMAIN + "/", "provider": {"@id": DOMAIN + "/#marek"},
+         "areaServed": [{"@type": "City", "name": "Szczecin"}, {"@type": "Country", "name": "Polska"}],
+         "description": "Wsparcie i psychoedukacja dla osób wychodzących z uzależnienia od alkoholu i leków uspokajających, w depresji i kryzysie, oraz dla ich bliskich. Szczecin i online."},
+    ],
+}
+
+def faq_schema(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+def faq_html(items):
+    return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
+
+def crumbs(name):
+    return f'<p class="crumbs"><a href="/">Strona główna</a> › {name}</p>'
+
+def breadcrumb_schema(path, name):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": DOMAIN + "/"},
+        {"@type": "ListItem", "position": 2, "name": name, "item": DOMAIN + path}]}
+
+CTA = f"""<section class="alt"><div class="wrap narrow">
+<h2>Zrób pierwszy krok</h2>
+<p class="lead">Zacznij od bezpłatnej, 15-minutowej rozmowy przez telefon. Opowiadasz w skrócie, co się dzieje, a ja mówię, jak mogę pomóc – albo gdzie lepiej szukać pomocy.</p>
+<div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}<a class="btn btn-ghost" href="/jak-pracuje/">Jak pracuję</a></div>
+</div></section>"""
+
+def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, vids=None):
+    body = f"""<section class="hero"><div class="wrap narrow">
+{crumbs(name)}
+<h1>{h1}</h1>
+<p class="lead">{lead}</p>
+<div class="btns">{book("Bezpłatna rozmowa (15 min)")}<a class="btn btn-ghost" href="{yt_search(yt_query)}" rel="noopener">{yt_label}</a></div>
+</div></section>
+<section class="alt"><div class="wrap narrow article">
+{sections}
+</div></section>
+{topic_videos(vids, yt_query, "Posłuchaj, zanim się zapiszesz") if vids else ""}
+<section class="alt"><div class="wrap narrow">
+<h2>Najczęstsze pytania</h2>
+{faq_html(faq)}
+</div></section>
+{CTA}"""
+    page(path, title, desc, body, [faq_schema(faq), breadcrumb_schema(path, name)], active=path)
+
+# ---------------------------------------------------------------- STRONA GŁÓWNA
+home = f"""<section class="hero"><div class="wrap">
+<p class="kicker">Szczecin i online · Marek Środziński</p>
+<h1>Wyjdź z nałogu.<br><em>Odzyskaj siebie.</em></h1>
+<p class="lead">Pomagam ludziom wyjść z alkoholu i leków uspokajających, przejść przez depresję i kryzys. Wiem, jak to jest, bo sam przez to przeszedłem: od 8 lat jestem trzeźwy, mam za sobą odstawienie benzodiazepin.</p>
+<div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}</div>
+<ul class="trust"><li>8 lat trzeźwości</li><li>Ponad 500 tys. wyświetleń podcastu</li><li>Terapeuta środowiskowy</li><li>Licencjat z psychologii, studia magisterskie z psychologii klinicznej w toku</li></ul>
+</div></section>
+
+<section class="alt" aria-labelledby="problemy"><div class="wrap">
+<p class="kicker">W czym pomagam</p>
+<h2 id="problemy">Z czym przychodzą do mnie ludzie</h2>
+<div class="grid">
+<a class="card" href="/alkohol/"><h3>Alkohol</h3><p>Chcesz przestać pić, a ciągle wracasz. Albo już nie pijesz i nie wiesz, jak przetrwać pierwszy rok.</p><span class="more">Wyjście z alkoholu →</span></a>
+<a class="card" href="/benzodiazepiny/"><h3>Leki uspokajające</h3><p>Benzodiazepiny miały pomóc na chwilę, a zostały na lata. Chcesz je bezpiecznie odstawić.</p><span class="more">Benzodiazepiny →</span></a>
+<a class="card" href="/depresja/"><h3>Depresja i kryzys</h3><p>Nic nie cieszy, złość, zmęczenie, pustka. Facet ma być twardy, więc nikomu nie mówisz.</p><span class="more">Depresja →</span></a>
+<a class="card" href="/dda/"><h3>DDA</h3><p>Dorastałeś w domu, w którym ktoś pił. Dziś trudno ci ufać, odpoczywać i być blisko.</p><span class="more">Dorosłe Dzieci Alkoholików →</span></a>
+<a class="card" href="/dla-bliskich/"><h3>Dla bliskich</h3><p>Pije mąż, syn albo ojciec. Próbowałaś już wszystkiego i nie wiesz, co dalej.</p><span class="more">Pomoc dla rodziny →</span></a>
+<a class="card" href="/grupa-wsparcia/"><h3>Grupa wsparcia</h3><p>Mała grupa mężczyzn w pierwszym roku trzeźwości. Raz w tygodniu, online.</p><span class="more">Grupa wsparcia →</span></a>
+</div></div></section>
+
+<section id="odcinki-sekcja" aria-labelledby="odcinki-h"><div class="wrap">
+<p class="kicker">Podcast KTO TY JESTEŚ? na YouTube</p>
+<h2 id="odcinki-h">Odcinki podcastu</h2>
+<h3 class="eps-title" style="margin-top:1rem">Najnowsze</h3>
+<div class="eps" id="odcinki-nowe" data-typ="nowe" aria-live="polite">
+{latest_cards()}
+</div>
+<h3 class="eps-title">Najczęściej oglądane</h3>
+<div class="eps" id="odcinki-popularne" data-typ="popularne" aria-live="polite">
+{video_cards(["AsCLTkM6bQg","HJQ9u3gkfZI","-q_V_2Gs8Mk"])}
+</div>
+<div class="btns"><a class="btn btn-ghost" href="{YT}?sub_confirmation=1" rel="noopener">Subskrybuj kanał</a></div>
+</div></section>
+
+<section class="alt about-bg" aria-label="Kim jestem"><div class="wrap">
+<div class="narrow">
+<p class="kicker">Kim jestem</p>
+<h2>Nie mówię zza biurka</h2>
+<p>Nazywam się Marek Środziński. Byłem uzależniony od alkoholu, od 8 lat jestem trzeźwy. Przeszedłem też odstawienie benzodiazepin. Wiem, jak wygląda głód, wstyd i pierwszy rok bez picia.</p>
+<p>Do tego doświadczenia dołożyłem wiedzę: jestem certyfikowanym terapeutą środowiskowym, mam szkolenia z pracy z osobami uzależnionymi od alkoholu i z DDA, mam licencjat z psychologii i jestem w trakcie studiów magisterskich z psychologii klinicznej.</p>
+<div class="btns"><a class="btn btn-ghost" href="/o-mnie/">Moja historia i kompetencje</a></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<p class="kicker">Jak zacząć</p>
+<h2>Trzy kroki</h2>
+<ol class="steps">
+<li><h3>Zapisz się</h3><p>Wybierasz termin bezpłatnej, 15-minutowej rozmowy. Potwierdzenie przychodzi od razu na maila.</p></li>
+<li><h3>Porozmawiajmy</h3><p>Dzwonię do ciebie o umówionej godzinie. Mówisz, co się dzieje – bez oceniania i bez gotowych formułek.</p></li>
+<li><h3>Ustalamy plan</h3><p>Spotkania ze mną, grupa, a jeśli trzeba – lekarz albo ośrodek leczenia. Pomogę ci go znaleźć.</p></li>
+</ol>
+<div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}</div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+<div class="crisis"><h2>Jeśli jest naprawdę źle</h2>
+<p>Gdy myślisz o odebraniu sobie życia albo komuś grozi niebezpieczeństwo, nie czekaj na konsultację. Dzwoń pod <a href="tel:112">112</a> albo do telefonu zaufania dla dorosłych <a href="tel:116123">116 123</a>. Przy silnych objawach odstawienia alkoholu lub leków (drgawki, splątanie, omamy) jedź na SOR.</p></div>
+</div></section>
+"""
+page("/", "Pomoc w wyjściu z alkoholu i leków | KTO TY JESTEŚ?",
+     "Wsparcie w wychodzeniu z alkoholu i benzodiazepin, w depresji i kryzysie. Marek Środziński – 8 lat trzeźwości, podcast KTO TY JESTEŚ?. Szczecin i online.",
+     home)
+
+# ---------------------------------------------------------------- ALKOHOL
+topic("/alkohol/", "Alkohol",
+      "Jak przestać pić? Wsparcie – Szczecin i online",
+      "Chcesz przestać pić albo przetrwać pierwszy rok trzeźwości? Wsparcie od kogoś, kto jest trzeźwy od 8 lat. Szczecin i online.",
+      "Jak przestać pić <em style='color:var(--accent);font-style:normal'>i nie wracać</em>",
+      "Obiecujesz sobie, że od poniedziałku. Wytrzymujesz kilka dni, a potem wszystko wraca. Znam to z własnego życia – od 8 lat nie piję. Pomagam przejść tę drogę krok po kroku.",
+      """<h2>Po czym poznać, że picie wymyka się spod kontroli</h2>
+<ul>
+<li>Pijesz więcej albo dłużej, niż planowałeś.</li>
+<li>Próbujesz ograniczyć i nie wychodzi.</li>
+<li>Myślisz o alkoholu, zanim w ogóle zaczniesz pić – to głód alkoholowy.</li>
+<li>Rano drżą ci ręce, pocisz się, nie możesz zasnąć bez alkoholu.</li>
+<li>Bliscy zwracają uwagę, a ty się złościsz albo ukrywasz picie.</li>
+</ul>
+<p>Nie musisz spełniać wszystkich punktów, żeby szukać pomocy. Wystarczy, że picie zaczyna ci przeszkadzać.</p>
+<div class="note"><strong>Bezpieczeństwo:</strong> jeśli pijesz codziennie od dłuższego czasu, nagłe przerwanie może wywołać groźny zespół abstynencyjny. Zanim przestaniesz, porozmawiaj z lekarzem – czasem potrzebny jest detoks pod opieką medyczną.</div>
+<h2>Pierwszy rok trzeźwości</h2>
+<p>Odstawienie alkoholu to dopiero początek. Potem przychodzą emocje, które alkohol przez lata zagłuszał: złość, wstyd, nuda, samotność. Do tego weekendy, święta, wesela i znajomi, którzy dalej piją. To właśnie wtedy najłatwiej wrócić.</p>
+<h2>Jak mogę pomóc</h2>
+<ul>
+<li><strong>Spotkania indywidualne</strong> – ustalamy, co cię pcha do picia i co robić, gdy przychodzi głód.</li>
+<li><strong>Plan na trudne sytuacje</strong> – imprezy, stres w pracy, kłótnie w domu.</li>
+<li><strong><a href="/grupa-wsparcia/">Grupa wsparcia</a></strong> dla mężczyzn w pierwszym roku trzeźwości.</li>
+<li><strong>Pomoc w znalezieniu leczenia</strong> – terapia uzależnień w Polsce jest bezpłatna w ramach NFZ. Moje spotkania mogą ją uzupełniać.</li>
+</ul>""",
+      [("Czy mogę przestać pić sam?", "Część osób przestaje sama, ale większości łatwiej z pomocą: terapii, grupy lub regularnych spotkań. Przy codziennym piciu najpierw porozmawiaj z lekarzem, bo nagłe odstawienie bywa niebezpieczne."),
+       ("Czym różnią się spotkania z Tobą od terapii uzależnień?", "Terapię uzależnień prowadzą certyfikowani specjaliści, w Polsce bezpłatnie w ramach NFZ. Ja oferuję wsparcie i psychoedukację: rozmowę z kimś, kto sam przeszedł tę drogę i ma przygotowanie do pracy z osobami uzależnionymi. Jedno nie wyklucza drugiego."),
+       ("Czy spotkania mogą być online?", "Tak. Spotykamy się online albo stacjonarnie w Szczecinie."),
+       ("Co, jeśli zapiłem po kilku tygodniach trzeźwości?", "Nawrót nie przekreśla tego, co zrobiłeś. Ważne, żeby wrócić jak najszybciej i zrozumieć, co do niego doprowadziło. Na tym też pracujemy.")],
+      "alkohol", "Odcinki o alkoholu", ["AsCLTkM6bQg","8yvXhHhE3lk","T5L1AtYrNKc"])
+
+# ---------------------------------------------------------------- BENZODIAZEPINY
+topic("/benzodiazepiny/", "Leki uspokajające",
+      "Uzależnienie od benzodiazepin – wsparcie przy odstawianiu",
+      "Benzodiazepiny miały pomóc na chwilę, a zostały na lata? Wsparcie przy odstawianiu leków uspokajających, razem z lekarzem. Od kogoś, kto sam przez to przeszedł.",
+      "Benzodiazepiny: <em style='color:var(--accent);font-style:normal'>uzależnienie na receptę</em>",
+      "Lek dostałeś od lekarza, na nerwy albo na sen. Miał być na kilka tygodni, a bierzesz go od lat i boisz się bez niego żyć. Sam przeszedłem odstawienie benzodiazepin. Wiem, jak to wygląda od środka.",
+      """<h2>Jak rozpoznać problem</h2>
+<ul>
+<li>Bierzesz lek dłużej, niż planował lekarz, albo w większych dawkach.</li>
+<li>Ta sama dawka działa coraz słabiej.</li>
+<li>Gdy się spóźnisz z tabletką, pojawia się lęk, bezsenność, drżenie, kołatanie serca.</li>
+<li>Szukasz kolejnych recept u różnych lekarzy.</li>
+<li>Łączysz leki z alkoholem, żeby „lepiej zadziałały”.</li>
+</ul>
+<div class="note"><strong>Najważniejsze:</strong> nie odstawiaj benzodiazepin nagle i na własną rękę. Gwałtowne odstawienie może być groźne dla zdrowia, łącznie z drgawkami. Plan zmniejszania dawki zawsze ustala lekarz – najlepiej psychiatra. Ja nie zmieniam dawek i nie doradzam w sprawie leków.</div>
+<h2>Jak mogę pomóc</h2>
+<p>Odstawianie trwa często tygodnie albo miesiące. Lekarz prowadzi leczenie, a ja pomagam przetrwać to, co dzieje się po drodze:</p>
+<ul>
+<li>lęk, bezsenność i myśli „nie dam rady bez tabletki”,</li>
+<li>sposoby radzenia sobie z napięciem bez leku,</li>
+<li>przygotowanie się do rozmowy z lekarzem i pytania, które warto zadać,</li>
+<li>wsparcie, gdy objawy odstawienia ciągną się dłużej, niż się spodziewałeś.</li>
+</ul>
+<p>Współpracuję z psychiatrą, do którego mogę skierować, jeśli nie masz swojego lekarza.</p>
+<p>Przeczytaj też: <a href="/benzodiazepiny-historia-przeznaczenie-i-problem-nadmiernego-przepisywania-w-polsce/">Benzodiazepiny – historia, przeznaczenie i problem nadmiernego przepisywania w Polsce</a>.</p>""",
+      [("Czy mogę odstawić benzodiazepiny sam, z dnia na dzień?", "Nie. Nagłe odstawienie po dłuższym braniu może być niebezpieczne. Tempo zmniejszania dawki ustala lekarz, a ty możesz mieć wsparcie w tym procesie."),
+       ("Jakie leki należą do benzodiazepin?", "To m.in. alprazolam, lorazepam, klonazepam, diazepam czy bromazepam. Podobnie działają tzw. „zetki”, czyli leki nasenne jak zolpidem i zopiklon. Nazwę substancji znajdziesz na opakowaniu."),
+       ("Czy prowadzisz detoks?", "Nie. Detoks i zmianę dawek prowadzi lekarz. Ja wspieram cię psychicznie przed, w trakcie i po odstawieniu."),
+       ("Czy spotkania mogą być online?", "Tak – osoby odstawiające leki często wolą nie wychodzić z domu. Spotykamy się online z całej Polski albo stacjonarnie w Szczecinie.")],
+      "benzodiazepiny", "Odcinki o benzodiazepinach", ["xZNmkZQ0JbM","9crGaUYsWm4","J4l-YFJLg5Y"])
+
+# ---------------------------------------------------------------- DEPRESJA
+topic("/depresja/", "Depresja",
+      "Depresja u mężczyzn i kryzys – wsparcie Szczecin, online",
+      "Brak sił, złość, pustka, praca ponad siły? Depresja u mężczyzn często nie wygląda jak smutek. Wsparcie w depresji i kryzysie, Szczecin i online.",
+      "Depresja <em style='color:var(--accent);font-style:normal'>nie zawsze wygląda jak smutek</em>",
+      "U mężczyzn depresja często przychodzi jako złość, zmęczenie, uciekanie w pracę albo alkohol. Na zewnątrz wszystko gra, a w środku jest pusto. Nie musisz z tym zostawać sam.",
+      """<h2>Sygnały, których nie warto lekceważyć</h2>
+<ul>
+<li>Od tygodni nic cię nie cieszy, nawet to, co kiedyś lubiłeś.</li>
+<li>Jesteś ciągle zmęczony, źle śpisz albo śpisz za dużo.</li>
+<li>Łatwo wybuchasz, wszystko cię drażni.</li>
+<li>Coraz częściej sięgasz po alkohol albo leki, żeby „odpuścić”.</li>
+<li>Myślisz, że byłoby lepiej, gdyby cię nie było.</li>
+</ul>
+<div class="crisis"><h3>Myśli samobójcze?</h3><p>Nie czekaj. Dzwoń pod <a href="tel:112">112</a> albo do telefonu zaufania dla dorosłych <a href="tel:116123">116 123</a>. Możesz też pojechać na izbę przyjęć szpitala psychiatrycznego – bez skierowania.</p></div>
+<h2>Jak mogę pomóc</h2>
+<ul>
+<li>Rozmowa bez oceniania – co się dzieje i od kiedy.</li>
+<li>Psychoedukacja: czym jest depresja i czemu to nie słabość.</li>
+<li>Pomoc w decyzji o wizycie u psychiatry, gdy potrzebne są leki.</li>
+<li>Regularne spotkania, które pomagają odbudować rytm dnia, relacje i sens.</li>
+</ul>""",
+      [("Czy depresję można przejść bez leków?", "To zależy od nasilenia. O lekach decyduje psychiatra. Rozmowa i wsparcie pomagają w każdym przypadku – także razem z leczeniem."),
+       ("Czym różnisz się od psychiatry?", "Psychiatra jest lekarzem: diagnozuje i przepisuje leki. Ja oferuję wsparcie i psychoedukację. Gdy widzę taką potrzebę, kieruję do lekarza – współpracuję z psychiatrą."),
+       ("Czy depresja i picie mają ze sobą związek?", "Często tak. Alkohol na chwilę przynosi ulgę, ale pogłębia depresję. Dlatego pracuję z obydwoma problemami naraz.")],
+      "depresja", "Odcinki o depresji", ["-GBQC_PhWtM","Ln_epBZff-E","xTRP7-LsJ7w"])
+
+# ---------------------------------------------------------------- DDA
+topic("/dda/", "DDA",
+      "DDA – Dorosłe Dzieci Alkoholików: wsparcie, Szczecin",
+      "Dorastałeś w domu, w którym ktoś pił? Trudno ci ufać, odpoczywać, być blisko? Wsparcie dla DDA – Szczecin i online.",
+      "DDA: <em style='color:var(--accent);font-style:normal'>dom, który zostaje w tobie</em>",
+      "Dzieciństwo w domu z alkoholem uczy czujności, kontroli i milczenia. W dorosłym życiu to, co kiedyś chroniło, zaczyna przeszkadzać – w związku, w pracy, w rodzicielstwie.",
+      """<h2>Co często przeżywają Dorosłe Dzieci Alkoholików</h2>
+<ul>
+<li>Ciągłe napięcie i trudność z odpoczynkiem.</li>
+<li>Potrzeba kontroli i lęk przed chaosem.</li>
+<li>Trudność z zaufaniem i bliskością.</li>
+<li>Poczucie, że musisz być idealny, żeby zasłużyć na akceptację.</li>
+<li>Złość albo odcięcie od emocji.</li>
+<li>Wejście w związek z osobą uzależnioną albo własny problem z alkoholem.</li>
+</ul>
+<p>DDA to nie diagnoza ani etykieta. To nazwa doświadczenia, które łączy wiele osób – i z którym da się pracować.</p>
+<h2>Jak mogę pomóc</h2>
+<ul>
+<li>Zrozumienie, jak dom rodzinny wpływa na twoje dzisiejsze reakcje.</li>
+<li>Nauka rozpoznawania i wyrażania emocji.</li>
+<li>Stawianie granic – także wobec rodziców, którzy dalej piją.</li>
+<li>Wsparcie w byciu ojcem albo matką inaczej, niż było u ciebie.</li>
+</ul>""",
+      [("Czy DDA to choroba?", "Nie. To określenie osób, które dorastały w rodzinie z problemem alkoholowym i odczuwają tego skutki w dorosłym życiu."),
+       ("Czy rodzic musiał pić codziennie?", "Nie. Wystarczy, że alkohol rządził życiem domu: awantury, nieprzewidywalność, wstyd, sekrety."),
+       ("Czy są bezpłatne grupy dla DDA?", "Tak, działają wspólnoty DDA oparte na programie 12 kroków. Możesz z nich korzystać niezależnie od spotkań ze mną.")],
+      "DDA", "Odcinki o DDA", ["3-bq2lgvuuc","kXcO_l0wW1k","Zm_SEvI_qtc"])
+
+# ---------------------------------------------------------------- DLA BLISKICH
+topic("/dla-bliskich/", "Dla bliskich",
+      "Bliski pije – co możesz zrobić? Pomoc dla rodziny",
+      "Pije mąż, syn albo ojciec? Nie da się nikogo zmusić do trzeźwości, ale możesz zadbać o siebie i zwiększyć szansę, że bliski sięgnie po pomoc. Szczecin i online.",
+      "Bliski pije. <em style='color:var(--accent);font-style:normal'>Co możesz zrobić?</em>",
+      "Prośby, groźby, chowanie butelek, wylewanie alkoholu – wszystko już było. Nie da się nikogo zmusić do trzeźwości. Ale możesz przestać kręcić się wokół jego picia i zadbać o siebie. To często pierwszy moment, w którym coś się zmienia.",
+      """<h2>Co zwykle nie działa</h2>
+<ul>
+<li>Kontrolowanie, szukanie butelek, liczenie wypitego.</li>
+<li>Tłumaczenie bliskiego przed innymi i ukrywanie problemu.</li>
+<li>Rozmowy „na poważnie”, gdy jest pod wpływem.</li>
+<li>Branie na siebie jego obowiązków i długów.</li>
+</ul>
+<h2>Co może pomóc</h2>
+<ul>
+<li>Rozmowa na trzeźwo, spokojnie, o faktach i o tym, co czujesz.</li>
+<li>Jasne granice i konsekwencje, których się trzymasz.</li>
+<li>Wsparcie dla ciebie – niezależnie od tego, czy on się leczy.</li>
+<li>Wiedza o tym, gdzie szukać leczenia, gdy bliski będzie gotowy.</li>
+</ul>
+<div class="note"><strong>Przemoc to nie „część nałogu”.</strong> Jeśli w domu jest przemoc, dzwoń pod <a href="tel:112">112</a>. Możesz też zadzwonić na Niebieską Linię lub zgłosić się do ośrodka pomocy społecznej.</div>
+<h2>Jak mogę pomóc</h2>
+<p>Spotykam się z żonami, mężami, rodzicami i dorosłymi dziećmi osób uzależnionych. Byłem po drugiej stronie, więc rozumiem, co przeżywa i osoba pijąca, i jej rodzina.</p>""",
+      [("Czy mogę zmusić męża do leczenia?", "Do leczenia odwykowego można w Polsce zobowiązać decyzją sądu, przez gminną komisję rozwiązywania problemów alkoholowych. To długa droga i nie gwarantuje trzeźwości. Dużo zależy od tego, czy osoba sama zechce zmiany."),
+       ("Czy to moja wina, że on pije?", "Nie. Uzależnienie to choroba. Nie spowodowałaś jej i nie wyleczysz jej za niego."),
+       ("Czy mogę przyjść, jeśli on nie chce?", "Tak. Spotkania są dla ciebie. Często zmiana w zachowaniu rodziny jest pierwszym impulsem dla osoby pijącej.")],
+      "rodzina alkoholika", "Odcinki dla bliskich", ["7dTnIV9nr0c","fIQm630S2MY","MK9YBX7vDrs"])
+
+# ---------------------------------------------------------------- GRUPA
+grupa = f"""<section class="hero"><div class="wrap narrow">
+{crumbs("Grupa wsparcia")}
+<p class="kicker">Online · 8 spotkań · do 8 osób</p>
+<h1>Grupa wsparcia: <em>pierwszy rok trzeźwości</em></h1>
+<p class="lead">Mała grupa facetów, którzy nie piją. Raz w tygodniu, online, zawsze w ten sam wieczór. Prowadzę ja – 8 lat trzeźwości.</p>
+<div class="btns">{book("Zapisz się na rozmowę o grupie")}</div>
+</div></section>
+<section class="alt"><div class="wrap narrow article">
+<h2>Dla kogo</h2>
+<ul><li>Dla mężczyzn, którzy nie piją od co najmniej 30 dni i chcą utrzymać trzeźwość.</li><li>Dla tych po detoksie lub terapii, którzy boją się, „co teraz”.</li><li>Dla tych, którzy nie chcą iść na mityng we własnym mieście, ale potrzebują ludzi, którzy rozumieją.</li></ul>
+<h2>Tematy spotkań</h2>
+<ol><li>Głód i myśli o piciu</li><li>Emocje bez alkoholu</li><li>Żona, dzieci, rodzina</li><li>Praca i stres</li><li>Weekendy, imprezy i święta</li><li>Plan na wypadek nawrotu</li><li>Sens, wartości i wiara – dla chętnych</li><li>Plan na kolejne miesiące</li></ol>
+<h2>Zasady</h2>
+<ul><li>Zamknięta grupa: 6–8 osób przez cały cykl.</li><li>Poufność – co powiedziane w grupie, zostaje w grupie.</li><li>Przed przyjęciem bezpłatna, 15-minutowa rozmowa.</li><li>Cena: 640 zł za 8 spotkań (80 zł za spotkanie), możliwe 2 raty.</li></ul>
+<div class="note">Grupa to wsparcie i psychoedukacja, a nie terapia grupowa. Dobrze łączy się z terapią uzależnień i z mityngami AA. Osoby w ostrym kryzysie albo z objawami odstawienia kieruję najpierw do lekarza.</div>
+</div></section>
+{topic_videos(["HJQ9u3gkfZI","F0Sbr1xoqYs","S3PJThI1_3I"], "trzeźwość", "Odcinki o trzeźwieniu")}
+{CTA}"""
+page("/grupa-wsparcia/", "Grupa wsparcia online: pierwszy rok trzeźwości",
+     "Mała, zamknięta grupa wsparcia online dla mężczyzn w pierwszym roku bez alkoholu. 8 spotkań, prowadzi Marek Środziński – 8 lat trzeźwości.",
+     grupa, [breadcrumb_schema("/grupa-wsparcia/", "Grupa wsparcia")])
+
+# ---------------------------------------------------------------- O MNIE
+omnie = f"""<section class="hero about-bg" style="--about-bg:#0b0b0b"><div class="wrap">
+<div class="narrow">
+{crumbs("O mnie")}
+<h1>Marek <em>Środziński</em></h1>
+<p class="lead">Byłem uzależniony od alkoholu. Od 8 lat jestem trzeźwy. Przeszedłem też odstawienie benzodiazepin. Dziś pomagam innym przejść tę drogę.</p>
+</div>
+</div></section>
+<section class="alt"><div class="wrap narrow article">
+<h2>Moja historia</h2>
+<p>Byłem uzależniony od alkoholu. Od 8 lat nie piję. Przeszedłem też odstawienie benzodiazepin – leków uspokajających, które miały pomagać, a zamieniły się w kolejny nałóg. Wiem, ile kosztuje każdy z tych kroków.</p>
+<p>Z tego doświadczenia narodził się podcast KTO TY JESTEŚ? – ponad 160 odcinków o uzależnieniach, trzeźwieniu, DDA i depresji, czyli o tym, jak żyć, żeby nie zwariować. Po odcinkach coraz częściej piszą do mnie ludzie, którzy szukają pomocy dla siebie albo dla bliskich.</p>
+<p>Dziś łączę własną drogę z wiedzą i pomagam przejść ją innym – bez oceniania i bez lukru.</p>
+<h2>Kompetencje</h2>
+<ul>
+<li>Certyfikat ukończenia szkolenia terapeuty środowiskowego.</li>
+<li>Szkolenia z pracy z osobami uzależnionymi od alkoholu oraz z DDA (Psychodia).</li>
+<li>Licencjat z psychologii.</li>
+<li>W trakcie studiów magisterskich z psychologii klinicznej.</li>
+<li>Twórca podcastu KTO TY JESTEŚ? – ponad 160 odcinków i ponad 500 tys. wyświetleń.</li>
+</ul>
+<h2>Jak pracuję</h2>
+<p>Nie jestem lekarzem ani psychoterapeutą. Oferuję wsparcie i psychoedukację. Gdy ktoś potrzebuje leków, detoksu albo pomocy w kryzysie, kieruję do lekarza – współpracuję z psychiatrą. Swoją pracę konsultuję z superwizorem.</p>
+<p>Jestem chrześcijaninem. Wiara jest dla mnie ważna, ale nikomu jej nie narzucam – pracuję z osobami wierzącymi i niewierzącymi.</p>
+</div></section>
+{CTA}"""
+page("/o-mnie/", "Marek Środziński – 8 lat trzeźwości | KTO TY JESTEŚ?",
+     "Byłem uzależniony od alkoholu, od 8 lat jestem trzeźwy, przeszedłem odstawienie benzodiazepin. Terapeuta środowiskowy, twórca podcastu KTO TY JESTEŚ?.",
+     omnie, [breadcrumb_schema("/o-mnie/", "O mnie")], active="/o-mnie/")
+
+# ---------------------------------------------------------------- JAK PRACUJĘ
+jp_faq = [("Ile trwa spotkanie?", "50 minut."),
+          ("Czy pierwsza rozmowa jest płatna?", "Nie. Pierwsza, 15-minutowa rozmowa telefoniczna jest bezpłatna i do niczego nie zobowiązuje."),
+          ("Jak płacę za spotkania?", "BLIK albo przelew."),
+          ("Co, jeśli muszę odwołać spotkanie?", "Odwołaj najpóźniej 24 godziny wcześniej. [Do uzupełnienia: zasady płatności za późne odwołanie.]"),
+          ("Gdzie odbywają się spotkania stacjonarne?", "W gabinecie w centrum Szczecina. Dokładny adres dostajesz w potwierdzeniu zapisu."),
+          ("Czy wszystko, co powiem, zostaje między nami?", "Tak. Obowiązuje mnie tajemnica. Wyjątkiem jest bezpośrednie zagrożenie życia – wtedy wzywam pomoc.")]
+jp = f"""<section class="hero"><div class="wrap narrow">
+{crumbs("Jak pracuję")}
+<h1>Jak pracuję <em>i jak się zapisać</em></h1>
+<p class="lead">Zaczynamy od bezpłatnej, 15-minutowej rozmowy telefonicznej. Potem spotkania indywidualne stacjonarnie w centrum Szczecina albo online.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+<h2>Jak zacząć</h2>
+<div class="prices">
+<div class="price"><h3>Bezpłatna rozmowa</h3><p class="amount">0 zł · 15 min</p><p>Rozmowa telefoniczna. Opowiadasz w skrócie, co się dzieje, a ja mówię, jak mogę pomóc albo dokąd się zgłosić.</p></div>
+<div class="price"><h3>Spotkania indywidualne</h3><p class="amount">50 min</p><p>Stacjonarnie w centrum Szczecina albo online. Cennik pojawi się tu wkrótce – zapytaj podczas bezpłatnej rozmowy.</p></div>
+<div class="price"><h3>Grupa wsparcia</h3><p class="amount">8 spotkań</p><p>Online, dla mężczyzn w pierwszym roku trzeźwości. <a href="/grupa-wsparcia/">Szczegóły</a></p></div>
+</div></div></section>
+<section id="zapisy"><div class="wrap narrow">
+<h2>Zapisy</h2>
+<p class="lead">Wybierz termin bezpłatnej, 15-minutowej rozmowy. Potwierdzenie i przypomnienie przyjdą na twój e-mail.</p>
+{('<div id="kalendarz" style="width:100%;min-height:620px;overflow:auto;border-radius:14px"></div><script>document.addEventListener("DOMContentLoaded",function(){if(window.Cal){Cal("inline",{elementOrSelector:"#kalendarz",calLink:"'+CAL_LINK+'",config:{layout:"month_view"}});}});</script>') if CAL_LINK else '<p><em>[Tu pojawi się kalendarz zapisów z Cal.com – wystarczy wpisać link w ustawieniach.]</em></p>'}
+<p>Wolisz od razu porozmawiać?</p>
+<div class="btns"><a class="btn" href="tel:{PHONE.replace(' ', '')}">Zadzwoń: {PHONE}</a><a class="btn btn-ghost" href="https://wa.me/{WHATSAPP}" rel="noopener">Napisz na WhatsAppie</a></div>
+<p>Kontakt: {contact_line()}</p>
+<div class="note">Spotkania to wsparcie i psychoedukacja, nie leczenie ani psychoterapia. Leczenie uzależnień jest dostępne bezpłatnie w ramach NFZ – chętnie pomogę znaleźć ośrodek.</div>
+<h2>Najczęstsze pytania</h2>
+{faq_html(jp_faq)}
+</div></section>"""
+page("/jak-pracuje/", "Zapisy i bezpłatna rozmowa | KTO TY JESTEŚ?",
+     "Bezpłatna 15-minutowa rozmowa na start, spotkania indywidualne i grupa wsparcia. Zapisy online, stacjonarnie w Szczecinie albo online.",
+     jp, [faq_schema(jp_faq), breadcrumb_schema("/jak-pracuje/", "Jak pracuję")])
+
+# ---------------------------------------------------------------- PRYWATNOŚĆ
+priv = f"""<section><div class="wrap narrow article">
+{crumbs("Polityka prywatności")}
+<h1>Polityka prywatności</h1>
+<p><em>[Szkic do sprawdzenia przez prawnika.]</em></p>
+<p>Administratorem danych jest Marek Środziński{', ' + EMAIL if EMAIL else ''}. Dane podane przy zapisie (imię, e-mail, telefon) przetwarzam wyłącznie, żeby umówić i przeprowadzić spotkanie oraz wystawić rachunek.</p>
+<p>Zapisy obsługuje serwis Cal.com: podane tam dane służą do potwierdzenia i przypomnienia o rozmowie. Strona nie używa plików cookie do śledzenia ani reklam. Czcionki są ładowane z tego serwera, bez Google Fonts. Przy wyświetlaniu miniatur odcinków twoja przeglądarka łączy się z serwerami YouTube (Google).</p>
+<p>Masz prawo dostępu do swoich danych, ich poprawienia i usunięcia oraz prawo skargi do Prezesa UODO.</p>
+</div></section>"""
+page("/polityka-prywatnosci/", "Polityka prywatności | KTO TY JESTEŚ?", "Polityka prywatności strony ktotyjestes.eu.", priv)
+
+page("/404", "Nie znaleziono strony | KTO TY JESTEŚ?", "Nie ma takiej strony.", noindex=True, body=
+     f"""<section class="hero"><div class="wrap narrow"><h1>Tej strony <em>nie ma</em></h1>
+<p class="lead">Może szukasz jednego z tematów:</p><ul>{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV)}</ul>
+<div class="btns"><a class="btn" href="/">Strona główna</a></div></div></section>""")
+
+# ---------------------------------------------------------------- BLOG
+BLOG = json.load(open(os.path.join(os.path.dirname(__file__), "blog_posts.json"), encoding="utf-8"))
+BLOG.sort(key=lambda x: x["date"], reverse=True)
+
+def pl_date(iso):
+    y, m, d = iso[:10].split("-")
+    return f"{int(d)} {MONTHS[int(m)-1]} {y}"
+
+def video_embed(vid):
+    title = VIDEOS.get(vid, ("Obejrzyj odcinek na YouTube", ""))[0]
+    return (f'<a class="ep" href="https://www.youtube.com/watch?v={vid}" rel="noopener" style="max-width:520px;margin:1.5rem 0">'
+            f'<div class="thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">'
+            f'<span class="play" aria-hidden="true">▶</span></div><div class="body"><h3>{html.escape(title)}</h3><time>Obejrzyj na YouTube</time></div></a>')
+
+for post in BLOG:
+    body_html = re.sub(r"<p>\[\[VIDEO:([\w-]+)\]\]</p>", lambda m: video_embed(m.group(1)), post["html"])
+    path = f"/{post['slug']}/"
+    short = post["title"] if len(post["title"]) <= 60 else post.get("seo_title", post["title"][:57].rsplit(" ", 1)[0] + "…")
+    art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"][:110],
+           "description": post["desc"], "datePublished": post["date"], "dateModified": post["modified"],
+           "author": {"@id": DOMAIN + "/#marek"}, "publisher": {"@id": DOMAIN + "/#marek"},
+           "mainEntityOfPage": DOMAIN + path, "inLanguage": "pl-PL", "image": DOMAIN + "/assets/img/og.jpg"}
+    page(path, f"{short}", post["desc"], f"""<section><div class="wrap narrow article">
+<p class="crumbs"><a href="/">Strona główna</a> › <a href="/blog/">Blog</a></p>
+<h1 style="font-size:clamp(2rem,5vw,3.4rem)">{html.escape(post["title"])}</h1>
+<p class="kicker">Marek Środziński · <time datetime="{post["date"]}">{pl_date(post["date"])}</time></p>
+{body_html}
+</div></section>
+{CTA}""", [art, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": DOMAIN + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": DOMAIN + "/blog/"},
+        {"@type": "ListItem", "position": 3, "name": post["title"], "item": DOMAIN + path}]}])
+
+page("/blog/", "Blog o uzależnieniach i trzeźwieniu | KTO TY JESTEŚ?",
+     "Artykuły o alkoholu, benzodiazepinach, uzależnieniach i zdrowiu psychicznym. Marek Środziński, podcast KTO TY JESTEŚ?.",
+     f"""<section class="hero"><div class="wrap narrow">{crumbs("Blog")}
+<h1>Blog</h1><p class="lead">Artykuły o uzależnieniach, trzeźwieniu i zdrowiu psychicznym.</p></div></section>
+<section class="alt"><div class="wrap"><div class="grid">
+{"".join(f'<a class="card" href="/{p["slug"]}/"><p class="kicker" style="margin-bottom:.6rem">{pl_date(p["date"])}</p><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["desc"])}</p><span class="more">Czytaj →</span></a>' for p in BLOG)}
+</div></div></section>{CTA}""", [breadcrumb_schema("/blog/", "Blog")])
+
+# ---------------------------------------------------------------- PLIKI POMOCNICZE
+paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ["/polityka-prywatnosci/"]
+today = datetime.date.today().isoformat()
+with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for p in paths:
+        f.write(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{today}</lastmod></url>\n")
+    f.write("</urlset>\n")
+with open(os.path.join(OUT, "robots.txt"), "w") as f:
+    f.write(f"User-agent: *\nAllow: /\nDisallow: /cache/\nSitemap: {DOMAIN}/sitemap.xml\n")
+print("Gotowe:", len(paths), "stron")
