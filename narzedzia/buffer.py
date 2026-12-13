@@ -38,6 +38,8 @@ def main():
         print(json.dumps(t, ensure_ascii=False))
         print(json.dumps(gql('query { __type(name: "CreatePostInput") { inputFields { name type { kind ofType { kind name ofType { kind name ofType { name } } } } } } }'), ensure_ascii=False))
         print(json.dumps(gql('query { __type(name: "ShareMode") { enumValues { name } } }')))
+        m = gql('query { __schema { mutationType { fields { name args { name type { name ofType { name } } } } } } }')
+        print("MUTACJE", json.dumps([f["name"] + str([a["name"] for a in f["args"]]) for f in m["__schema"]["mutationType"]["fields"] if "ost" in f["name"]], ensure_ascii=False))
         for e in ("PostTypeFacebook", "PostType"):
             print(e, json.dumps(gql('query($n:String!){ __type(name:$n){ enumValues { name } } }', {"n": e})))
         print("LinkAttachmentInput", json.dumps(gql('query { __type(name: "LinkAttachmentInput") { inputFields { name type { kind name ofType { name } } } } }')))
