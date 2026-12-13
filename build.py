@@ -279,6 +279,7 @@ CTA = f"""<section class="alt"><div class="wrap narrow">
 <h2>Zrób pierwszy krok</h2>
 <p class="lead">Zacznij od bezpłatnej, 15-minutowej rozmowy przez telefon. Opowiadasz w skrócie, co się dzieje, a ja mówię, jak mogę pomóc – albo gdzie lepiej szukać pomocy.</p>
 <div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}<a class="btn btn-ghost" href="/jak-pracuje/">Jak pracuję</a></div>
+<div class="note" style="margin-top:2rem"><strong>Darmowy poradnik „Pierwsze 30 dni bez alkoholu”</strong> z dzienniczkiem głodu alkoholowego – co dzieje się w głowie i w ciele, jak przejść przez głód i co robić, gdy się potkniesz. <a href="/poradnik/">Pobierz poradnik →</a></div>
 </div></section>"""
 
 def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, vids=None):
@@ -543,6 +544,58 @@ page("/grupa-wsparcia/", "Grupa wsparcia online: pierwszy rok trzeźwości",
       "organizer": {"@type": "Person", "name": "Marek Środziński", "url": "https://ktotyjestes.eu/o-mnie/"},
       "offers": {"@type": "Offer", "price": "544", "priceCurrency": "PLN", "url": "https://ktotyjestes.eu/grupa-wsparcia/", "availability": "https://schema.org/InStock"}}])
 
+# ---------------------------------------------------------------- PORADNIK
+poradnik = f"""<section class="hero"><div class="wrap narrow">
+{crumbs("Darmowy poradnik")}
+<p class="kicker">Darmowy poradnik PDF · 12 stron</p>
+<h1>Pierwsze 30 dni <em>bez alkoholu</em></h1>
+<p class="lead">Co dzieje się w głowie i w ciele, gdy przestajesz pić. Jak przejść przez głód alkoholowy krok po kroku. Co zrobić, gdy się potkniesz. W środku <strong>dzienniczek głodu</strong> do wydrukowania, który pokazuje, co naprawdę uruchamia chęć picia.</p>
+</div></section>
+<section class="alt"><div class="wrap narrow">
+<div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start">
+<img src="/grafiki/poradnik-okladka.jpg" alt="Okładka poradnika Pierwsze 30 dni bez alkoholu" width="220" style="border-radius:10px;max-width:220px;flex:none">
+<div style="flex:1;min-width:260px">
+<h2 style="margin-top:0">Co znajdziesz w środku</h2>
+<ul><li>bezpieczeństwo: kiedy nie odstawiać alkoholu samemu i jakie objawy wymagają pomocy lekarza,</li><li>co dzieje się w dniach 1–3, 4–7 i w kolejnych tygodniach, także ze snem,</li><li>czym jest głód alkoholowy i dlaczego mija,</li><li>plan na chwilę głodu w 7 krokach,</li><li>co robić po potknięciu,</li><li>dzienniczek głodu i podsumowanie tygodnia,</li><li>odcinki podcastu z kodami QR.</li></ul>
+</div></div>
+<h2 id="zapis">Pobierz poradnik</h2>
+<form id="zapis-form" class="zapis" novalidate>
+<p><label for="z-email"><strong>Adres e-mail</strong></label><br><input id="z-email" name="email" type="email" autocomplete="email" required style="width:100%;max-width:420px;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"></p>
+<p><label for="z-imie">Imię (nieobowiązkowo)</label><br><input id="z-imie" name="imie" type="text" autocomplete="given-name" maxlength="40" style="width:100%;max-width:420px;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"></p>
+<p style="position:absolute;left:-5000px" aria-hidden="true"><input name="strona" tabindex="-1" autocomplete="off"></p>
+<p><label style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" name="zgoda" value="tak" required style="width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none"> <span>Zgadzam się na przesłanie poradnika na mój e-mail oraz na rzadkie wiadomości od Marka Środzińskiego o nowych materiałach i grupie wsparcia. Zgodę mogę wycofać w każdej chwili. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span></label></p>
+<p><button class="btn" type="submit">Wyślij mi poradnik</button></p>
+<p id="zapis-msg" role="status" aria-live="polite" style="font-weight:700"></p>
+</form>
+<p class="small">Po zapisie dostaniesz maila z linkiem potwierdzającym. Dopiero po kliknięciu w link zapiszę Twój adres i pobierzesz poradnik. Nie wysyłam spamu i nie przekazuję adresów nikomu.</p>
+<div class="note">Poradnik ma charakter psychoedukacyjny i nie zastępuje lekarza ani leczenia uzależnień. W zagrożeniu życia dzwoń pod 112. Telefon zaufania dla dorosłych: 116 123.</div>
+<script>
+document.getElementById("zapis-form").addEventListener("submit", function(e){{
+  e.preventDefault(); var f=this, m=document.getElementById("zapis-msg"), b=f.querySelector("button");
+  if(!f.email.value || f.email.value.indexOf("@")<1){{ m.textContent="Wpisz poprawny adres e-mail."; f.email.focus(); return; }}
+  if(!f.zgoda.checked){{ m.textContent="Zaznacz zgodę, żebym mógł wysłać Ci poradnik."; return; }}
+  b.disabled=true; m.textContent="Wysyłam…";
+  fetch("/zapis.php",{{method:"POST",body:new FormData(f)}}).then(function(r){{return r.json();}}).then(function(d){{
+    m.textContent=d.msg; if(d.ok){{ f.reset(); }} b.disabled=false;
+  }}).catch(function(){{ m.textContent="Coś poszło nie tak. Spróbuj ponownie za chwilę."; b.disabled=false; }});
+}});
+</script>
+</div></section>
+{CTA}"""
+page("/poradnik/", "Darmowy poradnik: Pierwsze 30 dni bez alkoholu",
+     "Darmowy poradnik PDF: co się dzieje po odstawieniu alkoholu, jak przejść przez głód alkoholowy i dzienniczek głodu do wydrukowania.",
+     poradnik, [breadcrumb_schema("/poradnik/", "Darmowy poradnik")], image=DOMAIN + "/grafiki/poradnik-okladka.jpg")
+
+dzieki = f"""<section class="hero"><div class="wrap narrow">
+<p class="kicker">Zapis potwierdzony</p>
+<h1>Dziękuję! <em>Oto Twój poradnik</em></h1>
+<p class="lead">Kliknij przycisk, żeby pobrać „Pierwsze 30 dni bez alkoholu”. Zapisz plik w telefonie albo na komputerze, a strony z dzienniczkiem wydrukuj.</p>
+<div class="btns"><a class="btn" href="/pliki/Pierwsze-30-dni-bez-alkoholu.pdf" download>Pobierz poradnik (PDF)</a></div>
+<p>Jeśli chcesz porozmawiać o tym, co wyjdzie w Twoim dzienniczku, umów się na bezpłatną, 15-minutową rozmowę.</p>
+<div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}</div>
+</div></section>"""
+page("/poradnik/dziekuje/", "Dziękuję – pobierz poradnik", "Pobierz poradnik Pierwsze 30 dni bez alkoholu.", dzieki, noindex=True)
+
 # ---------------------------------------------------------------- O MNIE
 omnie = f"""<section class="hero about-bg" style="--about-bg:#0b0b0b"><div class="wrap">
 <div class="narrow">
@@ -623,6 +676,7 @@ priv = f"""<section><div class="wrap narrow article">
 <ul>
 <li><strong>Zapis na rozmowę:</strong> imię, adres e-mail, numer telefonu i uwagi, które sam(a) wpiszesz. Służą tylko do umówienia rozmowy, potwierdzenia terminu, przypomnienia o nim i kontaktu w tej sprawie. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz podjęcie działań na Twoje żądanie przed spotkaniem (art. 6 ust. 1 lit. b RODO).</li>
 <li><strong>Informacje o zdrowiu:</strong> jeśli w uwagach albo podczas rozmowy opowiesz o swoim zdrowiu, nałogu czy samopoczuciu, przetwarzam je wyłącznie na podstawie Twojej wyraźnej zgody (art. 9 ust. 2 lit. a RODO) i tylko po to, żeby dobrze przygotować się do rozmowy. Nie musisz ich podawać przy zapisie.</li>
+<li><strong>Poradnik i wiadomości e-mail:</strong> adres e-mail (i imię, jeśli je podasz) – żeby wysłać Ci poradnik „Pierwsze 30 dni bez alkoholu” i, rzadko, informacje o nowych materiałach i grupie wsparcia. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Zapis wymaga potwierdzenia kliknięciem w link w mailu. Z listy wypiszesz się jednym kliknięciem w stopce każdej wiadomości albo mailem do mnie.</li>
 <li><strong>Kontakt mailowy, telefoniczny i przez WhatsApp:</strong> dane, które sam(a) mi przekażesz, wykorzystuję tylko do odpowiedzi.</li>
 <li><strong>Ochrona przed roszczeniami:</strong> podstawowe informacje o tym, kiedy i jak się kontaktowaliśmy, mogę przechowywać, żeby w razie sporu wykazać przebieg współpracy. Podstawą jest mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
 <li><strong>Rozliczenia:</strong> jeśli korzystasz z płatnych spotkań, dane potrzebne do rozliczeń przechowuję tak długo, jak wymagają tego przepisy.</li>
@@ -633,11 +687,13 @@ priv = f"""<section><div class="wrap narrow article">
 <ul>
 <li><strong>Cal.com</strong> – system zapisów (dane mogą być przetwarzane w USA – na podstawie decyzji Komisji Europejskiej o odpowiednim stopniu ochrony danych (EU-US Data Privacy Framework) lub standardowych klauzul umownych),</li>
 <li><strong>Google</strong> – kalendarz i poczta, w których zapisują się terminy rozmów (na tych samych zasadach przekazywania danych do USA),</li>
+<li><strong>Brevo</strong> (Sendinblue SAS, Francja) – lista adresów e-mail i wysyłka maili z poradnikiem (dane w Unii Europejskiej),</li>
 <li><strong>OVH</strong> – serwer strony i skrzynka kontakt@ktotyjestes.eu (dane w Unii Europejskiej),</li>
 <li><strong>WhatsApp (Meta)</strong> – tylko jeśli sam(a) napiszesz do mnie przez WhatsApp.</li>
 </ul>
 <h2>Jak długo przechowuję dane</h2>
-<p>Dane z zapisu przechowuję do 12 miesięcy od ostatniego kontaktu, a potem je usuwam – chyba że dłuższe przechowywanie wymagają przepisy (np. rozliczenia) albo poprosisz o usunięcie wcześniej.</p>
+<p>Adres e-mail z zapisu na poradnik przechowuję do czasu, gdy się wypiszesz albo wycofasz zgodę. Informację o tym, kiedy i jak potwierdziłeś zapis, mogę przechowywać dłużej, żeby w razie potrzeby wykazać, że zgoda została udzielona.</p>
+<p>Dane z zapisu na rozmowę przechowuję do 12 miesięcy od ostatniego kontaktu, a potem je usuwam – chyba że dłuższe przechowywanie wymagają przepisy (np. rozliczenia) albo poprosisz o usunięcie wcześniej.</p>
 <h2>Twoje prawa</h2>
 <p>Masz prawo dostępu do swoich danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i przeniesienia, a także prawo sprzeciwu wobec przetwarzania opartego na moim prawnie uzasadnionym interesie. Zgodę możesz wycofać w każdej chwili – wystarczy mail na <a href="mailto:kontakt@ktotyjestes.eu">kontakt@ktotyjestes.eu</a>. Wycofanie zgody nie wpływa na to, co działo się przed nim. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
 <p>Nie podejmuję wobec Ciebie decyzji w sposób zautomatyzowany i nie profiluję Cię. Nie wyznaczyłem inspektora ochrony danych – we wszystkich sprawach pisz bezpośrednio do mnie.</p>
@@ -701,7 +757,7 @@ page("/blog/", "Blog o uzależnieniach i trzeźwieniu | KTO TY JESTEŚ?",
 </div></div></section>{CTA}""", [breadcrumb_schema("/blog/", "Blog")])
 
 # ---------------------------------------------------------------- PLIKI POMOCNICZE
-paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ["/polityka-prywatnosci/"]
+paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ["/polityka-prywatnosci/"]
 today = datetime.date.today().isoformat()
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
