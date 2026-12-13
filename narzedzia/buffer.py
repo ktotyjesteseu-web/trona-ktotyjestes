@@ -36,7 +36,10 @@ def main():
             print(c)
         t = gql('query { __type(name: "CreatePostInput") { inputFields { name type { name kind ofType { name kind } } } } }')
         print(json.dumps(t, ensure_ascii=False))
-        for typ in ("AssetsInput", "ImageAssetInput", "PostAssetsInput"):
+        print(json.dumps(gql('query { __type(name: "CreatePostInput") { inputFields { name type { kind ofType { kind name ofType { kind name ofType { name } } } } } } }'), ensure_ascii=False))
+        print(json.dumps(gql('query { __type(name: "ShareMode") { enumValues { name } } }')))
+        print(json.dumps(gql('query { __type(name: "SchedulingType") { enumValues { name } } }')))
+        for typ in ("AssetInput", "PostInputMetaData", "InstagramPostMetadataInput", "FacebookPostMetadataInput"):
             try:
                 print(typ, json.dumps(gql('query($n:String!){ __type(name:$n){ inputFields { name type { name kind ofType { name } } } } }', {"n": typ}), ensure_ascii=False))
             except Exception as e:
@@ -60,9 +63,12 @@ def main():
             if k not in mapa:
                 print("Brak kanału w Bufferze:", k); continue
             inp = {"text": p["tekst"], "channelId": mapa[k], "schedulingType": "automatic",
-                   "mode": "customScheduled", "dueAt": kiedy.strftime("%Y-%m-%dT%H:%M:%S.000Z")}
+                   "mode": "customScheduled", "dueAt": kiedy.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                   "needsApproval": False, "assets": []}
             if p.get("obraz"):
-                inp["assets"] = {"images": [{"url": p["obraz"]}]}
+                inp["assets"] = [{"image": {"url": p["obraz"]}}]
+            if k == "instagram":
+                inp["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
             q = """mutation($input: CreatePostInput!) { createPost(input: $input) {
                      ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }"""
             try:
