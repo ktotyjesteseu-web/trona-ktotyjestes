@@ -409,7 +409,7 @@ topic("/benzodiazepiny/", "Leki uspokajające",
 <li>Szukasz kolejnych recept u różnych lekarzy.</li>
 <li>Łączysz leki z alkoholem, żeby „lepiej zadziałały”.</li>
 </ul>
-<div class="note"><strong>Najważniejsze:</strong> nie odstawiaj benzodiazepin nagle i na własną rękę. Gwałtowne odstawienie może być groźne dla zdrowia, łącznie z drgawkami. Plan zmniejszania dawki zawsze ustala lekarz – najlepiej psychiatra. Ja nie zmieniam dawek i nie doradzam w sprawie leków.</div>
+<div class="note"><strong>Najważniejsze:</strong> nie odstawiaj benzodiazepin nagle i na własną rękę. Gwałtowne odstawienie może być groźne dla zdrowia, łącznie z drgawkami. Plan zmniejszania dawki zawsze ustala lekarz – najlepiej psychiatra. Ja nie zmieniam dawek i nie wypowiadam się w sprawie leków – to rola lekarza.</div>
 <h2>Jak mogę pomóc</h2>
 <p>Odstawianie trwa często tygodnie albo miesiące. Lekarz prowadzi leczenie, a ja pomagam przetrwać to, co dzieje się po drodze:</p>
 <ul>
