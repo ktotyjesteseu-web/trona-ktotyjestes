@@ -11,15 +11,15 @@ YT = "https://www.youtube.com/@ktotyjesteseu"
 # ---- USTAWIENIA DO UZUPEŁNIENIA ------------------------------------------
 CAL_LINK = "ktotyjestes/rozmowa-15-min"                             # np. "ktotyjestes/rozmowa-15-min" z Cal.com (puste = przyciski prowadzą do #zapisy)
 BOOKING_URL = "/jak-pracuje/#zapisy"
-EMAIL = ""                                # np. kontakt@ktotyjestes.eu
+EMAIL = "kontakt@ktotyjestes.eu"                                # np. kontakt@ktotyjestes.eu
 PHONE = "+48 456 759 584"                 # telefon i WhatsApp
 WHATSAPP = "48456759584"                  # numer do linku wa.me (bez plusa i spacji)
 LOGO = "/assets/img/logo-112.png"
 SOCIAL = {
     "YouTube": YT,
-    "Facebook": "",
-    "Instagram": "",
-    "TikTok": "",
+    "Facebook": "https://www.facebook.com/ktotyjestes.eu",
+    "Instagram": "https://www.instagram.com/ktotyjesteseu",
+    "TikTok": "https://www.tiktok.com/@ktotyjestes.eu",
 }
 # --------------------------------------------------------------------------
 
