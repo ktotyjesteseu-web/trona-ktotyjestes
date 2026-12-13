@@ -350,9 +350,10 @@ home = f"""<section class="hero"><div class="wrap">
 <div style="flex:1;min-width:260px">
 <p class="kicker">Darmowy poradnik PDF</p>
 <h2 id="poradnik-h" style="margin-top:0">Pierwsze 30 dni bez alkoholu</h2>
-<p>Co dzieje się w głowie i w ciele, gdy przestajesz pić, plan na chwilę głodu w 7 krokach i <strong>dzienniczek głodu</strong> do wydrukowania. Wpisz e-mail, a wyślę Ci poradnik.</p>
+<p>Co dzieje się w głowie i w ciele, gdy przestajesz pić. Plan na chwilę głodu w 7 krokach. Co zrobić, gdy się potkniesz. I <strong>dzienniczek głodu</strong> do wydrukowania, który pokaże, co naprawdę uruchamia chęć picia.</p>
+<p>12 stron konkretów, za darmo.</p>
+<div class="btns"><a class="btn" href="/poradnik/">Pobierz darmowy poradnik</a></div>
 </div></div>
-{zapis_form()}
 </div></section>
 <section id="odcinki-sekcja" aria-labelledby="odcinki-h"><div class="wrap">
 <p class="kicker">Podcast KTO TY JESTEŚ? na YouTube</p>
