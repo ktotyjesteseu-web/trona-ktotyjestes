@@ -21,6 +21,13 @@ SOCIAL = {
     "Instagram": "https://www.instagram.com/ktotyjesteseu",
     "TikTok": "https://www.tiktok.com/@ktotyjestes.eu",
 }
+
+ICONS = {
+    "YouTube": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#0b0b0b"/></svg>',
+    "Facebook": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V14h2.8v8z"/></svg>',
+    "Instagram": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    "TikTok": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1c-1.5.1-2.8-.4-4-1.2v6.3c0 3.5-2.6 5.8-5.8 5.8S5 18.7 5 15.3c0-3.6 3-6.2 6.6-5.7v3.3c-1.6-.4-3.3.6-3.3 2.4 0 1.5 1.1 2.5 2.5 2.5 1.6 0 2.6-1.1 2.6-2.8V3z"/></svg>',
+}
 # --------------------------------------------------------------------------
 
 NAV = [
@@ -146,7 +153,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if href == active else ""}>{label}</a>' for href, label in NAV
     )
-    social = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL.items() if u)
+    social = "".join(f'<li><a class="soc" href="{u}" rel="noopener" target="_blank" aria-label="{n} – KTO TY JESTEŚ?" title="{n}">{ICONS.get(n, n)}</a></li>' for n, u in SOCIAL.items() if u)
     schemas = [SITE_SCHEMA] + (schema or [])
     ld = "\n".join(
         f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas
@@ -199,7 +206,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
         <p>{contact_line()}</p>
       </div>
       <div><h3>Tematy</h3><ul>{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV[:5])}<li><a href="/grupa-wsparcia/">Grupa wsparcia</a></li><li><a href="/blog/">Blog</a></li></ul></div>
-      <div><h3>Podcast</h3><ul>{social}</ul></div>
+      <div><h3>Obserwuj</h3><ul class="socials">{social}</ul></div>
     </div>
     <p class="legal">Spotkania to wsparcie i psychoedukacja, nie leczenie ani psychoterapia. Nie zastępują pomocy lekarza.
     Leczenie uzależnień w Polsce jest dostępne bezpłatnie w ramach NFZ.
