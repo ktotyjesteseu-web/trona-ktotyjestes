@@ -605,10 +605,33 @@ page("/jak-pracuje/", "Zapisy i bezpłatna rozmowa | KTO TY JESTEŚ?",
 priv = f"""<section><div class="wrap narrow article">
 {crumbs("Polityka prywatności")}
 <h1>Polityka prywatności</h1>
-<p><em>[Szkic do sprawdzenia przez prawnika.]</em></p>
-<p>Administratorem danych jest Marek Środziński{', ' + EMAIL if EMAIL else ''}. Dane podane przy zapisie (imię, e-mail, telefon) przetwarzam wyłącznie, żeby umówić i przeprowadzić spotkanie oraz wystawić rachunek.</p>
-<p>Zapisy obsługuje serwis Cal.com: podane tam dane służą do potwierdzenia i przypomnienia o rozmowie. Strona nie używa plików cookie do śledzenia ani reklam. Czcionki są ładowane z tego serwera, bez Google Fonts. Przy wyświetlaniu miniatur odcinków twoja przeglądarka łączy się z serwerami YouTube (Google).</p>
-<p>Masz prawo dostępu do swoich danych, ich poprawienia i usunięcia oraz prawo skargi do Prezesa UODO.</p>
+<p>Ostatnia aktualizacja: 13 grudnia 2026 r.</p>
+<h2>Kto przetwarza Twoje dane</h2>
+<p>Administratorem danych jest Marek Środziński, Szczecin. Kontakt w sprawie danych: <a href="mailto:kontakt@ktotyjestes.eu">kontakt@ktotyjestes.eu</a>, tel. <a href="tel:+48456759584">+48 456 759 584</a>.</p>
+<h2>Jakie dane zbieram i po co</h2>
+<ul>
+<li><strong>Zapis na rozmowę:</strong> imię, adres e-mail, numer telefonu i uwagi, które sam(a) wpiszesz. Służą tylko do umówienia rozmowy, potwierdzenia terminu, przypomnienia o nim i kontaktu w tej sprawie. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz podjęcie działań na Twoje żądanie przed spotkaniem (art. 6 ust. 1 lit. b RODO).</li>
+<li><strong>Informacje o zdrowiu:</strong> jeśli w uwagach albo podczas rozmowy opowiesz o swoim zdrowiu, nałogu czy samopoczuciu, przetwarzam je wyłącznie na podstawie Twojej wyraźnej zgody (art. 9 ust. 2 lit. a RODO) i tylko po to, żeby dobrze przygotować się do rozmowy. Nie musisz ich podawać przy zapisie.</li>
+<li><strong>Kontakt mailowy, telefoniczny i przez WhatsApp:</strong> dane, które sam(a) mi przekażesz, wykorzystuję tylko do odpowiedzi.</li>
+<li><strong>Rozliczenia:</strong> jeśli korzystasz z płatnych spotkań, dane potrzebne do rozliczeń przechowuję tak długo, jak wymagają tego przepisy.</li>
+</ul>
+<p>Podanie danych jest dobrowolne, ale bez imienia, e-maila i telefonu nie da się umówić rozmowy.</p>
+<h2>Komu powierzam dane</h2>
+<p>Nie sprzedaję ani nie udostępniam Twoich danych w celach marketingowych. Korzystam z usług firm, które przechowują dane w moim imieniu:</p>
+<ul>
+<li><strong>Cal.com</strong> – system zapisów (dane mogą być przetwarzane w USA na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską),</li>
+<li><strong>Google</strong> – kalendarz i poczta, w których zapisują się terminy rozmów,</li>
+<li><strong>OVH</strong> – serwer strony i skrzynka kontakt@ktotyjestes.eu (dane w Unii Europejskiej),</li>
+<li><strong>WhatsApp (Meta)</strong> – tylko jeśli sam(a) napiszesz do mnie przez WhatsApp.</li>
+</ul>
+<h2>Jak długo przechowuję dane</h2>
+<p>Dane z zapisu przechowuję do 12 miesięcy od ostatniego kontaktu, a potem je usuwam – chyba że dłuższe przechowywanie wymagają przepisy (np. rozliczenia) albo poprosisz o usunięcie wcześniej.</p>
+<h2>Twoje prawa</h2>
+<p>Masz prawo dostępu do swoich danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i przeniesienia. Zgodę możesz wycofać w każdej chwili – wystarczy mail na <a href="mailto:kontakt@ktotyjestes.eu">kontakt@ktotyjestes.eu</a>. Wycofanie zgody nie wpływa na to, co działo się przed nim. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+<h2>Poufność</h2>
+<p>To, co mówisz podczas rozmów, zostaje między nami. Wyjątkiem jest bezpośrednie zagrożenie życia – wtedy wzywam pomoc.</p>
+<h2>Strona i pliki cookie</h2>
+<p>Strona nie używa plików cookie do śledzenia ani reklam. Czcionki są ładowane z tego serwera, bez Google Fonts. Przy wyświetlaniu miniatur odcinków Twoja przeglądarka łączy się z serwerami YouTube (Google). Kalendarz zapisów pochodzi z Cal.com, który może używać niezbędnych plików cookie, żeby rezerwacja działała.</p>
 </div></section>"""
 page("/polityka-prywatnosci/", "Polityka prywatności | KTO TY JESTEŚ?", "Polityka prywatności strony ktotyjestes.eu.", priv)
 
