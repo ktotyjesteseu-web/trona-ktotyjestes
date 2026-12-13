@@ -636,6 +636,7 @@ priv = f"""<section><div class="wrap narrow article">
 <p>To, co mówisz podczas rozmów, zostaje między nami. Wyjątkiem jest bezpośrednie zagrożenie życia – wtedy wzywam pomoc.</p>
 <h2>Strona i pliki cookie</h2>
 <p>Strona nie używa plików cookie do śledzenia ani reklam. Czcionki są ładowane z tego serwera, bez Google Fonts. Przy wyświetlaniu miniatur odcinków Twoja przeglądarka łączy się z serwerami YouTube (Google). Kalendarz zapisów pochodzi z Cal.com, który może używać niezbędnych plików cookie, żeby rezerwacja działała.</p>
+<p><small>© 2026 Marek Środziński. Treść tej polityki prywatności jest chroniona prawem autorskim. Kopiowanie jej w całości lub w części bez mojej zgody jest zabronione.</small></p>
 </div></section>"""
 page("/polityka-prywatnosci/", "Polityka prywatności | KTO TY JESTEŚ?", "Polityka prywatności strony ktotyjestes.eu.", priv)
 
