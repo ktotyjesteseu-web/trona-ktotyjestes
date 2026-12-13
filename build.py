@@ -303,9 +303,9 @@ def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, 
 home = f"""<section class="hero"><div class="wrap">
 <p class="kicker">Szczecin i online · Marek Środziński</p>
 <h1>Wyjdź z nałogu.<br><em>Odzyskaj siebie.</em></h1>
-<p class="lead">Pomagam ludziom wyjść z alkoholu i leków uspokajających, przejść przez depresję i kryzys. Wiem, jak to jest, bo sam przez to przeszedłem: od 8 lat jestem trzeźwy, mam za sobą odstawienie benzodiazepin.</p>
+<p class="lead">Pomagam ludziom wyjść z alkoholu i leków uspokajających, przejść przez depresję i kryzys. Wiem, jak to jest, bo sam przez to przeszedłem: od stycznia 2020 roku jestem trzeźwy, mam za sobą odstawienie benzodiazepin.</p>
 <div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}</div>
-<ul class="trust"><li>8 lat trzeźwości</li><li>Ponad 500 tys. wyświetleń podcastu</li><li>Terapeuta środowiskowy</li><li>Licencjat z psychologii, studia magisterskie z psychologii klinicznej w toku</li></ul>
+<ul class="trust"><li>Trzeźwy od 2020 roku</li><li>Ponad 500 tys. wyświetleń podcastu</li><li>Terapeuta środowiskowy</li><li>Licencjat z psychologii, studia magisterskie z psychologii klinicznej w toku</li></ul>
 </div></section>
 
 <section class="alt" aria-labelledby="problemy"><div class="wrap">
@@ -338,7 +338,7 @@ home = f"""<section class="hero"><div class="wrap">
 <div class="narrow">
 <p class="kicker">Kim jestem</p>
 <h2>Nie mówię zza biurka</h2>
-<p>Nazywam się Marek Środziński. Byłem uzależniony od alkoholu, od 8 lat jestem trzeźwy. Przeszedłem też odstawienie benzodiazepin. Wiem, jak wygląda głód, wstyd i pierwszy rok bez picia.</p>
+<p>Nazywam się Marek Środziński. Byłem uzależniony od alkoholu, od stycznia 2020 roku jestem trzeźwy. Przeszedłem też odstawienie benzodiazepin. Wiem, jak wygląda głód, wstyd i pierwszy rok bez picia.</p>
 <p>Do tego doświadczenia dołożyłem wiedzę: jestem certyfikowanym terapeutą środowiskowym, mam szkolenia z pracy z osobami uzależnionymi od alkoholu i z DDA, mam licencjat z psychologii i jestem w trakcie studiów magisterskich z psychologii klinicznej.</p>
 <div class="btns"><a class="btn btn-ghost" href="/o-mnie/">Moja historia i kompetencje</a></div>
 </div>
@@ -361,15 +361,15 @@ home = f"""<section class="hero"><div class="wrap">
 </div></section>
 """
 page("/", "Pomoc w wyjściu z alkoholu i leków | KTO TY JESTEŚ?",
-     "Wsparcie w wychodzeniu z alkoholu i benzodiazepin, w depresji i kryzysie. Marek Środziński – 8 lat trzeźwości, podcast KTO TY JESTEŚ?. Szczecin i online.",
+     "Wsparcie w wychodzeniu z alkoholu i benzodiazepin, w depresji i kryzysie. Marek Środziński – trzeźwy od 2020, podcast KTO TY JESTEŚ?. Szczecin i online.",
      home)
 
 # ---------------------------------------------------------------- ALKOHOL
 topic("/alkohol/", "Alkohol",
       "Jak przestać pić? Wsparcie – Szczecin i online",
-      "Chcesz przestać pić albo przetrwać pierwszy rok trzeźwości? Wsparcie od kogoś, kto jest trzeźwy od 8 lat. Szczecin i online.",
+      "Chcesz przestać pić albo przetrwać pierwszy rok trzeźwości? Wsparcie od kogoś, kto jest trzeźwy od 2020 roku. Szczecin i online.",
       "Jak przestać pić <em style='color:var(--accent);font-style:normal'>i nie wracać</em>",
-      "Obiecujesz sobie, że od poniedziałku. Wytrzymujesz kilka dni, a potem wszystko wraca. Znam to z własnego życia – od 8 lat nie piję. Pomagam przejść tę drogę krok po kroku.",
+      "Obiecujesz sobie, że od poniedziałku. Wytrzymujesz kilka dni, a potem wszystko wraca. Znam to z własnego życia – od stycznia 2020 roku nie piję. Pomagam przejść tę drogę krok po kroku.",
       """<h2>Po czym poznać, że picie wymyka się spod kontroli</h2>
 <ul>
 <li>Pijesz więcej albo dłużej, niż planowałeś.</li>
@@ -514,7 +514,7 @@ grupa = f"""<section class="hero"><div class="wrap narrow">
 {crumbs("Grupa wsparcia")}
 <p class="kicker">Online · 8 spotkań · do 8 osób</p>
 <h1>Grupa wsparcia: <em>pierwszy rok trzeźwości</em></h1>
-<p class="lead">Mała grupa facetów, którzy nie piją. Raz w tygodniu, online, zawsze w ten sam wieczór. Prowadzę ja – 8 lat trzeźwości.</p>
+<p class="lead">Mała grupa facetów, którzy nie piją. Raz w tygodniu, online, zawsze w ten sam wieczór. Prowadzę ja – trzeźwy od 2020 roku.</p>
 <div class="btns">{book("Zapisz się na rozmowę o grupie")}</div>
 </div></section>
 <section class="alt"><div class="wrap narrow article">
@@ -529,7 +529,7 @@ grupa = f"""<section class="hero"><div class="wrap narrow">
 {topic_videos(["HJQ9u3gkfZI","F0Sbr1xoqYs","S3PJThI1_3I"], "trzeźwość", "Odcinki o trzeźwieniu")}
 {CTA}"""
 page("/grupa-wsparcia/", "Grupa wsparcia online: pierwszy rok trzeźwości",
-     "Mała, zamknięta grupa wsparcia online dla mężczyzn w pierwszym roku bez alkoholu. 8 spotkań, prowadzi Marek Środziński – 8 lat trzeźwości.",
+     "Mała, zamknięta grupa wsparcia online dla mężczyzn w pierwszym roku bez alkoholu. 8 spotkań, prowadzi Marek Środziński – trzeźwy od 2020 roku.",
      grupa, [breadcrumb_schema("/grupa-wsparcia/", "Grupa wsparcia")])
 
 # ---------------------------------------------------------------- O MNIE
@@ -537,12 +537,12 @@ omnie = f"""<section class="hero about-bg" style="--about-bg:#0b0b0b"><div class
 <div class="narrow">
 {crumbs("O mnie")}
 <h1>Marek <em>Środziński</em></h1>
-<p class="lead">Byłem uzależniony od alkoholu. Od 8 lat jestem trzeźwy. Przeszedłem też odstawienie benzodiazepin. Dziś pomagam innym przejść tę drogę.</p>
+<p class="lead">Byłem uzależniony od alkoholu. Od stycznia 2020 roku jestem trzeźwy. Przeszedłem też odstawienie benzodiazepin. Dziś pomagam innym przejść tę drogę.</p>
 </div>
 </div></section>
 <section class="alt"><div class="wrap narrow article">
 <h2>Moja historia</h2>
-<p>Byłem uzależniony od alkoholu. Od 8 lat nie piję. Przeszedłem też odstawienie benzodiazepin – leków uspokajających, które miały pomagać, a zamieniły się w kolejny nałóg. Wiem, ile kosztuje każdy z tych kroków.</p>
+<p>Byłem uzależniony od alkoholu. Od stycznia 2020 roku nie piję. Przeszedłem też odstawienie benzodiazepin – leków uspokajających, które miały pomagać, a zamieniły się w kolejny nałóg. Wiem, ile kosztuje każdy z tych kroków.</p>
 <p>Z tego doświadczenia narodził się podcast KTO TY JESTEŚ? – ponad 160 odcinków o uzależnieniach, trzeźwieniu, DDA i depresji, czyli o tym, jak żyć, żeby nie zwariować. Po odcinkach coraz częściej piszą do mnie ludzie, którzy szukają pomocy dla siebie albo dla bliskich.</p>
 <p>Dziś łączę własną drogę z wiedzą i pomagam przejść ją innym – bez oceniania i bez lukru.</p>
 <h2>Kompetencje</h2>
@@ -559,8 +559,8 @@ omnie = f"""<section class="hero about-bg" style="--about-bg:#0b0b0b"><div class
 <p><a class="btn btn-ghost" href="/jak-pracuje/#pytania">Jak wyglądają spotkania – częste pytania</a></p>
 </div></section>
 {CTA}"""
-page("/o-mnie/", "Marek Środziński – 8 lat trzeźwości | KTO TY JESTEŚ?",
-     "Byłem uzależniony od alkoholu, od 8 lat jestem trzeźwy, przeszedłem odstawienie benzodiazepin. Terapeuta środowiskowy, twórca podcastu KTO TY JESTEŚ?.",
+page("/o-mnie/", "Marek Środziński – trzeźwy od 2020 | KTO TY JESTEŚ?",
+     "Byłem uzależniony od alkoholu, trzeźwy od 2020 r., przeszedłem odstawienie benzodiazepin. Terapeuta środowiskowy, twórca podcastu KTO TY JESTEŚ?.",
      omnie, [breadcrumb_schema("/o-mnie/", "O mnie")], active="/o-mnie/")
 
 # ---------------------------------------------------------------- JAK PRACUJĘ
