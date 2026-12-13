@@ -46,6 +46,7 @@ NAV = [
     ("/depresja/", "Depresja"),
     ("/dda/", "DDA"),
     ("/dla-bliskich/", "Dla bliskich"),
+    ("/jak-pracuje/", "Jak pracuję"),
     ("/o-mnie/", "O mnie"),
 ]
 
@@ -215,7 +216,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
         <p>Marek Środziński · wsparcie w wychodzeniu z uzależnień, depresji i kryzysu. Szczecin i online.</p>
         <p>{contact_line()}</p>
       </div>
-      <div><h3>Tematy</h3><ul>{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV[:5])}<li><a href="/grupa-wsparcia/">Grupa wsparcia</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h3>Tematy</h3><ul>{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV[:5])}<li><a href="/grupa-wsparcia/">Grupa wsparcia</a></li><li><a href="/blog/">Blog</a></li><li><a href="/jak-pracuje/#pytania">Częste pytania</a></li></ul></div>
       <div><h3>Obserwuj</h3><ul class="socials">{social}</ul></div>
     </div>
     <p class="legal">Spotkania to wsparcie i psychoedukacja, nie leczenie ani psychoterapia. Nie zastępują pomocy lekarza.
@@ -592,7 +593,7 @@ jp = f"""<section class="hero"><div class="wrap narrow">
 <div class="btns"><a class="btn" href="tel:{PHONE.replace(' ', '')}">Zadzwoń: {PHONE}</a><a class="btn btn-ghost" href="https://wa.me/{WHATSAPP}" rel="noopener">Napisz na WhatsAppie</a></div>
 <p>Kontakt: {contact_line()}</p>
 <div class="note">Spotkania to wsparcie i psychoedukacja, nie leczenie ani psychoterapia. Leczenie uzależnień jest dostępne bezpłatnie w ramach NFZ – chętnie pomogę znaleźć ośrodek.</div>
-<h2>Najczęstsze pytania</h2>
+<h2 id="pytania">Najczęstsze pytania</h2>
 {faq_html(jp_faq)}
 </div></section>"""
 page("/jak-pracuje/", "Zapisy i bezpłatna rozmowa | KTO TY JESTEŚ?",
