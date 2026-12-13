@@ -43,10 +43,10 @@ strong{color:#fff}
 .logo-text{font-family:var(--head);font-size:1.7rem;letter-spacing:.02em;line-height:1}
 .logo-text span{color:var(--accent)}
 .nav{display:flex;align-items:center;gap:1.4rem}
-.nav a{color:var(--text);text-decoration:none;font-weight:700;font-size:1.02rem}
+.nav a{color:var(--text);text-decoration:none;font-weight:700;font-size:1.02rem;white-space:nowrap}
 .nav a:hover,.nav a[aria-current=page]{color:var(--accent)}
 .nav-toggle{display:none;background:none;border:2px solid var(--text);color:var(--text);border-radius:10px;font:700 1rem var(--body);padding:.45em .8em;cursor:pointer}
-@media (max-width:920px){
+@media (max-width:1180px){
   .nav-toggle{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1.25rem}
   .nav.open{display:flex}
