@@ -1,0 +1,20 @@
+name: Konfiguracja Brevo (zapisy na poradnik)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lista i szablon w Brevo
+        run: python3 narzedzia/brevo_setup.py
+      - name: Zapisz ustawienia
+        run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add brevo_ustawienia.json
+          git diff --cached --quiet || (git commit -m "Brevo – ustawienia" && git push)
