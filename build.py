@@ -512,25 +512,36 @@ topic("/dla-bliskich/", "Dla bliskich",
 # ---------------------------------------------------------------- GRUPA
 grupa = f"""<section class="hero"><div class="wrap narrow">
 {crumbs("Grupa wsparcia")}
-<p class="kicker">Online · 8 spotkań · do 8 osób</p>
+<p class="kicker">Online · środy 18:00–19:30 · start 3 lutego 2027</p>
 <h1>Grupa wsparcia: <em>pierwszy rok trzeźwości</em></h1>
-<p class="lead">Mała grupa facetów, którzy nie piją. Raz w tygodniu, online, zawsze w ten sam wieczór. Prowadzę ja – trzeźwy od 2020 roku.</p>
+<p class="lead">Mała grupa facetów, którzy nie piją. Osiem spotkań online, w każdą środę o 18:00. Prowadzę ja – trzeźwy od 2020 roku.</p>
 <div class="btns">{book("Zapisz się na rozmowę o grupie")}</div>
 </div></section>
 <section class="alt"><div class="wrap narrow article">
 <h2>Dla kogo</h2>
 <ul><li>Dla mężczyzn, którzy nie piją od co najmniej 30 dni i chcą utrzymać trzeźwość.</li><li>Dla tych po detoksie lub terapii, którzy boją się, „co teraz”.</li><li>Dla tych, którzy nie chcą iść na mityng we własnym mieście, ale potrzebują ludzi, którzy rozumieją.</li></ul>
+<h2>Terminy</h2>
+<p>Osiem spotkań w środy, od 18:00 do 19:30, online przez Google Meet:</p>
+<ul><li>luty 2027: 3, 10, 17 i 24</li><li>marzec 2027: 3, 10, 17 i 24</li></ul>
+<p>Zapisy trwają do wyczerpania miejsc. Start jest w lutym, żeby każdy miał czas spokojnie się zapisać i porozmawiać ze mną przed dołączeniem.</p>
 <h2>Tematy spotkań</h2>
 <ol><li>Głód i myśli o piciu</li><li>Emocje bez alkoholu</li><li>Żona, dzieci, rodzina</li><li>Praca i stres</li><li>Weekendy, imprezy i święta</li><li>Plan na wypadek nawrotu</li><li>Sens, wartości i wiara – dla chętnych</li><li>Plan na kolejne miesiące</li></ol>
 <h2>Zasady</h2>
-<ul><li>Zamknięta grupa: 6–8 osób przez cały cykl.</li><li>Poufność – co powiedziane w grupie, zostaje w grupie.</li><li>Przed przyjęciem bezpłatna, 15-minutowa rozmowa.</li><li>Cena: 640 zł za 8 spotkań (80 zł za spotkanie), możliwe 2 raty.</li></ul>
+<ul><li>Zamknięta grupa: od 6 do 8 osób przez cały cykl.</li><li>Poufność – co powiedziane w grupie, zostaje w grupie.</li><li>Przed przyjęciem bezpłatna, 15-minutowa rozmowa.</li><li>Cena: 80 zł za spotkanie. Płacąc z góry za cały cykl, płacisz 544 zł zamiast 640 zł (15% taniej).</li></ul>
 <div class="note">Grupa to wsparcie i psychoedukacja, a nie terapia grupowa. Dobrze łączy się z terapią uzależnień i z mityngami AA. Osoby w ostrym kryzysie albo z objawami odstawienia kieruję najpierw do lekarza.</div>
 </div></section>
 {topic_videos(["HJQ9u3gkfZI","F0Sbr1xoqYs","S3PJThI1_3I"], "trzeźwość", "Odcinki o trzeźwieniu")}
 {CTA}"""
 page("/grupa-wsparcia/", "Grupa wsparcia online: pierwszy rok trzeźwości",
-     "Mała, zamknięta grupa wsparcia online dla mężczyzn w pierwszym roku bez alkoholu. 8 spotkań, prowadzi Marek Środziński – trzeźwy od 2020 roku.",
-     grupa, [breadcrumb_schema("/grupa-wsparcia/", "Grupa wsparcia")])
+     "Grupa wsparcia online dla mężczyzn w pierwszym roku bez alkoholu. 8 spotkań w środy o 18:00, start 3 lutego 2027. Prowadzi Marek Środziński.",
+     grupa, [breadcrumb_schema("/grupa-wsparcia/", "Grupa wsparcia"),
+     {"@context": "https://schema.org", "@type": "Event", "name": "Grupa wsparcia online: pierwszy rok trzeźwości",
+      "description": "Zamknięta grupa wsparcia online dla mężczyzn w pierwszym roku bez alkoholu. 8 spotkań w środy 18:00–19:30.",
+      "startDate": "2027-02-03T18:00:00+01:00", "endDate": "2027-03-24T19:30:00+01:00",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
+      "location": {"@type": "VirtualLocation", "url": "https://ktotyjestes.eu/grupa-wsparcia/"},
+      "organizer": {"@type": "Person", "name": "Marek Środziński", "url": "https://ktotyjestes.eu/o-mnie/"},
+      "offers": {"@type": "Offer", "price": "544", "priceCurrency": "PLN", "url": "https://ktotyjestes.eu/grupa-wsparcia/", "availability": "https://schema.org/InStock"}}])
 
 # ---------------------------------------------------------------- O MNIE
 omnie = f"""<section class="hero about-bg" style="--about-bg:#0b0b0b"><div class="wrap">
@@ -584,7 +595,7 @@ jp = f"""<section class="hero"><div class="wrap narrow">
 <div class="prices">
 <div class="price"><h3>Bezpłatna rozmowa</h3><p class="amount">0 zł · 15 min</p><p>Rozmowa telefoniczna. Opowiadasz w skrócie, co się dzieje, a ja mówię, jak mogę pomóc albo dokąd się zgłosić.</p></div>
 <div class="price"><h3>Spotkania indywidualne</h3><p class="amount">50 min</p><p>Stacjonarnie w centrum Szczecina albo online. Cennik pojawi się tu wkrótce – zapytaj podczas bezpłatnej rozmowy.</p></div>
-<div class="price"><h3>Grupa wsparcia</h3><p class="amount">8 spotkań</p><p>Online, dla mężczyzn w pierwszym roku trzeźwości. <a href="/grupa-wsparcia/">Szczegóły</a></p></div>
+<div class="price"><h3>Grupa wsparcia</h3><p class="amount">80 zł · 8 spotkań</p><p>Online, w środy o 18:00, start 3 lutego 2027. Za cały cykl z góry 544 zł. <a href="/grupa-wsparcia/">Szczegóły</a></p></div>
 </div></div></section>
 <section id="zapisy"><div class="wrap narrow">
 <h2>Zapisy</h2>
