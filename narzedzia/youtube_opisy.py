@@ -119,4 +119,7 @@ def main():
     print(f"Przetworzono w tym uruchomieniu: {zrobione}. Zostało: {pozostalo}.")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Limit:
+        print("Dzienny limit API wyczerpany – spróbuję przy następnym uruchomieniu.")
