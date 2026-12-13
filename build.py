@@ -357,7 +357,7 @@ home = f"""<section class="hero"><div class="wrap">
 
 <section class="alt"><div class="wrap narrow">
 <div class="crisis"><h2>Jeśli jest naprawdę źle</h2>
-<p>Gdy myślisz o odebraniu sobie życia albo komuś grozi niebezpieczeństwo, nie czekaj na konsultację. Dzwoń pod <a href="tel:112">112</a> albo do telefonu zaufania dla dorosłych <a href="tel:116123">116 123</a>. Przy silnych objawach odstawienia alkoholu lub leków (drgawki, splątanie, omamy) jedź na SOR.</p></div>
+<p>Gdy myślisz o odebraniu sobie życia albo komuś grozi niebezpieczeństwo, nie czekaj na nasze spotkanie. Dzwoń pod <a href="tel:112">112</a> albo do telefonu zaufania dla dorosłych <a href="tel:116123">116 123</a>. Przy silnych objawach odstawienia alkoholu lub leków (drgawki, splątanie, omamy) jedź na SOR.</p></div>
 </div></section>
 """
 page("/", "Pomoc w wyjściu z alkoholu i leków | KTO TY JESTEŚ?",
