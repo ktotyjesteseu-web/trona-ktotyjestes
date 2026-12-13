@@ -22,6 +22,7 @@ RewriteRule ^(wp-sitemap|sitemap_index|post-sitemap|page-sitemap|category-sitema
 ErrorDocument 404 /404.html
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
@@ -37,3 +38,8 @@ ErrorDocument 404 /404.html
 <Files "config.example.php">
   Require all denied
 </Files>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
