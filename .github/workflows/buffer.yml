@@ -1,0 +1,34 @@
+name: Posty społecznościowe do Buffera
+on:
+  push:
+    branches: [main]
+    paths: ['posty_social.json']
+  workflow_dispatch:
+    inputs:
+      tryb:
+        description: "puste = wyślij posty, kanaly = pokaż kanały"
+        default: ""
+  schedule:
+    - cron: '23 7 * * *'   # codziennie – dosyła posty, które weszły w okno 12 dni
+concurrency: buffer
+permissions:
+  contents: write
+jobs:
+  wyslij:
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wyślij do Buffera
+        if: env.BUFFER_API_KEY != ''
+        env:
+          TRYB: ${{ github.event.inputs.tryb || '' }}
+        run: python3 narzedzia/buffer.py
+      - name: Zapisz stan
+        if: always()
+        run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add buffer_wyslane.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Buffer – stan [skip ci]" && git pull --rebase -q && git push)
