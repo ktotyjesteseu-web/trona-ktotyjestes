@@ -70,7 +70,14 @@ def main():
             if p.get("obraz"):
                 inp["assets"] = [{"image": {"url": p["obraz"]}}]
             if k == "instagram":
+                if not p.get("obraz"):
+                    print("Instagram wymaga obrazu – pomijam", klucz); continue
                 inp["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
+            if k == "facebook":
+                fb = {"type": "post"}
+                if p.get("link") and not p.get("obraz"):
+                    fb["linkAttachment"] = {"url": p["link"]}
+                inp["metadata"] = {"facebook": fb}
             q = """mutation($input: CreatePostInput!) { createPost(input: $input) {
                      ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }"""
             try:
