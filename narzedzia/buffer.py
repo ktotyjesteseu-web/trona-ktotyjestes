@@ -38,7 +38,9 @@ def main():
         print(json.dumps(t, ensure_ascii=False))
         print(json.dumps(gql('query { __type(name: "CreatePostInput") { inputFields { name type { kind ofType { kind name ofType { kind name ofType { name } } } } } } }'), ensure_ascii=False))
         print(json.dumps(gql('query { __type(name: "ShareMode") { enumValues { name } } }')))
-        print(json.dumps(gql('query { __type(name: "SchedulingType") { enumValues { name } } }')))
+        for e in ("PostTypeFacebook", "PostType"):
+            print(e, json.dumps(gql('query($n:String!){ __type(name:$n){ enumValues { name } } }', {"n": e})))
+        print("LinkAttachmentInput", json.dumps(gql('query { __type(name: "LinkAttachmentInput") { inputFields { name type { kind name ofType { name } } } } }')))
         for typ in ("AssetInput", "PostInputMetaData", "InstagramPostMetadataInput", "FacebookPostMetadataInput"):
             try:
                 print(typ, json.dumps(gql('query($n:String!){ __type(name:$n){ inputFields { name type { name kind ofType { name } } } } }', {"n": typ}), ensure_ascii=False))
