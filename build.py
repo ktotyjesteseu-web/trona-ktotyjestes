@@ -613,21 +613,25 @@ priv = f"""<section><div class="wrap narrow article">
 <li><strong>Zapis na rozmowę:</strong> imię, adres e-mail, numer telefonu i uwagi, które sam(a) wpiszesz. Służą tylko do umówienia rozmowy, potwierdzenia terminu, przypomnienia o nim i kontaktu w tej sprawie. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO) oraz podjęcie działań na Twoje żądanie przed spotkaniem (art. 6 ust. 1 lit. b RODO).</li>
 <li><strong>Informacje o zdrowiu:</strong> jeśli w uwagach albo podczas rozmowy opowiesz o swoim zdrowiu, nałogu czy samopoczuciu, przetwarzam je wyłącznie na podstawie Twojej wyraźnej zgody (art. 9 ust. 2 lit. a RODO) i tylko po to, żeby dobrze przygotować się do rozmowy. Nie musisz ich podawać przy zapisie.</li>
 <li><strong>Kontakt mailowy, telefoniczny i przez WhatsApp:</strong> dane, które sam(a) mi przekażesz, wykorzystuję tylko do odpowiedzi.</li>
+<li><strong>Ochrona przed roszczeniami:</strong> podstawowe informacje o tym, kiedy i jak się kontaktowaliśmy, mogę przechowywać, żeby w razie sporu wykazać przebieg współpracy. Podstawą jest mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
 <li><strong>Rozliczenia:</strong> jeśli korzystasz z płatnych spotkań, dane potrzebne do rozliczeń przechowuję tak długo, jak wymagają tego przepisy.</li>
 </ul>
 <p>Podanie danych jest dobrowolne, ale bez imienia, e-maila i telefonu nie da się umówić rozmowy.</p>
 <h2>Komu powierzam dane</h2>
 <p>Nie sprzedaję ani nie udostępniam Twoich danych w celach marketingowych. Korzystam z usług firm, które przechowują dane w moim imieniu:</p>
 <ul>
-<li><strong>Cal.com</strong> – system zapisów (dane mogą być przetwarzane w USA na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską),</li>
-<li><strong>Google</strong> – kalendarz i poczta, w których zapisują się terminy rozmów,</li>
+<li><strong>Cal.com</strong> – system zapisów (dane mogą być przetwarzane w USA – na podstawie decyzji Komisji Europejskiej o odpowiednim stopniu ochrony danych (EU-US Data Privacy Framework) lub standardowych klauzul umownych),</li>
+<li><strong>Google</strong> – kalendarz i poczta, w których zapisują się terminy rozmów (na tych samych zasadach przekazywania danych do USA),</li>
 <li><strong>OVH</strong> – serwer strony i skrzynka kontakt@ktotyjestes.eu (dane w Unii Europejskiej),</li>
 <li><strong>WhatsApp (Meta)</strong> – tylko jeśli sam(a) napiszesz do mnie przez WhatsApp.</li>
 </ul>
 <h2>Jak długo przechowuję dane</h2>
 <p>Dane z zapisu przechowuję do 12 miesięcy od ostatniego kontaktu, a potem je usuwam – chyba że dłuższe przechowywanie wymagają przepisy (np. rozliczenia) albo poprosisz o usunięcie wcześniej.</p>
 <h2>Twoje prawa</h2>
-<p>Masz prawo dostępu do swoich danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i przeniesienia. Zgodę możesz wycofać w każdej chwili – wystarczy mail na <a href="mailto:kontakt@ktotyjestes.eu">kontakt@ktotyjestes.eu</a>. Wycofanie zgody nie wpływa na to, co działo się przed nim. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+<p>Masz prawo dostępu do swoich danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i przeniesienia, a także prawo sprzeciwu wobec przetwarzania opartego na moim prawnie uzasadnionym interesie. Zgodę możesz wycofać w każdej chwili – wystarczy mail na <a href="mailto:kontakt@ktotyjestes.eu">kontakt@ktotyjestes.eu</a>. Wycofanie zgody nie wpływa na to, co działo się przed nim. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+<p>Nie podejmuję wobec Ciebie decyzji w sposób zautomatyzowany i nie profiluję Cię. Nie wyznaczyłem inspektora ochrony danych – we wszystkich sprawach pisz bezpośrednio do mnie.</p>
+<h2>Social media</h2>
+<p>Prowadzę profile na YouTube, Facebooku, Instagramie i TikToku. Jeśli tam do mnie piszesz lub komentujesz, Twoje dane przetwarzają też te serwisy według własnych zasad. Ja wykorzystuję je tylko do odpowiedzi.</p>
 <h2>Poufność</h2>
 <p>To, co mówisz podczas rozmów, zostaje między nami. Wyjątkiem jest bezpośrednie zagrożenie życia – wtedy wzywam pomoc.</p>
 <h2>Strona i pliki cookie</h2>
