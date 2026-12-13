@@ -2,8 +2,8 @@ name: Transkrypcje odcinków z YouTube
 on:
   workflow_dispatch:
   schedule:
-    - cron: '43 4 * * *'   # codziennie ok. 5:43 – pobiera transkrypcje nowych odcinków
-concurrency: transkrypcje
+    - cron: '25 8 * * *'   # codziennie ok. 9:25 – po odnowieniu limitu API, po opisach filmów
+concurrency: youtube-api
 permissions:
   contents: write
 jobs:
@@ -18,7 +18,7 @@ jobs:
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          LIMIT: "35"
+          LIMIT: "10"
         run: python3 narzedzia/transkrypcje.py
       - name: Zapisz w repozytorium
         run: |

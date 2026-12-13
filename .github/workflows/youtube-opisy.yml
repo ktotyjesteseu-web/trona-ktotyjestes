@@ -1,0 +1,34 @@
+name: Opisy i komentarze pod filmami YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Tylko podgląd (1) czy zmiany (0)"
+        default: "0"
+  schedule:
+    - cron: '5 8 * * *'   # codziennie ok. 9:05 – zaraz po odnowieniu dziennego limitu API
+concurrency: youtube-api
+permissions:
+  contents: write
+jobs:
+  opisy:
+    runs-on: ubuntu-latest
+    env:
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zaproszenie w opisach i komentarz pod filmami
+        if: env.YT_REFRESH_TOKEN != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          DRY: ${{ github.event.inputs.dry || '0' }}
+          MAX: "55"
+        run: python3 narzedzia/youtube_opisy.py
+      - name: Zapisz stan
+        if: always()
+        run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add yt_linki.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Opisy YouTube – stan [skip ci]" && git pull --rebase -q && git push)

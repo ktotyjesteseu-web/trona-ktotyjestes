@@ -1,7 +1,7 @@
 """Pobiera transkrypcje (napisy) odcinków z kanału KTO TY JESTEŚ? przez oficjalne YouTube Data API
 i zapisuje je jako zwykły tekst w transkrypcje/<ID>.txt (+ transkrypcje/<ID>.json z tytułem i opisem).
 Wymaga sekretów: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (zgoda właściciela kanału)."""
-import json, os, re, sys, html, urllib.request, urllib.parse
+import json, os, re, sys, html, urllib.request, urllib.parse, urllib.error
 
 OUT = "transkrypcje"
 LIMIT = int(os.environ.get("LIMIT", "15"))   # ile nowych transkrypcji na jedno uruchomienie (limit dzienny API)
@@ -45,6 +45,14 @@ def main():
         page = r.get("nextPageToken")
         if not page: break
     done = 0
+    try:
+        pobierz(tok, vids)
+    except urllib.error.HTTPError as e:
+        if e.code != 403: raise
+        print("Dzienny limit API wyczerpany – reszta jutro.")
+
+def pobierz(tok, vids):
+    done = 0
     for vid, title, desc, pub in vids:            # od najnowszych
         if done >= LIMIT: break
         if os.path.exists(f"{OUT}/{vid}.txt") or os.path.exists(f"{OUT}/{vid}.brak"): continue
@@ -56,6 +64,9 @@ def main():
             open(f"{OUT}/{vid}.brak", "w").write("brak napisów\n"); done += 1; continue
         try:
             vtt = req(f"https://www.googleapis.com/youtube/v3/captions/{caps[0]['id']}?tfmt=vtt", token=tok, raw=True).decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code == 403: raise
+            print("Nie udało się pobrać", vid, e); open(f"{OUT}/{vid}.brak", "w").write(str(e) + "\n"); done += 1; continue
         except Exception as e:
             print("Nie udało się pobrać", vid, e); open(f"{OUT}/{vid}.brak", "w").write(str(e) + "\n"); done += 1; continue
         text = vtt_to_text(vtt)
