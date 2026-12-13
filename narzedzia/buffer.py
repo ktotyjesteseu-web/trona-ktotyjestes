@@ -57,6 +57,18 @@ def main():
         mapa.setdefault(c["service"].lower(), c["id"])
     print("Kanały w Bufferze:", ", ".join(mapa))
     for p in posty:
+        if p.get("usun"):
+            for k in p.get("kanaly", ["facebook"]):
+                klucz = f'{p["id"]}:{k}'
+                if klucz in stan and stan[klucz] != "usuniety":
+                    try:
+                        r = gql("""mutation($input: DeletePostInput!) { deletePost(input: $input) { __typename } }""", {"input": {"id": stan[klucz]}})
+                        stan[klucz] = "usuniety"; print("Usunięto z Buffera", klucz, r)
+                    except RuntimeError as e:
+                        print("Błąd usuwania", klucz, e)
+                elif klucz not in stan:
+                    stan[klucz] = "usuniety"
+            continue
         kiedy = datetime.datetime.fromisoformat(p["kiedy"]).astimezone(datetime.timezone.utc)
         if kiedy < teraz + datetime.timedelta(minutes=10) or kiedy > teraz + datetime.timedelta(days=DNI_NAPRZOD):
             continue
