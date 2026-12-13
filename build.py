@@ -22,6 +22,16 @@ SOCIAL = {
     "TikTok": "https://www.tiktok.com/@ktotyjestes.eu",
 }
 
+import hashlib
+def _ver(rel):
+    try:
+        with open(os.path.join(OUT, rel), "rb") as fh:
+            return hashlib.md5(fh.read()).hexdigest()[:8]
+    except OSError:
+        return datetime.date.today().strftime("%Y%m%d")
+CSS_V = _ver("assets/style.css")
+JS_V = _ver("assets/main.js")
+
 ICONS = {
     "YouTube": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#0b0b0b"/></svg>',
     "Facebook": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V14h2.8v8z"/></svg>',
@@ -179,7 +189,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
 <link rel="preload" href="/assets/fonts/anton-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 <link rel="icon" href="/assets/img/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {ld}
@@ -213,7 +223,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
     W sytuacji zagrożenia życia dzwoń pod 112. · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · © {datetime.date.today().year} Marek Środziński</p>
   </div>
 </footer>
-<script src="/assets/main.js" defer></script>
+<script src="/assets/main.js?v={JS_V}" defer></script>
 {CAL_SCRIPT if CAL_LINK else ""}
 </body>
 </html>
