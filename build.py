@@ -373,7 +373,7 @@ topic("/alkohol/", "Alkohol",
 </ul>""",
       [("Czy mogę przestać pić sam?", "Część osób przestaje sama, ale większości łatwiej z pomocą: terapii, grupy lub regularnych spotkań. Przy codziennym piciu najpierw porozmawiaj z lekarzem, bo nagłe odstawienie bywa niebezpieczne."),
        ("Czym różnią się spotkania z Tobą od terapii uzależnień?", "Terapię uzależnień prowadzą certyfikowani specjaliści, w Polsce bezpłatnie w ramach NFZ. Ja oferuję wsparcie i psychoedukację: rozmowę z kimś, kto sam przeszedł tę drogę i ma przygotowanie do pracy z osobami uzależnionymi. Jedno nie wyklucza drugiego."),
-       ("Czy spotkania mogą być online?", "Tak. Spotykamy się online albo stacjonarnie w Szczecinie."),
+       ("Czy spotkania mogą być online?", "Tak. Spotykamy się stacjonarnie w Szczecinie albo online – przez Google Meet lub wideo na WhatsAppie."),
        ("Co, jeśli zapiłem po kilku tygodniach trzeźwości?", "Nawrót nie przekreśla tego, co zrobiłeś. Ważne, żeby wrócić jak najszybciej i zrozumieć, co do niego doprowadziło. Na tym też pracujemy.")],
       "alkohol", "Odcinki o alkoholu", ["AsCLTkM6bQg","8yvXhHhE3lk","T5L1AtYrNKc"])
 
@@ -405,7 +405,7 @@ topic("/benzodiazepiny/", "Leki uspokajające",
       [("Czy mogę odstawić benzodiazepiny sam, z dnia na dzień?", "Nie. Nagłe odstawienie po dłuższym braniu może być niebezpieczne. Tempo zmniejszania dawki ustala lekarz, a ty możesz mieć wsparcie w tym procesie."),
        ("Jakie leki należą do benzodiazepin?", "To m.in. alprazolam, lorazepam, klonazepam, diazepam czy bromazepam. Podobnie działają tzw. „zetki”, czyli leki nasenne jak zolpidem i zopiklon. Nazwę substancji znajdziesz na opakowaniu."),
        ("Czy prowadzisz detoks?", "Nie. Detoks i zmianę dawek prowadzi lekarz. Ja wspieram cię psychicznie przed, w trakcie i po odstawieniu."),
-       ("Czy spotkania mogą być online?", "Tak – osoby odstawiające leki często wolą nie wychodzić z domu. Spotykamy się online z całej Polski albo stacjonarnie w Szczecinie.")],
+       ("Czy spotkania mogą być online?", "Tak – osoby odstawiające leki często wolą nie wychodzić z domu. Spotykamy się online z całej Polski – przez Google Meet lub wideo na WhatsAppie – albo stacjonarnie w Szczecinie.")],
       "benzodiazepiny", "Odcinki o benzodiazepinach", ["xZNmkZQ0JbM","9crGaUYsWm4","J4l-YFJLg5Y"])
 
 # ---------------------------------------------------------------- DEPRESJA
@@ -547,10 +547,14 @@ page("/o-mnie/", "Marek Środziński – 8 lat trzeźwości | KTO TY JESTEŚ?",
 # ---------------------------------------------------------------- JAK PRACUJĘ
 jp_faq = [("Ile trwa spotkanie?", "50 minut."),
           ("Czy pierwsza rozmowa jest płatna?", "Nie. Pierwsza, 15-minutowa rozmowa telefoniczna jest bezpłatna i do niczego nie zobowiązuje."),
-          ("Jak płacę za spotkania?", "BLIK albo przelew."),
-          ("Co, jeśli muszę odwołać spotkanie?", "Odwołaj najpóźniej 24 godziny wcześniej. [Do uzupełnienia: zasady płatności za późne odwołanie.]"),
+          ("Jak płacę za spotkania?", "Przelewem, BLIK-iem albo gotówką na miejscu."),
+          ("Co, jeśli muszę odwołać spotkanie?", "Spotkanie możesz odwołać bez opłaty najpóźniej 24 godziny wcześniej. Jeśli odwołasz je później bez ważnej przyczyny zdrowotnej lub losowej, płacisz pełną cenę. W trakcie serii spotkań możesz odwołać wizytę dwa razy – przy trzecim odwołaniu kończymy współpracę."),
           ("Gdzie odbywają się spotkania stacjonarne?", "W gabinecie w centrum Szczecina. Dokładny adres dostajesz w potwierdzeniu zapisu."),
-          ("Czy wszystko, co powiem, zostaje między nami?", "Tak. Obowiązuje mnie tajemnica. Wyjątkiem jest bezpośrednie zagrożenie życia – wtedy wzywam pomoc.")]
+          ("Czy wszystko, co powiem, zostaje między nami?", "Tak. Obowiązuje mnie tajemnica – również jako terapeutę środowiskowego. Wyjątkiem jest bezpośrednie zagrożenie życia – wtedy wzywam pomoc."),
+          ("Czy spotkania mogą być online?", "Tak. Spotykamy się przez Google Meet (link otwierasz w przeglądarce, bez instalowania) albo wideo na WhatsAppie."),
+          ("Czy pomagasz osobom spoza Szczecina?", "Tak. Online spotykamy się z każdego miejsca w Polsce."),
+          ("Czy muszę być trzeźwy na spotkaniu?", "Tak. Na spotkanie przychodzisz trzeźwy. Jeśli ktoś przyjdzie pod wpływem alkoholu lub innych substancji, przekładamy spotkanie na inny termin. Leki przyjmowane zgodnie z zaleceniem lekarza nie są przeszkodą."),
+          ("Czy mogę przyjść z bliską osobą?", "Tak, jeśli oboje tego chcecie. Najlepiej ustalmy to wcześniej, na przykład podczas bezpłatnej rozmowy.")]
 jp = f"""<section class="hero"><div class="wrap narrow">
 {crumbs("Jak pracuję")}
 <h1>Jak pracuję <em>i jak się zapisać</em></h1>
