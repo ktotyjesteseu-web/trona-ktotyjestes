@@ -301,6 +301,29 @@ def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, 
     page(path, title, desc, body, [faq_schema(faq), breadcrumb_schema(path, name)], active=path)
 
 # ---------------------------------------------------------------- STRONA GŁÓWNA
+def zapis_form():
+    return f"""<form id="zapis-form" class="zapis" novalidate>
+<p><label for="z-email"><strong>Adres e-mail</strong></label><br><input id="z-email" name="email" type="email" autocomplete="email" required style="width:100%;max-width:420px;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"></p>
+<p><label for="z-imie">Imię (nieobowiązkowo)</label><br><input id="z-imie" name="imie" type="text" autocomplete="given-name" maxlength="40" style="width:100%;max-width:420px;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"></p>
+<p style="position:absolute;left:-5000px" aria-hidden="true"><input name="strona" tabindex="-1" autocomplete="off"></p>
+<p><label style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" name="zgoda" value="tak" required style="width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none"> <span>Zgadzam się na przesłanie poradnika na mój e-mail oraz na rzadkie wiadomości od Marka Środzińskiego o nowych materiałach i grupie wsparcia. Zgodę mogę wycofać w każdej chwili. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span></label></p>
+<p><button class="btn" type="submit">Wyślij mi poradnik</button></p>
+<p id="zapis-msg" role="status" aria-live="polite" style="font-weight:700"></p>
+</form>
+<p class="small">Po zapisie dostaniesz maila z linkiem potwierdzającym. Dopiero po kliknięciu w link zapiszę Twój adres i pobierzesz poradnik. Nie wysyłam spamu i nie przekazuję adresów nikomu.</p>
+<div class="note">Poradnik ma charakter psychoedukacyjny i nie zastępuje lekarza ani leczenia uzależnień. W zagrożeniu życia dzwoń pod 112. Telefon zaufania dla dorosłych: 116 123.</div>
+<script>
+document.getElementById("zapis-form").addEventListener("submit", function(e){{
+  e.preventDefault(); var f=this, m=document.getElementById("zapis-msg"), b=f.querySelector("button");
+  if(!f.email.value || f.email.value.indexOf("@")<1){{ m.textContent="Wpisz poprawny adres e-mail."; f.email.focus(); return; }}
+  if(!f.zgoda.checked){{ m.textContent="Zaznacz zgodę, żebym mógł wysłać Ci poradnik."; return; }}
+  b.disabled=true; m.textContent="Wysyłam…";
+  fetch("/zapis.php",{{method:"POST",body:new FormData(f)}}).then(function(r){{return r.json();}}).then(function(d){{
+    m.textContent=d.msg; if(d.ok){{ f.reset(); }} b.disabled=false;
+  }}).catch(function(){{ m.textContent="Coś poszło nie tak. Spróbuj ponownie za chwilę."; b.disabled=false; }});
+}});
+</script>"""
+
 home = f"""<section class="hero"><div class="wrap">
 <p class="kicker">Szczecin i online · Marek Środziński</p>
 <h1>Wyjdź z nałogu.<br><em>Odzyskaj siebie.</em></h1>
@@ -321,6 +344,16 @@ home = f"""<section class="hero"><div class="wrap">
 <a class="card" href="/grupa-wsparcia/"><h3>Grupa wsparcia</h3><p>Mała grupa mężczyzn w pierwszym roku trzeźwości. Raz w tygodniu, online.</p><span class="more">Grupa wsparcia →</span></a>
 </div></div></section>
 
+<section aria-labelledby="poradnik-h"><div class="wrap narrow">
+<div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start">
+<a href="/poradnik/" style="flex:none"><img src="/grafiki/poradnik-okladka.jpg" alt="Okładka poradnika Pierwsze 30 dni bez alkoholu" width="180" loading="lazy" style="border-radius:10px;max-width:180px"></a>
+<div style="flex:1;min-width:260px">
+<p class="kicker">Darmowy poradnik PDF</p>
+<h2 id="poradnik-h" style="margin-top:0">Pierwsze 30 dni bez alkoholu</h2>
+<p>Co dzieje się w głowie i w ciele, gdy przestajesz pić, plan na chwilę głodu w 7 krokach i <strong>dzienniczek głodu</strong> do wydrukowania. Wpisz e-mail, a wyślę Ci poradnik.</p>
+</div></div>
+{zapis_form()}
+</div></section>
 <section id="odcinki-sekcja" aria-labelledby="odcinki-h"><div class="wrap">
 <p class="kicker">Podcast KTO TY JESTEŚ? na YouTube</p>
 <h2 id="odcinki-h">Odcinki podcastu</h2>
@@ -545,6 +578,7 @@ page("/grupa-wsparcia/", "Grupa wsparcia online: pierwszy rok trzeźwości",
       "offers": {"@type": "Offer", "price": "544", "priceCurrency": "PLN", "url": "https://ktotyjestes.eu/grupa-wsparcia/", "availability": "https://schema.org/InStock"}}])
 
 # ---------------------------------------------------------------- PORADNIK
+
 poradnik = f"""<section class="hero"><div class="wrap narrow">
 {crumbs("Darmowy poradnik")}
 <p class="kicker">Darmowy poradnik PDF · 12 stron</p>
@@ -559,27 +593,7 @@ poradnik = f"""<section class="hero"><div class="wrap narrow">
 <ul><li>bezpieczeństwo: kiedy nie odstawiać alkoholu samemu i jakie objawy wymagają pomocy lekarza,</li><li>co dzieje się w dniach 1–3, 4–7 i w kolejnych tygodniach, także ze snem,</li><li>czym jest głód alkoholowy i dlaczego mija,</li><li>plan na chwilę głodu w 7 krokach,</li><li>co robić po potknięciu,</li><li>dzienniczek głodu i podsumowanie tygodnia,</li><li>odcinki podcastu z kodami QR.</li></ul>
 </div></div>
 <h2 id="zapis">Pobierz poradnik</h2>
-<form id="zapis-form" class="zapis" novalidate>
-<p><label for="z-email"><strong>Adres e-mail</strong></label><br><input id="z-email" name="email" type="email" autocomplete="email" required style="width:100%;max-width:420px;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"></p>
-<p><label for="z-imie">Imię (nieobowiązkowo)</label><br><input id="z-imie" name="imie" type="text" autocomplete="given-name" maxlength="40" style="width:100%;max-width:420px;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"></p>
-<p style="position:absolute;left:-5000px" aria-hidden="true"><input name="strona" tabindex="-1" autocomplete="off"></p>
-<p><label style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" name="zgoda" value="tak" required style="width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none"> <span>Zgadzam się na przesłanie poradnika na mój e-mail oraz na rzadkie wiadomości od Marka Środzińskiego o nowych materiałach i grupie wsparcia. Zgodę mogę wycofać w każdej chwili. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span></label></p>
-<p><button class="btn" type="submit">Wyślij mi poradnik</button></p>
-<p id="zapis-msg" role="status" aria-live="polite" style="font-weight:700"></p>
-</form>
-<p class="small">Po zapisie dostaniesz maila z linkiem potwierdzającym. Dopiero po kliknięciu w link zapiszę Twój adres i pobierzesz poradnik. Nie wysyłam spamu i nie przekazuję adresów nikomu.</p>
-<div class="note">Poradnik ma charakter psychoedukacyjny i nie zastępuje lekarza ani leczenia uzależnień. W zagrożeniu życia dzwoń pod 112. Telefon zaufania dla dorosłych: 116 123.</div>
-<script>
-document.getElementById("zapis-form").addEventListener("submit", function(e){{
-  e.preventDefault(); var f=this, m=document.getElementById("zapis-msg"), b=f.querySelector("button");
-  if(!f.email.value || f.email.value.indexOf("@")<1){{ m.textContent="Wpisz poprawny adres e-mail."; f.email.focus(); return; }}
-  if(!f.zgoda.checked){{ m.textContent="Zaznacz zgodę, żebym mógł wysłać Ci poradnik."; return; }}
-  b.disabled=true; m.textContent="Wysyłam…";
-  fetch("/zapis.php",{{method:"POST",body:new FormData(f)}}).then(function(r){{return r.json();}}).then(function(d){{
-    m.textContent=d.msg; if(d.ok){{ f.reset(); }} b.disabled=false;
-  }}).catch(function(){{ m.textContent="Coś poszło nie tak. Spróbuj ponownie za chwilę."; b.disabled=false; }});
-}});
-</script>
+{zapis_form()}
 </div></section>
 {CTA}"""
 page("/poradnik/", "Darmowy poradnik: Pierwsze 30 dni bez alkoholu",
