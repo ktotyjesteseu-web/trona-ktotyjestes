@@ -553,9 +553,10 @@ omnie = f"""<section class="hero about-bg" style="--about-bg:#0b0b0b"><div class
 <li>W trakcie studiów magisterskich z psychologii klinicznej.</li>
 <li>Twórca podcastu KTO TY JESTEŚ? – ponad 160 odcinków i ponad 500 tys. wyświetleń.</li>
 </ul>
-<h2>Jak pracuję</h2>
+<h2>Moje zasady</h2>
 <p>Nie jestem lekarzem ani psychoterapeutą. Oferuję wsparcie i psychoedukację. Gdy ktoś potrzebuje leków, detoksu albo pomocy w kryzysie, kieruję do lekarza – współpracuję z psychiatrą. Swoją pracę konsultuję z superwizorem.</p>
 <p>Jestem chrześcijaninem. Wiara jest dla mnie ważna, ale nikomu jej nie narzucam – pracuję z osobami wierzącymi i niewierzącymi.</p>
+<p><a class="btn btn-ghost" href="/jak-pracuje/#pytania">Jak wyglądają spotkania – częste pytania</a></p>
 </div></section>
 {CTA}"""
 page("/o-mnie/", "Marek Środziński – 8 lat trzeźwości | KTO TY JESTEŚ?",
