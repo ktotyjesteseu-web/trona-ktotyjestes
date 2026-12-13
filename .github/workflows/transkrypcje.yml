@@ -1,0 +1,27 @@
+name: Transkrypcje odcinków z YouTube
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 4 * * *'   # codziennie ok. 5:43 – pobiera transkrypcje nowych odcinków
+concurrency: transkrypcje
+permissions:
+  contents: write
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    env:
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz transkrypcje (oficjalne API YouTube)
+        if: env.YT_REFRESH_TOKEN != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python3 narzedzia/transkrypcje.py
+      - name: Zapisz w repozytorium
+        run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add transkrypcje || true
+          git diff --cached --quiet || (git commit -m "Transkrypcje odcinków [skip ci]" && git push)

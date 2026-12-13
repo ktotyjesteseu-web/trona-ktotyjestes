@@ -159,7 +159,7 @@ def logo_html():
 CRISIS_BAR = ('<div class="crisis-bar"><div class="wrap">W kryzysie lub myślach samobójczych dzwoń: '
               '<a href="tel:112">112</a> · telefon zaufania dla dorosłych <a href="tel:116123">116 123</a></div></div>')
 
-def page(path, title, description, body, schema=None, active=None, noindex=False):
+def page(path, title, description, body, schema=None, active=None, noindex=False, image=None):
     canonical = DOMAIN + path
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if href == active else ""}>{label}</a>' for href, label in NAV
@@ -184,7 +184,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">
+<meta property="og:image" content="{image or DOMAIN + "/assets/img/og.jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/anton-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -667,6 +667,9 @@ for post in BLOG:
            "description": post["desc"], "datePublished": post["date"], "dateModified": post["modified"],
            "author": {"@id": DOMAIN + "/#marek"}, "publisher": {"@id": DOMAIN + "/#marek"},
            "mainEntityOfPage": DOMAIN + path, "inLanguage": "pl-PL", "image": DOMAIN + "/assets/img/og.jpg"}
+    vm = re.search(r"\[\[VIDEO:([\w-]+)\]\]", post["html"])
+    og_img = f"https://i.ytimg.com/vi/{vm.group(1)}/maxresdefault.jpg" if vm else None
+    if og_img: art["image"] = og_img
     page(path, f"{short}", post["desc"], f"""<section><div class="wrap narrow article">
 <p class="crumbs"><a href="/">Strona główna</a> › <a href="/blog/">Blog</a></p>
 <h1 style="font-size:clamp(2rem,5vw,3.4rem)">{html.escape(post["title"])}</h1>
@@ -676,7 +679,7 @@ for post in BLOG:
 {CTA}""", [art, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": DOMAIN + "/"},
         {"@type": "ListItem", "position": 2, "name": "Blog", "item": DOMAIN + "/blog/"},
-        {"@type": "ListItem", "position": 3, "name": post["title"], "item": DOMAIN + path}]}])
+        {"@type": "ListItem", "position": 3, "name": post["title"], "item": DOMAIN + path}]}], image=og_img)
 
 page("/blog/", "Blog o uzależnieniach i trzeźwieniu | KTO TY JESTEŚ?",
      "Artykuły o alkoholu, benzodiazepinach, uzależnieniach i zdrowiu psychicznym. Marek Środziński, podcast KTO TY JESTEŚ?.",
