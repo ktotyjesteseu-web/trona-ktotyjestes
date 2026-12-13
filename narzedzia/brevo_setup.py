@@ -40,7 +40,7 @@ def main():
     # nadawca
     sendery = req("GET", "/senders").get("senders", [])
     print("Nadawcy w Brevo:", [(s["email"], s.get("active")) for s in sendery])
-    nad = next((s for s in sendery if s["email"].lower() == "kontakt@ktotyjestes.eu" and s.get("active")), None) \
+    nad = next((s for s in sendery if s["email"].lower() == "noreply@ktotyjestes.eu" and s.get("active")), None) \
           or next((s for s in sendery if s.get("active")), None)
     if not nad:
         sys.exit("Brak aktywnego nadawcy w Brevo – trzeba zweryfikować kontakt@ktotyjestes.eu (Senders, domains).")
