@@ -154,3 +154,8 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
 .soc:hover,.soc:focus-visible{color:#0b0b0b;background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
 .soc:hover svg path[fill="#0b0b0b"],.soc:focus-visible svg path[fill="#0b0b0b"]{fill:var(--accent)}
 @media (prefers-reduced-motion:reduce){.soc{transition:none}.soc:hover{transform:none}}
+
+/* okładka poradnika: na telefonie na całą szerokość */
+.okladka-link{display:block;flex:1 1 100%;max-width:100%}
+.okladka{display:block;width:100%;height:auto;border-radius:12px}
+@media(min-width:760px){.okladka-link{flex:0 0 240px;max-width:240px}}
