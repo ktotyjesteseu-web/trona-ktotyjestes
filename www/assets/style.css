@@ -146,3 +146,11 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
 .site-foot ul{list-style:none;padding:0}
 .site-foot a{color:var(--text)}
 .legal{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.95rem}
+
+.socials{display:flex;gap:.8rem;flex-wrap:wrap;margin:.4rem 0 0}
+.socials li{margin:0}
+.soc{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);color:var(--text);transition:color .2s,border-color .2s,background .2s,transform .2s}
+.soc svg{width:26px;height:26px}
+.soc:hover,.soc:focus-visible{color:#0b0b0b;background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.soc:hover svg path[fill="#0b0b0b"],.soc:focus-visible svg path[fill="#0b0b0b"]{fill:var(--accent)}
+@media (prefers-reduced-motion:reduce){.soc{transition:none}.soc:hover{transform:none}}
