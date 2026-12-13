@@ -39,7 +39,7 @@ def find(base):
 
 logo = Image.open(find("logo")).convert("RGB")
 logo.save(os.path.join(IMG, "logo.png"), optimize=True)
-for size, name in [(112, "logo-112.png"), (180, "apple-touch-icon.png"), (48, "favicon-48.png")]:
+for size, name in [(168, "logo-112.png"), (180, "apple-touch-icon.png"), (48, "favicon-48.png")]:
     logo.resize((size, size), Image.LANCZOS).save(os.path.join(IMG, name), optimize=True)
 
 ph = Image.open(find("zdjecie")).convert("RGB")
