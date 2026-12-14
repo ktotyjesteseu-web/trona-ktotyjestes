@@ -73,6 +73,9 @@ def main():
             s = stan.setdefault(vid, {})
             if s.get("opis") and s.get("komentarz"):
                 continue
+            # Trwa test A/B tytułu - zapis snippetu przez API mógłby go przerwać.
+            if s.get("pomin_do") and dzis < s["pomin_do"]:
+                continue
             if v.get("status", {}).get("privacyStatus") != "public":
                 continue
             if zrobione >= MAX:
