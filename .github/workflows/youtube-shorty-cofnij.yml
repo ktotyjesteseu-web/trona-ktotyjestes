@@ -1,0 +1,30 @@
+name: Cofnij zmiany w Shortach YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Tylko podgląd (1) czy zmiany (0)"
+        default: "1"
+concurrency: youtube-api
+permissions:
+  contents: write
+jobs:
+  cofnij:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git pull --ff-only -q origin main || true
+      - name: Cofnij opisy i komentarze w Shortach
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY: ${{ github.event.inputs.dry }}
+        run: python3 narzedzia/youtube_shorty_cofnij.py
+      - name: Zapisz stan
+        if: always()
+        run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add yt_linki.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Shorty – cofnięte zmiany [skip ci]" && git pull --rebase -q && git push)
