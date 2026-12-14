@@ -10,3 +10,5 @@ Lekka strona podcastu KTO TY JESTEŚ? (Marek Środziński). Bez WordPressa.
 
 Dane FTP są tylko w sekretach repozytorium (Settings → Secrets and variables → Actions):
 `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, opcjonalnie `YT_API_KEY`.
+
+Co już zrobiono i ustalenia z Markiem: zobacz `ZROBIONE.md` (czytaj przed każdą nową pracą).
