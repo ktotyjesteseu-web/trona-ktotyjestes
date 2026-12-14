@@ -17,6 +17,8 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      - name: Najnowszy stan (gdy dwa uruchomienia czekały w kolejce)
+        run: git pull --ff-only -q origin main || true
       - name: Zaproszenie w opisach i komentarz pod filmami
         if: env.YT_REFRESH_TOKEN != ''
         env:
