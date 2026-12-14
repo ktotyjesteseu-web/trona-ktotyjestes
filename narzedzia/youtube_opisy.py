@@ -47,6 +47,15 @@ def nowy_opis(opis):
         return GORA + "\n\n" + opis
     return False   # za długi opis – pomijamy
 
+def czas_s(iso):
+    import re
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    if not m:
+        return 10**6
+    h, mi, se = (int(x or 0) for x in m.groups())
+    return h * 3600 + mi * 60 + se
+
+
 def main():
     stan = json.load(open(STAN, encoding="utf-8")) if os.path.exists(STAN) else {}
     tok = access_token()
@@ -61,7 +70,7 @@ def main():
         if not page: break
     filmy = []
     for i in range(0, len(ids), 50):
-        r = req(API + "videos?part=snippet,statistics,status&id=" + ",".join(ids[i:i+50]), token=tok)
+        r = req(API + "videos?part=snippet,statistics,status,contentDetails&id=" + ",".join(ids[i:i+50]), token=tok)
         filmy += r["items"]
     filmy.sort(key=lambda v: int(v.get("statistics", {}).get("viewCount", 0)), reverse=True)
     print(f"Filmów na kanale: {len(filmy)}")
@@ -77,6 +86,9 @@ def main():
             if s.get("pomin_do") and dzis < s["pomin_do"]:
                 continue
             if v.get("status", {}).get("privacyStatus") != "public":
+                continue
+            # Shortów nie ruszamy (decyzja Marka) - do ok. 3 minut.
+            if czas_s(v.get("contentDetails", {}).get("duration", "")) <= 180:
                 continue
             if zrobione >= MAX:
                 break
@@ -118,6 +130,7 @@ def main():
             stan = {k: v for k, v in stan.items() if v}
             json.dump(stan, open(STAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     pozostalo = sum(1 for v in filmy if v.get("status", {}).get("privacyStatus") == "public"
+                    and czas_s(v.get("contentDetails", {}).get("duration", "")) > 180
                     and not (stan.get(v["id"], {}).get("opis") and stan.get(v["id"], {}).get("komentarz")))
     print(f"Przetworzono w tym uruchomieniu: {zrobione}. Zostało: {pozostalo}.")
 
