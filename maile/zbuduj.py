@@ -7,11 +7,11 @@ GRAF = "https://ktotyjestes.eu/grafiki/maile/"
 def mail_html(m, podglad=False):
     if podglad:
         img = "data:image/jpeg;base64," + base64.b64encode(open(f"/home/claude/maile/g/{m['grafika']}", "rb").read()).decode()
-        powitanie = "Cześć Tomek,"
+        powitanie = "Cześć,"
         wypisz = "#"
     else:
         img = GRAF + m["grafika"]
-        powitanie = "Cześć{% if contact.FIRSTNAME %} {{ contact.FIRSTNAME }}{% endif %},"
+        powitanie = "Cześć,"
         wypisz = "{{ unsubscribe }}"
     p = "".join(f'<p style="margin:0 0 16px">{a}</p>' for a in m["akapity"])
     extra = ""
