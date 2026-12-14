@@ -7,6 +7,7 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 
 - Odpowiedzi tylko po polsku, krótkie zdania, bez tabel, krok po kroku. Marek jest niedowidzący, pracuje na telefonie.
 - Robić całość dobrze i dopiero wtedy raportować, nie kawałkami. Komputer (Chrome) jest włączony – używać go.
+- Gdy limit YouTube API się wyczerpie albo automat czegoś nie umie, nie czekać do jutra – robić to samo w przeglądarce (YouTube Studio, konto authuser=1).
 - Decydować pod wyświetlenia i zysk, nie pod wygodę.
 - Nie podkreślać trzeźwości Marka. Podkreślać kompetencje: licencjat z psychologii, studia magisterskie z psychologii klinicznej.
 - Słownictwo: bez „doradztwo”, „porada”, „doradca”, „konsultacja” (VAT). Używać: spotkanie, rozmowa, psychoedukacja, wsparcie. Bez „terapia”, „leczenie”, „pacjent”, „psychoterapeuta”.
