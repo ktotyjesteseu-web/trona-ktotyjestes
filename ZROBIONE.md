@@ -59,6 +59,9 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 
 ## Social media
 
+- Facebook (strona „Kto ty jesteś?”): przycisk „Zarejestruj się” prowadzi do zapisów, w opisie „Bezpłatna rozmowa: ktotyjestes.eu”. W opisie jest „trzeźwy od 2020 roku” – do decyzji Marka, czy zmienić na kompetencje.
+- Instagram @ktotyjesteseu: nowy biogram (14.12.2026) z „👇 Bezpłatna rozmowa”. Link w biogramie da się zmienić tylko w aplikacji na telefonie – Marek ma ustawić https://ktotyjestes.eu/jak-pracuje/#zapisy jako pierwszy link. W Chrome Instagram jest domyślnie na koncie realisud_com (praca Marka) – po zmianach przełączać z powrotem.
+
 - Buffer: automat publikuje zaakceptowane posty (`posty_social.json`), np. posty świąteczne 17–20.12.
 
 ## Automaty (GitHub Actions w tym repozytorium)
