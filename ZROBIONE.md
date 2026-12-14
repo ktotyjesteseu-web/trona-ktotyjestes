@@ -25,7 +25,8 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 
 - Nowa strona bez WordPressa, działa od 13.12.2026. `build.py` generuje HTML, wdrożenie automatem na OVH po każdym pushu.
 - Podstrony: /alkohol/, /benzodiazepiny/, /dda/, /depresja/, /dla-bliskich/, /jak-pracuje/ (z zapisami #zapisy), /grupa-wsparcia/, /o-mnie/, /blog/, /poradnik/, /polityka-prywatnosci/.
-- Bezpłatna, 15-minutowa rozmowa: https://ktotyjestes.eu/jak-pracuje/#zapisy
+- Bezpłatna, 15-minutowa rozmowa: https://ktotyjestes.eu/jak-pracuje/#zapisy (kalendarz Cal.com, wydarzenie „Bezpłatna rozmowa (15 min)”).
+- Od 14.12.2026 w Cal.com wymagane pytanie „Skąd o mnie wiesz?”: YouTube, Google, poradnik/mail, Facebook/Instagram, polecenie, inne. Źródło każdego zapisu jest w szczegółach rezerwacji.
 - Grupa wsparcia online dla mężczyzn w pierwszym roku trzeźwości: środy 18:00, start 3.02.2027, 80 zł lub 544 zł z góry.
 - Blog: automat robi artykuły z odcinków (transkrypcje z YouTube). Artykuł „Jak przestać chcieć pić” jest.
 - Google: profil firmy założony, czeka na akceptację Google. Search Console zweryfikowane.
@@ -52,6 +53,7 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Baner nowy (styl strony, wschód słońca), opis kanału nowy, pierwszy link = zapisy.
 - Strona główna kanału: zwiastun „Pierwszy rok bez alkoholu”, Tematy (8 playlist), Popularne, Jak przestać pić, Benzodiazepiny, Filmy, Posty, Współpraca.
 - Playlisty: 9 publicznych z opisami i sortowaniem „najpopularniejsze”. Nowa „Benzodiazepiny – jak bezpiecznie odstawić”. Stare (Psychologia, Motywacja, Uzależnienia, Zagrożenia technologiczne, Wywiady, arcyKSIĄŻKI) ustawione jako prywatne, nie skasowane.
+- Komentarze: 14.12.2026 YouTube Studio nie pokazywał żadnych komentarzy bez odpowiedzi na całym kanale – Marek odpowiada na bieżąco. Narzędzie `youtube-komentarze.yml` (tryb pobierz/odpowiedz) pobiera wątki bez odpowiedzi kanału przez API i wysyła zatwierdzone odpowiedzi.
 - Kopia bazowego CTR sprzed zmian: /home/claude/min20/ctr_przed.json.
 
 ## Social media
