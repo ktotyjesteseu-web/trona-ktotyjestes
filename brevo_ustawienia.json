@@ -1,5 +1,12 @@
 {
  "list_id": 4,
  "doi_template_id": 1,
- "nadawca": "noreply@ktotyjestes.eu"
+ "nadawca": "noreply@ktotyjestes.eu",
+ "seria": {
+  "1": 2,
+  "2": 3,
+  "3": 4,
+  "4": 5,
+  "5": 6
+ }
 }
