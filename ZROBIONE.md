@@ -94,3 +94,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Po akceptacji: wrzucić mp4 do www/rolki (OVH), dodać obsługę wideo w buffer.py (Reels na IG), sprawdzić, czy TikTok jest w Buffer. Potem wyłączyć udostępnianie pliku na Dysku.
 - YouTube Studio „Pobierz” zapisuje plik tylko na komputer Marka. Takeout się nie nadaje (Dysk 11/15 GB, eksportuje cały kanał).
 - 15.12: rolki 1–4 w www/rolki (OVH) i w posty_social.json (osobne wpisy -fb i -ig, pole "wideo", typ reel). 16.12 i 18.12 już są w Bufferze, 27.12 i 29.12 wejdą same (okno 12 dni). TikTok nie jest podłączony w Bufferze (są tylko FB i IG). Udostępnianie pliku na Dysku wyłączone.
+- 15.12 wieczorem: TikTok @ktotyjestes.eu podłączony do Buffera (logowanie kodem QR zeskanowanym przez Marka). Wpisy -tt w posty_social.json. Realbud w Chrome jest wylogowany na TikToku i Marek loguje się sam.
