@@ -83,11 +83,18 @@ def main():
                    "needsApproval": False, "assets": []}
             if p.get("obraz"):
                 inp["assets"] = [{"image": {"url": p["obraz"]}}]
-            if k == "instagram":
+            if p.get("wideo"):
+                v = {"url": p["wideo"]}
+                if p.get("miniatura"): v["thumbnailUrl"] = p["miniatura"]
+                inp["assets"] = [{"video": v}]
+                inp["metadata"] = {"facebook": {"type": "reel"}} if k == "facebook" else \
+                                  {"instagram": {"type": "reel", "shouldShareToFeed": True}} if k == "instagram" else {}
+                if not inp["metadata"]: del inp["metadata"]
+            elif k == "instagram":
                 if not p.get("obraz"):
                     print("Instagram wymaga obrazu – pomijam", klucz); continue
                 inp["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
-            if k == "facebook":
+            if k == "facebook" and not p.get("wideo"):
                 fb = {"type": "post"}
                 if p.get("link") and not p.get("obraz"):
                     fb["linkAttachment"] = {"url": p["link"]}
@@ -97,7 +104,10 @@ def main():
             try:
                 r = gql(q, {"input": inp})["createPost"]
             except RuntimeError as e:
-                print("Błąd", klucz, e); continue
+                print("Błąd", klucz, e)
+                if p.get("wideo"):
+                    print("VideoAssetInput", json.dumps(gql('query { __type(name: "VideoAssetInput") { inputFields { name type { name kind ofType { name } } } } }')))
+                continue
             if "post" in r:
                 stan[klucz] = r["post"]["id"]; print("Zaplanowano", klucz, r["post"]["dueAt"])
             else:
