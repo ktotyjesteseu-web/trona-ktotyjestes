@@ -1,0 +1,38 @@
+name: Rolki z odcinka
+on:
+  workflow_dispatch:
+    inputs:
+      drive_id: {description: "ID pliku na Dysku Google (udostępniony przez link)", required: true}
+      film: {description: "ID filmu YouTube (z rolki/klipy.json)", required: true}
+      tylko: {description: "Numery klipów po przecinku (puste = wszystkie)", default: ""}
+permissions:
+  contents: read
+jobs:
+  tnij:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Narzędzia
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          python3 -m pip install --quiet faster-whisper gdown pillow
+          mkdir -p fonty
+          curl -sL -o fonty/Anton-Regular.ttf "https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf"
+          curl -sL -o fonty/SourceSans3.ttf "https://github.com/google/fonts/raw/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
+          ls -la fonty
+      - name: Pobierz z Dysku
+        run: |
+          gdown -q "https://drive.google.com/uc?id=${{ github.event.inputs.drive_id }}" -O odcinek.mp4
+          ls -la odcinek.mp4
+      - name: Tnij
+        env:
+          PLIK: odcinek.mp4
+          FILM: ${{ github.event.inputs.film }}
+          TYLKO: ${{ github.event.inputs.tylko }}
+        run: python3 narzedzia/rolki/rolki.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rolki
+          path: wynik/
+          retention-days: 14
