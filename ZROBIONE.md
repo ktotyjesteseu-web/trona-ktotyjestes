@@ -1,6 +1,6 @@
 # KTO TY JESTEŚ? – co już zrobione (czytaj przed każdą nową pracą)
 
-Stan na 14 grudnia 2026. Uzupełniaj ten plik po każdej większej zmianie.
+Stan na 15 grudnia 2026 (wieczór). Uzupełniaj ten plik po każdej większej zmianie.
 Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wygoda).
 
 ## Zasady ustalone z Markiem
@@ -63,13 +63,16 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Facebook (strona „Kto ty jesteś?”): przycisk „Zarejestruj się” prowadzi do zapisów, w opisie „Bezpłatna rozmowa: ktotyjestes.eu”. W opisie jest „trzeźwy od 2020 roku” – do decyzji Marka, czy zmienić na kompetencje.
 - Instagram @ktotyjesteseu: nowy biogram (14.12.2026) z „👇 Bezpłatna rozmowa”. Link w biogramie da się zmienić tylko w aplikacji na telefonie – Marek ma ustawić https://ktotyjestes.eu/jak-pracuje/#zapisy jako pierwszy link. W Chrome Instagram jest domyślnie na koncie realisud_com (praca Marka) – po zmianach przełączać z powrotem.
 
-- Buffer: automat publikuje zaakceptowane posty (`posty_social.json`), np. posty świąteczne 17–20.12.
+- TikTok @ktotyjestes.eu (od 15.12 w Bufferze). W Chrome na TikToku bywa zalogowany Realbud (praca Marka) – nie podłączać go. Logowanie na ktotyjestes tylko kodem QR skanowanym przez Marka; hasła nie wpisuję.
+- Buffer (kanały: Facebook, Instagram, TikTok; darmowy plan, 3 kanały, max 10 postów na kanał): automat publikuje zaakceptowane posty (`posty_social.json`), np. posty świąteczne 17–20.12.
 
 ## Automaty (GitHub Actions w tym repozytorium)
 
 - `wdrozenie.yml` – strona na OVH (push i codziennie rano).
 - `youtube-opisy.yml` – opisy i komentarze pod nowymi długimi filmami (pomija Shorty i filmy z testem A/B), codziennie po 9:05.
-- `transkrypcje.yml` – transkrypcje odcinków (14.12 zakończył się błędem – do sprawdzenia).
+- `transkrypcje.yml` – transkrypcje odcinków (tekst bez czasów; 14.12 błąd to wyczerpany limit API, działa).
+- `rolki.yml` – cięcie rolek na serwerze GitHub z pliku na Dysku (zapas; teraz tnę lokalnie).
+- `youtube-komentarze.yml` – pobieranie komentarzy bez odpowiedzi i wysyłanie zaakceptowanych odpowiedzi.
 - `buffer.yml` – posty społecznościowe.
 - `brevo.yml` – ustawienia Brevo i szablony serii powitalnej.
 - Limit YouTube API: 10 tys. jednostek dziennie, odnawia się o 9:00.
@@ -80,19 +83,24 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Wtorki 9:37 – szkic artykułu do poradnika (do akceptacji Marka).
 - 14.01.2027 10:00 – wyniki testów A/B, CTR miniatur vs ctr_przed.json, pierwsze dane zapisów ze strony.
 
-## Następne kroki
+## Rolki – jak je robię (15.12.2026)
 
-- Gotowe 15.12.2026 (w `plany/`): scenariusz odcinka „Sylwester bez alkoholu” (Marek nagrywa w tym tygodniu, publikacja do 27–28.12), 13 klipów na Reels/TikTok z 4 odcinków, plan 5 odcinków o benzodiazepinach. Transkrypcje top filmów pobrane (workflow transkrypcje ma wejście „pierwsze”).
+- Źródło: folder Pobrane na komputerze Marka (C:\Users\marek\Downloads), połączony z czatem w aplikacji Claude na komputerze. Odcinek pobieram w YouTube Studio (⋮ → Pobierz, konto authuser=1), plik ląduje w Pobranych, potem device_stage_files do workspace.
+- Klipy definiuje `rolki/klipy.json` (nr, film, frazy od/do, haczyk, koniec). `narzedzia/rolki/okna.py` robi transkrypcję faster-whisper medium tylko wokół klipów, `narzedzia/rolki/rolki.py` tnie 9:16: haczyk u góry, film w środku, napisy Anton, pasek marki, plansza końcowa z logo i ktotyjestes.eu. Czcionki z raw.githubusercontent.com (google/fonts).
+- Gotowe mp4 idą do `www/rolki/` (OVH), wpisy do `posty_social.json` z polem "wideo": osobny wpis na kanał (-fb z linkiem do odcinka i do strony, -ig i -tt z „Link w bio”). Typ reel. Buffer przyjmuje posty do 12 dni naprzód, dalsze dosyła codzienny cron.
+- Zawsze najpierw wysłać Markowi pliki i opisy do akceptacji, dopiero potem planować.
 
-- Marek nagrywa w tym tygodniu odcinek noworoczny. Potem: delirium tremens, acodin. Przy każdym: tytuł pod wyszukiwanie, miniatura w stylu kanału, opis i komentarz z zapisami, artykuł na bloga.
-- Sprawdzić błąd workflow transkrypcji.
-- Z planu rozwoju (plan.md) zostaje po stronie Marka: JDG, superwizja, OC, kontrakt z klientem, nowy cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie.
+## Stan rolek
 
-## Rolki (15.12.2026)
-- Droga: Marek wrzuca odcinek na Dysk ktotyjestes.eu (główny folder), ja ustawiam „Każda osoba mająca link” (za jego zgodą), potem workflow rolki.yml (inputs: drive_id, film, tylko). Klipy definiuje rolki/klipy.json (frazy od/do). faster-whisper medium daje czasy słów, ffmpeg robi 9:16 z napisami, haczykiem i planszą końcową. Wynik to artefakt „rolki”.
-- HJQ9u3gkfZI: Drive id 1-UdsQl7T-mxm3TuwbBAwvQadOa5wVu73. Rolki 1–4 zrobione i wysłane Markowi do akceptacji. Opisy w rolki/Opisy-rolek-1-4.txt.
-- Po akceptacji: wrzucić mp4 do www/rolki (OVH), dodać obsługę wideo w buffer.py (Reels na IG), sprawdzić, czy TikTok jest w Buffer. Potem wyłączyć udostępnianie pliku na Dysku.
-- YouTube Studio „Pobierz” zapisuje plik tylko na komputer Marka. Takeout się nie nadaje (Dysk 11/15 GB, eksportuje cały kanał).
-- 15.12: rolki 1–4 w www/rolki (OVH) i w posty_social.json (osobne wpisy -fb i -ig, pole "wideo", typ reel). 16.12 i 18.12 już są w Bufferze, 27.12 i 29.12 wejdą same (okno 12 dni). TikTok nie jest podłączony w Bufferze (są tylko FB i IG). Udostępnianie pliku na Dysku wyłączone.
-- 15.12 wieczorem: TikTok @ktotyjestes.eu podłączony do Buffera (logowanie kodem QR zeskanowanym przez Marka). Wpisy -tt w posty_social.json. Realbud w Chrome jest wylogowany na TikToku i Marek loguje się sam.
-- 15.12 noc: rolki świąteczne 11–13 (www/rolki/swieta-*.mp4) zaplanowane na FB, IG i TikToku (21.12, 23.12, 31.12 12:00). Filmy biorę z folderu Pobrane Marka przez połączenie z komputerem (device_stage_files), transkrypcja tylko okien (narzedzia/rolki/okna.py) lokalnie. Zostały klipy 5–10 (-q_V_2Gs8Mk, 0YNHFV71H8E).
+- Zaplanowane (FB, IG, TikTok, 19:00): 16.12 rolka 1 (rano bez kaca), 18.12 rolka 2 (wątroba), 21.12 rolka 11 (każdy powód jest dobry), 23.12 rolka 12 (należy ci się), 27.12 rolka 3 (sen), 29.12 rolka 4 (mgła w głowie), 31.12 12:00 rolka 13 (życzenia na nowy rok).
+- Do zrobienia: rolki 5–10 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”) i 0YNHFV71H8E („Samodzielny detoks”, bez fragmentów o suplementach i dawkach). Pliki pobrane 15.12 do Pobranych (nazwy jak tytuły filmów). Proponowane terminy od 2.01.2027 (styczeń = szczyt wyszukiwań o odstawieniu alkoholu).
+- Pliki mp4 i opisy: `rolki/Opisy-*.txt`.
+
+## Najbliższe kroki
+
+1. Odcinek „Sylwester bez alkoholu” – Marek nagrywa w najbliższych dniach (scenariusz w plany/Sylwester-bez-alkoholu-scenariusz.txt). Gdy wrzuci na YouTube (cel: do 27–28.12): miniatura w stylu kanału, tytuł pod wyszukiwanie, opis z rozdziałami i zapisami, przypięty komentarz, artykuł na blog, 2–3 rolki (pobrać z Studio do Pobranych), post FB. Wszystko do akceptacji.
+2. Rolki 5–10 (patrz wyżej).
+3. Komentarze YouTube: co kilka dni TRYB=pobierz, odpowiedzi do akceptacji Marka. 3 komentarze PILNE czekają na Marka.
+4. Wtorki: artykuł + post FB i przypinanie komentarzy (zadania mogą paść na limicie – sprawdzić i zrobić ręcznie).
+5. 14.01.2027: przegląd (testy A/B, CTR, Search Console, źródła zapisów w Cal.com).
+6. Po stronie Marka: JDG, superwizja, OC, kontrakt z klientem, cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie. Decyzja: „trzeźwy od 2020” w opisie FB.
