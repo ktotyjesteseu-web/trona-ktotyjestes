@@ -82,6 +82,8 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 
 ## Następne kroki
 
+- Gotowe 15.12.2026 (w `plany/`): scenariusz odcinka „Sylwester bez alkoholu” (Marek nagrywa w tym tygodniu, publikacja do 27–28.12), 13 klipów na Reels/TikTok z 4 odcinków, plan 5 odcinków o benzodiazepinach. Transkrypcje top filmów pobrane (workflow transkrypcje ma wejście „pierwsze”).
+
 - Marek nagrywa w tym tygodniu odcinek noworoczny. Potem: delirium tremens, acodin. Przy każdym: tytuł pod wyszukiwanie, miniatura w stylu kanału, opis i komentarz z zapisami, artykuł na bloga.
 - Sprawdzić błąd workflow transkrypcji.
 - Z planu rozwoju (plan.md) zostaje po stronie Marka: JDG, superwizja, OC, kontrakt z klientem, nowy cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie.
