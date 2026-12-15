@@ -22,10 +22,10 @@ cache = f"wynik/slowa_{FILM}.json"
 if os.path.exists(cache):
     slowa = json.load(open(cache))
 else:
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", PLIK, "-ac", "1", "-ar", "16000", "audio.wav"], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", PLIK, "-ac", "1", "-ar", "16000", "-f", "f32le", "audio.raw"], check=True)
     from faster_whisper import WhisperModel
     m = WhisperModel(os.environ.get("MODEL", "medium"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe("audio.wav", language="pl", word_timestamps=True, vad_filter=True, beam_size=1)
+    segs, _ = m.transcribe(__import__("numpy").fromfile("audio.raw", dtype="float32"), language="pl", word_timestamps=True, vad_filter=True, beam_size=1)
     slowa = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in s.words]
     json.dump(slowa, open(cache, "w"), ensure_ascii=False)
 
