@@ -114,6 +114,7 @@ for k in klipy:
     if i1 is None or i2 is None or r1 < 0.6 or r2 < 0.6:
         raport.append(f"{nr}: NIE ZNALEZIONO (od {r1:.2f}, do {r2:.2f})"); continue
     j2 = i2 + n2 - 1
+    if re.search(r"[.?!]$", slowa[i1]["w"]) and i1 < j2: i1 += 1
     t0 = max(slowa[i1]["s"] - 0.15, 0); t1 = slowa[j2]["e"] + 0.45; dl = t1 - t0
     raport.append(f"{nr}: {t0:.1f}-{t1:.1f}s ({dl:.0f}s) dopasowanie {r1:.2f}/{r2:.2f} | " + " ".join(x["w"] for x in slowa[i1:j2 + 1]))
     napisy(slowa[i1:j2 + 1], t0, f"n{nr}.ass"); nakladka(k, f"o{nr}.png"); plansza(k, f"p{nr}.png")
