@@ -1,0 +1,7 @@
+name: Test pobierania filmu
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q yt-dlp && yt-dlp -f "best[height<=720][ext=mp4]/best[height<=720]" --write-auto-subs --sub-langs pl --sub-format vtt -o "v.%(ext)s" "https://www.youtube.com/watch?v=HJQ9u3gkfZI" 2>&1 | tail -15; ls -la
