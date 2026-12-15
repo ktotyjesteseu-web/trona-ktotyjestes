@@ -57,6 +57,10 @@ jobs:
             echo '--- Zawartość www/marek na serwerze ---';
             cls -l www/marek/;
             bye"
+      - name: IndexNow (Bing) – zgłoś adresy
+        if: env.FTP_SERVER != ''
+        continue-on-error: true
+        run: sleep 20 && python3 narzedzia/indexnow.py
       - name: Brak danych FTP
         if: env.FTP_SERVER == ''
         run: echo "::warning::Strona zbudowana, ale nie wysłana – dodaj sekrety FTP_SERVER, FTP_USERNAME i FTP_PASSWORD."
