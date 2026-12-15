@@ -25,6 +25,11 @@ jobs:
         run: |
           gdown -q "https://drive.google.com/uc?id=${{ github.event.inputs.drive_id }}" -O odcinek.mp4
           ls -la odcinek.mp4
+      - uses: actions/cache@v4
+        with:
+          path: wynik/slowa_${{ github.event.inputs.film }}.json
+          key: slowa-${{ github.event.inputs.film }}-${{ github.run_id }}
+          restore-keys: slowa-${{ github.event.inputs.film }}-
       - name: Tnij
         env:
           PLIK: odcinek.mp4
@@ -32,6 +37,7 @@ jobs:
           TYLKO: ${{ github.event.inputs.tylko }}
         run: python3 narzedzia/rolki/rolki.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: rolki
           path: wynik/

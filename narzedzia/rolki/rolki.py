@@ -126,7 +126,7 @@ for k in klipy:
                     "-i", "anullsrc=r=48000:cl=stereo", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "21", "-c:a", "aac", "-b:a", "160k", f"e{nr}.mp4"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"c{nr}.mp4", "-i", f"e{nr}.mp4", "-filter_complex",
-                    "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
+                    "[0:v]setsar=1,fps=30[v0];[1:v]setsar=1,fps=30[v1];[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[a0];[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "21", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", f"wynik/rolka-{nr}.mp4"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "2", "-i", f"wynik/rolka-{nr}.mp4", "-frames:v", "1", "-vf", "scale=360:-2", f"wynik/kadr-{nr}.jpg"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-sseof", "-1", "-i", f"wynik/rolka-{nr}.mp4", "-frames:v", "1", "-vf", "scale=360:-2", f"wynik/koniec-{nr}.jpg"], check=True)
