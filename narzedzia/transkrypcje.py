@@ -44,6 +44,9 @@ def main():
             vids.append((sn["resourceId"]["videoId"], sn["title"], sn.get("description", ""), sn.get("publishedAt", "")))
         page = r.get("nextPageToken")
         if not page: break
+    pierwsze = [x for x in os.environ.get("PIERWSZE", "").split(",") if x]
+    if pierwsze:
+        vids.sort(key=lambda v: (v[0] not in pierwsze, pierwsze.index(v[0]) if v[0] in pierwsze else 0))
     done = 0
     try:
         pobierz(tok, vids)
