@@ -87,3 +87,9 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Marek nagrywa w tym tygodniu odcinek noworoczny. Potem: delirium tremens, acodin. Przy każdym: tytuł pod wyszukiwanie, miniatura w stylu kanału, opis i komentarz z zapisami, artykuł na bloga.
 - Sprawdzić błąd workflow transkrypcji.
 - Z planu rozwoju (plan.md) zostaje po stronie Marka: JDG, superwizja, OC, kontrakt z klientem, nowy cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie.
+
+## Rolki (15.12.2026)
+- Droga: Marek wrzuca odcinek na Dysk ktotyjestes.eu (główny folder), ja ustawiam „Każda osoba mająca link” (za jego zgodą), potem workflow rolki.yml (inputs: drive_id, film, tylko). Klipy definiuje rolki/klipy.json (frazy od/do). faster-whisper medium daje czasy słów, ffmpeg robi 9:16 z napisami, haczykiem i planszą końcową. Wynik to artefakt „rolki”.
+- HJQ9u3gkfZI: Drive id 1-UdsQl7T-mxm3TuwbBAwvQadOa5wVu73. Rolki 1–4 zrobione i wysłane Markowi do akceptacji. Opisy w rolki/Opisy-rolek-1-4.txt.
+- Po akceptacji: wrzucić mp4 do www/rolki (OVH), dodać obsługę wideo w buffer.py (Reels na IG), sprawdzić, czy TikTok jest w Buffer. Potem wyłączyć udostępnianie pliku na Dysku.
+- YouTube Studio „Pobierz” zapisuje plik tylko na komputer Marka. Takeout się nie nadaje (Dysk 11/15 GB, eksportuje cały kanał).
