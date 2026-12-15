@@ -29,7 +29,8 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Bezpłatna, 15-minutowa rozmowa: https://ktotyjestes.eu/jak-pracuje/#zapisy (kalendarz Cal.com, wydarzenie „Bezpłatna rozmowa (15 min)”).
 - Od 14.12.2026 w Cal.com wymagane pytanie „Skąd o mnie wiesz?”: YouTube, Google, poradnik/mail, Facebook/Instagram, polecenie, inne. Źródło każdego zapisu jest w szczegółach rezerwacji.
 - Grupa wsparcia online dla mężczyzn w pierwszym roku trzeźwości: środy 18:00, start 3.02.2027, 80 zł lub 544 zł z góry.
-- Blog: automat robi artykuły z odcinków (transkrypcje z YouTube). Artykuł „Jak przestać chcieć pić” jest.
+- Blog: automat robi artykuły z odcinków (transkrypcje z YouTube). Artykuły: „Jak przestać chcieć pić”, „Święta bez alkoholu” (15.12.2026, post FB 15.12 19:30). Film w artykule wyświetla się jako miniatura z linkiem do YouTube.
+- 15.12.2026 wtorkowe zadania (artykuł, przypinanie) nie ruszyły – skończył się limit użycia konta. Zrobione ręcznie. Przy braku limitu sprawdzać w wtorki, czy zadania przeszły.
 - Google: profil firmy założony, czeka na akceptację Google. Search Console zweryfikowane.
 - Mierzenie zapisów z YouTube: dopiero po kilku tygodniach działania strony (pierwszy przegląd 14.01.2027).
 
