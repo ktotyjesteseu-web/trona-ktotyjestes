@@ -1,0 +1,21 @@
+name: Podcast – lista odcinków i okładki
+on: workflow_dispatch
+concurrency: youtube-api
+permissions:
+  contents: write
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q pillow
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 narzedzia/youtube_lista.py
+      - run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add podcast_odcinki.json www/podcast/img
+          git diff --cached --quiet || (git commit -m "Podcast: lista odcinków i okładki [skip ci]" && git pull --rebase -q && git push)
