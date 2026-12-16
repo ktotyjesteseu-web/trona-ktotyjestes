@@ -1,6 +1,8 @@
 # KTO TY JESTEŚ? – ustawienia serwera (OVH / Apache)
 # Nowa strona ma pierwszeństwo przed starym WordPressem (index.php)
 DirectoryIndex index.html index.php
+# Bez listowania katalogów
+Options -Indexes
 RewriteEngine On
 # Adres bez www
 RewriteCond %{HTTP_HOST} ^www\. [NC]
@@ -8,6 +10,8 @@ RewriteRule ^ https://ktotyjestes.eu%{REQUEST_URI} [L,R=301]
 # Zawsze HTTPS (na OVH zapytania HTTPS przychodzą na port 443)
 RewriteCond %{SERVER_PORT} ^80$
 RewriteRule ^ https://ktotyjestes.eu%{REQUEST_URI} [L,R=301]
+# Katalog roboczy formularza niedostępny z zewnątrz
+RewriteRule ^cache/ - [F,L]
 # Stare adresy z WordPressa
 RewriteRule ^sample-page/kontakt/?$ https://ktotyjestes.eu/jak-pracuje/ [L,R=301]
 RewriteRule ^kontakt/?$ https://ktotyjestes.eu/jak-pracuje/ [L,R=301]
@@ -42,4 +46,12 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://app.cal.com https://cal.com; frame-src https://cal.com https://app.cal.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
 </IfModule>

@@ -29,6 +29,16 @@ $czasy = array_filter(explode(',', @file_get_contents($plik) ?: ''), fn($t) => $
 if (count($czasy) >= 5) wynik(false, 'Zbyt wiele prób. Spróbuj za godzinę.', 429);
 $czasy[] = time();
 @file_put_contents($plik, implode(',', $czasy));
+// limit na adres e-mail: 1 mail potwierdzający na 24 h
+$pe = $dir . '/email_' . md5(strtolower($email)) . '.txt';
+if (is_file($pe) && filemtime($pe) > time() - 86400) wynik(true, 'Mail z linkiem potwierdzającym już wysłałem. Sprawdź skrzynkę, także folder Spam.');
+@touch($pe);
+// limit całego formularza: najwyżej 40 zapisów na godzinę (ochrona przed masową wysyłką)
+$pg = $dir . '/zapisy_wszystkie.txt';
+$wsz = array_filter(explode(',', @file_get_contents($pg) ?: ''), fn($t) => $t && $t > time() - 3600);
+if (count($wsz) >= 40) wynik(false, 'Chwilowo zbyt wiele zapisów. Spróbuj za godzinę.', 429);
+$wsz[] = time();
+@file_put_contents($pg, implode(',', $wsz));
 
 $dane = [
   'email' => $email,

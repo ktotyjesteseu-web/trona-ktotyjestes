@@ -64,7 +64,7 @@ function latest_from_rss() {
             'id' => $id,
             'title' => (string) $entry->title,
             'url' => 'https://www.youtube.com/watch?v=' . $id,
-            'thumb' => 'https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg',
+            'thumb' => is_file(__DIR__ . '/assets/yt/' . $id . '.jpg') ? '/assets/yt/' . $id . '.jpg' : 'https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg',
             'published' => (string) $entry->published,
             'description' => mb_substr((string) $media->group->description, 0, 400),
         ];
@@ -97,7 +97,7 @@ function popular_from_api($key) {
             'id' => $id,
             'title' => $it['snippet']['title'],
             'url' => 'https://www.youtube.com/watch?v=' . $id,
-            'thumb' => 'https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg',
+            'thumb' => is_file(__DIR__ . '/assets/yt/' . $id . '.jpg') ? '/assets/yt/' . $id . '.jpg' : 'https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg',
             'published' => $it['snippet']['publishedAt'],
             'views' => (int)($it['statistics']['viewCount'] ?? 0),
             'description' => mb_substr($it['snippet']['description'] ?? '', 0, 400),

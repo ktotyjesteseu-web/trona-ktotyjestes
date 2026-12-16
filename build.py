@@ -56,9 +56,20 @@ def yt_search(q):
     from urllib.parse import quote
     return f"{YT}/search?query={quote(q)}"
 
+def yt_thumb(vid):
+    """Miniatura odcinka z własnego serwera (pobierana przy budowie); gdy się nie da – z YouTube."""
+    rel = f"assets/yt/{vid}.jpg"; path = os.path.join(OUT, rel)
+    if not os.path.exists(path):
+        try:
+            import urllib.request
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with urllib.request.urlopen(f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg", timeout=8) as f:
+                open(path, "wb").write(f.read())
+        except Exception:
+            return f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"
+    return "/" + rel
+
 def book(label="Umów bezpłatną rozmowę", cls="btn"):
-    if CAL_LINK:
-        return f'<a class="{cls}" href="https://cal.com/{CAL_LINK}" data-cal-link="{CAL_LINK}" data-cal-config=\'{{"layout":"month_view"}}\'>{label}</a>'
     return f'<a class="{cls}" href="{BOOKING_URL}">{label}</a>'
 
 CAL_SCRIPT = """<script>(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
@@ -104,7 +115,7 @@ def latest_cards():
         y, m, dd = v["published"][:10].split("-")
         cards.append(
             f'<a class="ep" href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener"><div class="thumb">'
-            f'<img src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>'
+            f'<img src="{yt_thumb(v["id"])}" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>'
             f'<div class="body"><h3>{html.escape(v["title"])}</h3><p>{html.escape(d)}</p>'
             f'<time datetime="{v["published"]}">{int(dd)} {MONTHS[int(m)-1]} {y}</time></div></a>')
     return "".join(cards)
@@ -135,7 +146,7 @@ VIDEOS = {
 def video_cards(ids):
     return "".join(
         f'<a class="ep" href="https://www.youtube.com/watch?v={i}" rel="noopener"><div class="thumb">'
-        f'<img src="https://i.ytimg.com/vi/{i}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>'
+        f'<img src="{yt_thumb(i)}" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>'
         f'<div class="body"><h3>{html.escape(VIDEOS[i][0])}</h3><time>{VIDEOS[i][1]} wyświetleń</time></div></a>' for i in ids)
 
 def topic_videos(ids, query, label):
@@ -227,7 +238,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
   </div>
 </footer>
 <script src="/assets/main.js?v={JS_V}" defer></script>
-{CAL_SCRIPT if CAL_LINK else ""}
+{CAL_SCRIPT if (CAL_LINK and 'id="kalendarz"' in body) else ""}
 </body>
 </html>
 """
@@ -740,7 +751,7 @@ def pl_date(iso):
 def video_embed(vid):
     title = VIDEOS.get(vid, ("Obejrzyj odcinek na YouTube", ""))[0]
     return (f'<a class="ep" href="https://www.youtube.com/watch?v={vid}" rel="noopener" style="max-width:520px;margin:1.5rem 0">'
-            f'<div class="thumb"><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">'
+            f'<div class="thumb"><img src="{yt_thumb(vid)}" alt="" loading="lazy" width="320" height="180">'
             f'<span class="play" aria-hidden="true">▶</span></div><div class="body"><h3>{html.escape(title)}</h3><time>Obejrzyj na YouTube</time></div></a>')
 
 for post in BLOG:

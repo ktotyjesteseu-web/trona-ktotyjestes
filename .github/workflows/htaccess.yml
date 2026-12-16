@@ -1,0 +1,37 @@
+name: Serwer – .htaccess (nagłówki bezpieczeństwa)
+on:
+  workflow_dispatch:
+    inputs:
+      tryb: {description: "pokaz = tylko porównanie, wgraj = wgraj z kopią i cofnięciem przy błędzie", default: "pokaz"}
+jobs:
+  htaccess:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq lftp >/dev/null
+      - name: Pobierz obecny .htaccess i porównaj
+        run: |
+          lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "set sftp:auto-confirm yes; get www/marek/.htaccess -o stary.htaccess; bye" || touch stary.htaccess
+          diff stary.htaccess www/htaccess.txt || true
+      - name: Wgraj i sprawdź
+        if: github.event.inputs.tryb == 'wgraj'
+        run: |
+          cp stary.htaccess kopia-$(date +%F).htaccess
+          lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "set sftp:auto-confirm yes; put www/htaccess.txt -o www/marek/.htaccess; bye"
+          sleep 5
+          ok=1
+          for u in / /jak-pracuje/ /poradnik/ /odcinki.php /podcast/rss.xml; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "https://ktotyjestes.eu$u"); echo "$u $c"
+            [ "$c" = "200" ] || ok=0
+          done
+          if [ $ok = 0 ]; then
+            echo "BŁĄD – przywracam stary .htaccess"
+            lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "set sftp:auto-confirm yes; put stary.htaccess -o www/marek/.htaccess; bye"
+            exit 1
+          fi
+          curl -sI https://ktotyjestes.eu/ | grep -iE "strict-transport|content-security|x-frame|x-content-type|referrer-policy|permissions-policy"
+          echo "assets/: $(curl -s -o /dev/null -w '%{http_code}' https://ktotyjestes.eu/assets/)  grafiki/: $(curl -s -o /dev/null -w '%{http_code}' https://ktotyjestes.eu/grafiki/)"
