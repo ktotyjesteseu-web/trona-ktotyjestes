@@ -173,3 +173,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 23:13: Spotify 6BpL… już na naszym RSS: nowy tytuł, opis, okładka, miniatury odcinków; stare krótkie odcinki zniknęły. Merge zakończony. Jutrzejsze sprawdzenie (21:13) tylko kontrolne.
 - 17.12 0:10: Facebook (strona Kto ty jesteś?, przełączenie z Realbud przez menu profilu) – dodany link „Posłuchaj podcastu na Spotify” (Informacje → Linki). Posta o zmianie NIE publikowałem.
 - 17.12 0:10: Apple Podcasts (id1643009534) już na naszym RSS: nowy tytuł, 62 odcinki. Amazon i inne – sprawdzenie 23.12.
+- 17.12 0:15: Pocket Casts już na nowym RSS (tytuł z nazwiskiem). Amazon Music – nie mam dostępu do strony (zablokowana dla mnie), Castbox – wyszukiwarka nic nie pokazuje, Podcast Addict – strona zablokowana. 23.12 sprawdzić ponownie albo poprosić Marka o zerknięcie w aplikacji Amazon Music.
