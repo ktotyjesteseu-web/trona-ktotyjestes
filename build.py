@@ -20,7 +20,7 @@ SOCIAL = {
     "Facebook": "https://www.facebook.com/ktotyjestes.eu",
     "Instagram": "https://www.instagram.com/ktotyjesteseu",
     "TikTok": "https://www.tiktok.com/@ktotyjestes.eu",
-    "Spotify": "https://open.spotify.com/show/5vIQDpx6eqxVBDPOzPZFr1",
+    "Spotify": "https://open.spotify.com/show/6BpLZTTZBNxmoYYwVRCvNo",
 }
 
 import hashlib

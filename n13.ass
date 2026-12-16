@@ -1,0 +1,50 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Anton,96,&H00FFFFFF,&H00FFFFFF,&H000B0B0B,&H00000000,0,0,0,0,100,100,1,0,1,7,0,2,70,70,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:04.00,N,,0,0,0,,PRZEDE WSZYSTKIM ŻYCZĘ
+Dialogue: 0,0:00:04.00,0:00:07.44,N,,0,0,0,,CI WOLNOŚCI W
+Dialogue: 0,0:00:07.44,0:00:10.66,N,,0,0,0,,NOWYM ROKU
+Dialogue: 0,0:00:10.66,0:00:16.16,N,,0,0,0,,BEZ IDEALNOŚCI
+Dialogue: 0,0:00:16.16,0:00:16.68,N,,0,0,0,,NIE ŻYCZĘ CI
+Dialogue: 0,0:00:16.68,0:00:17.60,N,,0,0,0,,IDEALNOŚCI
+Dialogue: 0,0:00:17.60,0:00:19.20,N,,0,0,0,,NIE ŻYCZĘ CI
+Dialogue: 0,0:00:19.20,0:00:20.98,N,,0,0,0,,PERFEKCYJNOŚCI
+Dialogue: 0,0:00:20.98,0:00:22.52,N,,0,0,0,,NIE ŻYCZĘ CI
+Dialogue: 0,0:00:22.52,0:00:23.94,N,,0,0,0,,PERFEKCYJNEJ KONTROLI NAD
+Dialogue: 0,0:00:23.94,0:00:27.11,N,,0,0,0,,WSZYSTKIM
+Dialogue: 0,0:00:27.11,0:00:28.71,N,,0,0,0,,NIE ŻYCZĘ CI
+Dialogue: 0,0:00:28.71,0:00:31.35,N,,0,0,0,,UDAWANEGO SZCZĘŚCIA
+Dialogue: 0,0:00:31.35,0:00:39.10,N,,0,0,0,,ŻYCZĘ CI WOLNOŚCI
+Dialogue: 0,0:00:39.10,0:00:40.30,N,,0,0,0,,TAKIEJ
+Dialogue: 0,0:00:40.30,0:00:43.60,N,,0,0,0,,W KTÓREJ NIE
+Dialogue: 0,0:00:43.60,0:00:44.36,N,,0,0,0,,MUSISZ UCIEKAĆ W
+Dialogue: 0,0:00:44.36,0:00:46.34,N,,0,0,0,,ŻADNE SUBSTANCJE
+Dialogue: 0,0:00:46.34,0:00:48.30,N,,0,0,0,,TAKIEJ
+Dialogue: 0,0:00:48.30,0:00:49.46,N,,0,0,0,,W KTÓREJ MOŻESZ
+Dialogue: 0,0:00:49.46,0:00:52.66,N,,0,0,0,,CZUĆ I PRZETRWAĆ
+Dialogue: 0,0:00:52.66,0:00:54.78,N,,0,0,0,,CZUJĄC BEZ ZAGŁUSZANIA
+Dialogue: 0,0:00:54.78,0:00:56.46,N,,0,0,0,,TYCH UCZUĆ
+Dialogue: 0,0:00:56.46,0:00:57.72,N,,0,0,0,,TAKIEJ WOLNOŚCI
+Dialogue: 0,0:00:57.72,0:00:59.30,N,,0,0,0,,W KTÓREJ UCZYSZ
+Dialogue: 0,0:00:59.30,0:01:00.54,N,,0,0,0,,SIĘ ŻYĆ NA
+Dialogue: 0,0:01:00.54,0:01:01.36,N,,0,0,0,,TRZEŹWO DZIEŃ PO
+Dialogue: 0,0:01:01.36,0:01:02.70,N,,0,0,0,,DNIU
+Dialogue: 0,0:01:02.70,0:01:03.30,N,,0,0,0,,I SPRAWIA CI
+Dialogue: 0,0:01:03.30,0:01:04.92,N,,0,0,0,,TO CORAZ WIĘKSZĄ
+Dialogue: 0,0:01:04.92,0:01:05.46,N,,0,0,0,,RADOŚĆ
+Dialogue: 0,0:01:05.46,0:01:06.98,N,,0,0,0,,BO TRZEŹWOŚĆ TO
+Dialogue: 0,0:01:06.98,0:01:08.46,N,,0,0,0,,NIE JEST KARA
+Dialogue: 0,0:01:08.46,0:01:09.36,N,,0,0,0,,CHOCIAŻ CZASAMI MOŻE
+Dialogue: 0,0:01:09.36,0:01:10.38,N,,0,0,0,,SIĘ TAK NA
+Dialogue: 0,0:01:10.38,0:01:12.08,N,,0,0,0,,POCZĄTKU WYDAWAĆ
+Dialogue: 0,0:01:12.08,0:01:13.82,N,,0,0,0,,TO JEST ODZYSKIWANIE
+Dialogue: 0,0:01:13.82,0:01:16.42,N,,0,0,0,,SIEBIE DZIEŃ PO
+Dialogue: 0,0:01:16.42,0:01:17.48,N,,0,0,0,,DNIU

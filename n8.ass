@@ -1,0 +1,44 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Anton,96,&H00FFFFFF,&H00FFFFFF,&H000B0B0B,&H00000000,0,0,0,0,100,100,1,0,1,7,0,2,70,70,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.51,N,,0,0,0,,JEŻELI MASZ JAKIEKOLWIEK
+Dialogue: 0,0:00:01.51,0:00:02.93,N,,0,0,0,,Z TYCH OBJAWÓW
+Dialogue: 0,0:00:02.93,0:00:03.99,N,,0,0,0,,KTÓRE WYMIENIŁEM
+Dialogue: 0,0:00:03.99,0:00:05.89,N,,0,0,0,,ZDECYDOWANIE TA METODA
+Dialogue: 0,0:00:05.89,0:00:07.05,N,,0,0,0,,DETOKSU NIE JEST
+Dialogue: 0,0:00:07.05,0:00:07.69,N,,0,0,0,,DLA CIEBIE
+Dialogue: 0,0:00:07.69,0:00:08.43,N,,0,0,0,,JEŻELI CHCESZ WTEDY
+Dialogue: 0,0:00:08.43,0:00:09.35,N,,0,0,0,,ODSTAWIĆ ALKOHOL
+Dialogue: 0,0:00:09.35,0:00:11.43,N,,0,0,0,,RÓB TO KLINICZNIE
+Dialogue: 0,0:00:11.43,0:00:12.27,N,,0,0,0,,RÓB TO PO
+Dialogue: 0,0:00:12.27,0:00:14.25,N,,0,0,0,,PROSTU POD OPIEKĄ
+Dialogue: 0,0:00:14.25,0:00:18.33,N,,0,0,0,,LEKARZY
+Dialogue: 0,0:00:18.33,0:00:19.25,N,,0,0,0,,WAŻNE JEST TO
+Dialogue: 0,0:00:19.25,0:00:19.79,N,,0,0,0,,ŻE JEŻELI JUŻ
+Dialogue: 0,0:00:19.79,0:00:21.51,N,,0,0,0,,PRÓBOWAŁEŚ
+Dialogue: 0,0:00:21.51,0:00:22.29,N,,0,0,0,,NAWET CZUJESZ
+Dialogue: 0,0:00:22.29,0:00:22.97,N,,0,0,0,,ŻE MOŻE PÓJŚĆ
+Dialogue: 0,0:00:22.97,0:00:24.31,N,,0,0,0,,LEPIEJ TYM RAZEM
+Dialogue: 0,0:00:24.31,0:00:26.41,N,,0,0,0,,JEŻELI MASZ HISTORIĘ
+Dialogue: 0,0:00:26.41,0:00:28.91,N,,0,0,0,,NAPADÓW EPILEPSJI ALKOHOLOWEJ
+Dialogue: 0,0:00:28.91,0:00:30.93,N,,0,0,0,,BĄDŹ DELIRIUM TREMENS
+Dialogue: 0,0:00:30.93,0:00:32.93,N,,0,0,0,,NO NIESTETY
+Dialogue: 0,0:00:32.93,0:00:33.43,N,,0,0,0,,ALE TEŻ BYĆ
+Dialogue: 0,0:00:33.43,0:00:34.03,N,,0,0,0,,MOŻE STETY
+Dialogue: 0,0:00:34.03,0:00:35.73,N,,0,0,0,,MUSISZ ZGŁOSIĆ SIĘ
+Dialogue: 0,0:00:35.73,0:00:38.01,N,,0,0,0,,PO POMOC MEDYCZNĄ
+Dialogue: 0,0:00:38.01,0:00:38.95,N,,0,0,0,,DLACZEGO?
+Dialogue: 0,0:00:38.95,0:00:40.33,N,,0,0,0,,ŻEBY NIE RYZYKOWAĆ
+Dialogue: 0,0:00:40.33,0:00:41.11,N,,0,0,0,,ŻYCIEM
+Dialogue: 0,0:00:41.11,0:00:46.34,N,,0,0,0,,BO TE OBJAWY
+Dialogue: 0,0:00:46.34,0:00:49.30,N,,0,0,0,,MOGĄ BYĆ NIEZAUŁATWIONE
+Dialogue: 0,0:00:49.30,0:00:50.06,N,,0,0,0,,MEDYCZNIE
+Dialogue: 0,0:00:50.06,0:00:51.96,N,,0,0,0,,PO PROSTU ŚMIERTELNE

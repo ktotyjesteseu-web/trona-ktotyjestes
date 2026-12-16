@@ -3,8 +3,8 @@ DRY=1 – tylko lista. Kończy się czysto przy wyczerpaniu limitu (uruchom pono
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from youtube_opisy import req, access_token, API, Limit
-NOWY = "https://open.spotify.com/show/5vIQDpx6eqxVBDPOzPZFr1"
-STARE = re.compile(r"https?://(?:spoti\.fi/[A-Za-z0-9]+|anchor\.fm/\S+|podcasters\.spotify\.com/\S+|creators\.spotify\.com/\S+|open\.spotify\.com/show/(?!5vIQDpx6eqxVBDPOzPZFr1)\S+)")
+NOWY = "https://open.spotify.com/show/6BpLZTTZBNxmoYYwVRCvNo"
+STARE = re.compile(r"https?://(?:spoti\.fi/[A-Za-z0-9]+|anchor\.fm/\S+|podcasters\.spotify\.com/\S+|creators\.spotify\.com/\S+|open\.spotify\.com/show/(?!6BpLZTTZBNxmoYYwVRCvNo)\S+)")
 DRY = os.environ.get("DRY") == "1"
 t = access_token()
 ch = req(API + "channels?part=contentDetails&mine=true", token=t)["items"][0]

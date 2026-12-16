@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Anton,96,&H00FFFFFF,&H00FFFFFF,&H000B0B0B,&H00000000,0,0,0,0,100,100,1,0,1,7,0,2,70,70,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.05,N,,0,0,0,,DAJCIE SOBIE CZAS
+Dialogue: 0,0:00:01.05,0:00:01.51,N,,0,0,0,,TO NIE BĘDZIE
+Dialogue: 0,0:00:01.51,0:00:01.65,N,,0,0,0,,TAK
+Dialogue: 0,0:00:01.65,0:00:02.31,N,,0,0,0,,ŻE TEN DETOKS
+Dialogue: 0,0:00:02.31,0:00:03.67,N,,0,0,0,,POTRWA DZIEŃ CZY
+Dialogue: 0,0:00:03.67,0:00:04.99,N,,0,0,0,,DWA
+Dialogue: 0,0:00:04.99,0:00:06.41,N,,0,0,0,,ORGANIZM MUSI PRZYWYKNĄĆ
+Dialogue: 0,0:00:06.41,0:00:08.39,N,,0,0,0,,ORGANIZM JEST OSŁABIONY
+Dialogue: 0,0:00:08.39,0:00:09.03,N,,0,0,0,,MOŻECIE CZUĆ SIĘ
+Dialogue: 0,0:00:09.03,0:00:10.27,N,,0,0,0,,JAK ZWATY
+Dialogue: 0,0:00:10.27,0:00:10.89,N,,0,0,0,,MOŻECIE CZUĆ SIĘ
+Dialogue: 0,0:00:10.89,0:00:12.73,N,,0,0,0,,BEZSILNI
+Dialogue: 0,0:00:12.73,0:00:13.93,N,,0,0,0,,BĘDZIECIE SIĘ POCIĆ
+Dialogue: 0,0:00:13.93,0:00:15.05,N,,0,0,0,,BĘDZIECIE MIEĆ LĘKI
+Dialogue: 0,0:00:15.05,0:00:17.07,N,,0,0,0,,PRAWDOPODOBNIE
+Dialogue: 0,0:00:17.07,0:00:17.79,N,,0,0,0,,UNIKAJCIE
+Dialogue: 0,0:00:17.79,0:00:20.69,N,,0,0,0,,JAK JUŻ MÓWIŁEM
+Dialogue: 0,0:00:20.69,0:00:21.45,N,,0,0,0,,KOFEINY
+Dialogue: 0,0:00:21.45,0:00:22.15,N,,0,0,0,,ALE STARAJCIE SIĘ
+Dialogue: 0,0:00:22.15,0:00:23.27,N,,0,0,0,,TEŻ BYĆ Z
+Dialogue: 0,0:00:23.27,0:00:23.89,N,,0,0,0,,DALA OD CIĘŻKICH
+Dialogue: 0,0:00:23.89,0:00:24.29,N,,0,0,0,,EMOCJI
+Dialogue: 0,0:00:24.29,0:00:26.19,N,,0,0,0,,ODKŁADAĆ WAŻNE RECYZJE
+Dialogue: 0,0:00:26.19,0:00:30.85,N,,0,0,0,,NA PÓŹNIEJ
+Dialogue: 0,0:00:30.85,0:00:32.47,N,,0,0,0,,STRESUJĄCE ZADANIA RACZEJ
+Dialogue: 0,0:00:32.47,0:00:34.69,N,,0,0,0,,RÓWNIEŻ BYM W
+Dialogue: 0,0:00:34.69,0:00:36.01,N,,0,0,0,,TYM CZASIE SOBIE
+Dialogue: 0,0:00:36.01,0:00:37.31,N,,0,0,0,,ODPUŚCIŁ
+Dialogue: 0,0:00:37.31,0:00:37.97,N,,0,0,0,,JEŚLI NIE MOŻESZ
+Dialogue: 0,0:00:37.97,0:00:38.55,N,,0,0,0,,SPAĆ
+Dialogue: 0,0:00:38.55,0:00:41.09,N,,0,0,0,,NO TO MOŻNA
+Dialogue: 0,0:00:41.09,0:00:42.05,N,,0,0,0,,SPRÓBOWAĆ MELISY
+Dialogue: 0,0:00:42.05,0:00:46.47,N,,0,0,0,,MOŻNA SPRÓBOWAĆ SZYSZEK
+Dialogue: 0,0:00:46.47,0:00:51.81,N,,0,0,0,,CHMIELU LUB PREPARATÓW
+Dialogue: 0,0:00:51.81,0:00:53.51,N,,0,0,0,,ZIOŁOWYCH NA SEN
+Dialogue: 0,0:00:53.51,0:00:55.79,N,,0,0,0,,KTÓRYCH JEST DOSYĆ
+Dialogue: 0,0:00:55.79,0:00:56.71,N,,0,0,0,,SPORO
+Dialogue: 0,0:00:56.71,0:00:57.27,N,,0,0,0,,TEN SEN BĘDZIE
+Dialogue: 0,0:00:57.27,0:00:58.51,N,,0,0,0,,ZBAWIENNY
+Dialogue: 0,0:00:58.51,0:00:59.49,N,,0,0,0,,NA POCZĄTKU BĘDZIECIE
+Dialogue: 0,0:00:59.49,0:01:01.51,N,,0,0,0,,SIĘ PEWNIE WIERCIĆ
+Dialogue: 0,0:01:01.51,0:01:02.33,N,,0,0,0,,DŁUGO ZASYPIAĆ
+Dialogue: 0,0:01:02.33,0:01:03.07,N,,0,0,0,,CZĘSTO BUDZIĆ W
+Dialogue: 0,0:01:03.07,0:01:03.89,N,,0,0,0,,NOCY SPOCENI
+Dialogue: 0,0:01:03.89,0:01:04.67,N,,0,0,0,,ZMIENIAĆ POŚCIEL
+Dialogue: 0,0:01:04.67,0:01:06.89,N,,0,0,0,,PIZZAMĘ ITD
+Dialogue: 0,0:01:06.89,0:01:08.15,N,,0,0,0,,ALE TO MIJA
+Dialogue: 0,0:01:08.15,0:01:10.29,N,,0,0,0,,TO NAPRAWDĘ MIJA

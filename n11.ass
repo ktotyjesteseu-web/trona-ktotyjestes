@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Anton,96,&H00FFFFFF,&H00FFFFFF,&H000B0B0B,&H00000000,0,0,0,0,100,100,1,0,1,7,0,2,70,70,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.69,N,,0,0,0,,JEŚLI JEST SMUTNO
+Dialogue: 0,0:00:01.69,0:00:02.85,N,,0,0,0,,TO ŻEBY SIĘ
+Dialogue: 0,0:00:02.85,0:00:03.41,N,,0,0,0,,POCIESZYĆ
+Dialogue: 0,0:00:03.41,0:00:05.15,N,,0,0,0,,JEŚLI JEST WESOŁO
+Dialogue: 0,0:00:05.15,0:00:05.69,N,,0,0,0,,TO ŻEBY COŚ
+Dialogue: 0,0:00:05.69,0:00:06.91,N,,0,0,0,,UCZCIĆ
+Dialogue: 0,0:00:06.91,0:00:08.91,N,,0,0,0,,JEŻELI JEST STRES
+Dialogue: 0,0:00:08.91,0:00:10.07,N,,0,0,0,,TO ŻEBY SIĘ
+Dialogue: 0,0:00:10.07,0:00:11.17,N,,0,0,0,,ROZLUŹNIĆ
+Dialogue: 0,0:00:11.17,0:00:13.35,N,,0,0,0,,JEŻELI JEST SAMOTNOŚĆ
+Dialogue: 0,0:00:13.35,0:00:14.57,N,,0,0,0,,TO ŻEBY JĄ
+Dialogue: 0,0:00:14.57,0:00:16.47,N,,0,0,0,,JAKOŚ ZAGŁUSZYĆ
+Dialogue: 0,0:00:16.47,0:00:19.13,N,,0,0,0,,JEŻELI JEST TŁUM
+Dialogue: 0,0:00:19.13,0:00:19.63,N,,0,0,0,,TO ŻEBY SIĘ
+Dialogue: 0,0:00:19.63,0:00:22.15,N,,0,0,0,,DO NIEGO DOPASOWAĆ
+Dialogue: 0,0:00:22.15,0:00:24.19,N,,0,0,0,,JEŚLI JEST SUKCES
+Dialogue: 0,0:00:24.19,0:00:24.83,N,,0,0,0,,TO PRZECIEŻ MUSI
+Dialogue: 0,0:00:24.83,0:00:29.31,N,,0,0,0,,BYĆ NAGRODA
+Dialogue: 0,0:00:29.31,0:00:32.07,N,,0,0,0,,JEŚLI JEST PORAŻKA
+Dialogue: 0,0:00:32.07,0:00:32.59,N,,0,0,0,,TO PRZECIEŻ TRZEBA
+Dialogue: 0,0:00:32.59,0:00:38.98,N,,0,0,0,,SIĘ JAKOŚ POCIESZYĆ
+Dialogue: 0,0:00:38.98,0:00:39.78,N,,0,0,0,,DLATEGO POWIEM TO
+Dialogue: 0,0:00:39.78,0:00:41.34,N,,0,0,0,,BARDZO JASNO I
+Dialogue: 0,0:00:41.34,0:00:44.64,N,,0,0,0,,BARDZO DOBITNIE
+Dialogue: 0,0:00:44.64,0:00:48.00,N,,0,0,0,,DLA OSOBY UZALEŻNIONEJ
+Dialogue: 0,0:00:48.00,0:00:51.58,N,,0,0,0,,KAŻDY POWÓD JEST
+Dialogue: 0,0:00:51.58,0:00:53.08,N,,0,0,0,,DOBRY
+Dialogue: 0,0:00:53.08,0:00:54.58,N,,0,0,0,,ŻEBY SIĘ NAPIĆ
+Dialogue: 0,0:00:54.58,0:00:58.68,N,,0,0,0,,ALBO COŚ WZIĄĆ
+Dialogue: 0,0:00:58.68,0:01:02.41,N,,0,0,0,,ALE TUTAJ ABSOLUTNIE
+Dialogue: 0,0:01:02.41,0:01:03.09,N,,0,0,0,,NIE CHODZI O
+Dialogue: 0,0:01:03.09,0:01:03.65,N,,0,0,0,,POWÓD
+Dialogue: 0,0:01:03.65,0:01:05.77,N,,0,0,0,,TYLKO CHODZI O
+Dialogue: 0,0:01:05.77,0:01:07.57,N,,0,0,0,,CHOROBĘ
+Dialogue: 0,0:01:07.57,0:01:09.07,N,,0,0,0,,BO JA UJMUJĘ
+Dialogue: 0,0:01:09.07,0:01:11.11,N,,0,0,0,,TO ZUPEŁNIE ODWROTNIE
+Dialogue: 0,0:01:11.11,0:01:15.53,N,,0,0,0,,DLA OSOBY UZALEŻNIONEJ
+Dialogue: 0,0:01:15.53,0:01:17.43,N,,0,0,0,,KAŻDY POWÓD
+Dialogue: 0,0:01:17.43,0:01:18.89,N,,0,0,0,,KTÓRY BYŁ POWODEM
+Dialogue: 0,0:01:18.89,0:01:20.49,N,,0,0,0,,DO ZAŻYWANIA JAKIEJŚ
+Dialogue: 0,0:01:20.49,0:01:22.91,N,,0,0,0,,SUBSTANCJI WCZEŚNIEJ
+Dialogue: 0,0:01:22.91,0:01:23.97,N,,0,0,0,,JEST DOBRYM POWODEM
+Dialogue: 0,0:01:23.97,0:01:24.69,N,,0,0,0,,ŻEBY TEGO NIE
+Dialogue: 0,0:01:24.69,0:01:25.31,N,,0,0,0,,ROBIĆ

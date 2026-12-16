@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: N,Anton,96,&H00FFFFFF,&H00FFFFFF,&H000B0B0B,&H00000000,0,0,0,0,100,100,1,0,1,7,0,2,70,70,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.93,N,,0,0,0,,ROZDZIELĘ TERAZ DWA
+Dialogue: 0,0:00:01.93,0:00:02.49,N,,0,0,0,,POJĘCIA
+Dialogue: 0,0:00:02.49,0:00:07.34,N,,0,0,0,,KTÓRE CZĘSTO SĄ
+Dialogue: 0,0:00:07.34,0:00:09.76,N,,0,0,0,,ŁĄCZONE
+Dialogue: 0,0:00:09.76,0:00:11.06,N,,0,0,0,,JEST COŚ TAKIEGO
+Dialogue: 0,0:00:11.06,0:00:13.72,N,,0,0,0,,JAK DETOKS
+Dialogue: 0,0:00:13.72,0:00:16.12,N,,0,0,0,,CZYLI DETOKSYKACJA
+Dialogue: 0,0:00:16.12,0:00:16.62,N,,0,0,0,,I JEST COŚ
+Dialogue: 0,0:00:16.62,0:00:19.14,N,,0,0,0,,TAKIEGO JAK TERAPIA
+Dialogue: 0,0:00:19.14,0:00:20.54,N,,0,0,0,,ALKOHOLOWA
+Dialogue: 0,0:00:20.54,0:00:21.40,N,,0,0,0,,JEŻELI KTOŚ JEST
+Dialogue: 0,0:00:21.40,0:00:22.92,N,,0,0,0,,W SZPITALU NA
+Dialogue: 0,0:00:22.92,0:00:25.14,N,,0,0,0,,ODDZIALE DETOKSYKACJI
+Dialogue: 0,0:00:25.14,0:00:27.76,N,,0,0,0,,TO JEST TO
+Dialogue: 0,0:00:27.76,0:00:29.08,N,,0,0,0,,TAK ZWANE ODTRUCIE
+Dialogue: 0,0:00:29.08,0:00:30.96,N,,0,0,0,,ODTRUWANIE ORGANIZMU Z
+Dialogue: 0,0:00:30.96,0:00:33.94,N,,0,0,0,,TOKSYN
+Dialogue: 0,0:00:33.94,0:00:37.02,N,,0,0,0,,JEDNOCZESNE PODAWANIE ŚRODKÓW
+Dialogue: 0,0:00:37.02,0:00:38.68,N,,0,0,0,,KTÓRE MAJĄ ZA
+Dialogue: 0,0:00:38.68,0:00:41.08,N,,0,0,0,,ZADANIE WESPRZEĆ NASZE
+Dialogue: 0,0:00:41.08,0:00:42.84,N,,0,0,0,,CIAŁO NA TYLE
+Dialogue: 0,0:00:42.84,0:00:44.92,N,,0,0,0,,ŻEBYŚMY MOGLI PÓŹNIEJ
+Dialogue: 0,0:00:44.92,0:00:47.06,N,,0,0,0,,PODJĄĆ LECZENIE
+Dialogue: 0,0:00:47.06,0:00:49.02,N,,0,0,0,,DLATEGO DETOKS JEST
+Dialogue: 0,0:00:49.02,0:00:51.18,N,,0,0,0,,TYM PIERWSZYM KROKIEM
