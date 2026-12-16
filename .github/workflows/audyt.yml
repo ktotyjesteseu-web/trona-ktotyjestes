@@ -1,0 +1,31 @@
+name: Audyt bezpieczeństwa strony (bez szkody)
+on: workflow_dispatch
+jobs:
+  audyt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          S=https://ktotyjestes.eu
+          k(){ printf "%-45s %s\n" "$1" "$(curl -s -o /dev/null -w '%{http_code}' "${@:2}")"; }
+          echo "== Pliki, które nie mogą być dostępne (oczekiwane 403/404) =="
+          for p in /config.php /config.example.php /.git/config /.env /cache/ /cache/popularne.json /htaccess.txt /wp-config.php /wp-login.php /xmlrpc.php /backup.zip /www.zip /.htaccess /assets/ /grafiki/ /phpinfo.php /server-status; do k "$p" "$S$p"; done
+          echo "== Formularz zapis.php =="
+          k "GET zapis.php (oczekiwane 405)" "$S/zapis.php"
+          k "POST zły e-mail (oczekiwane 422)" -X POST -d "email=nie-email&zgoda=tak" "$S/zapis.php"
+          k "POST bez zgody (oczekiwane 422)" -X POST -d "email=test@example.com" "$S/zapis.php"
+          k "POST pułapka na boty (200, bez wysyłki)" -X POST -d "email=test@example.com&zgoda=tak&strona=bot" "$S/zapis.php"
+          echo "== Wstrzykiwanie w parametry (szukamy odbicia kodu) =="
+          for u in "/odcinki.php?typ=%3Cscript%3Ealert(1)%3C/script%3E" "/odcinki.php?typ=../../config" "/odcinki.php?typ=popularne%27%22" "/?q=%3Cscript%3Ex%3C/script%3E" "/404-test%3Cscript%3E"; do
+            b=$(curl -s "$S$u"); c=$(curl -s -o /dev/null -w '%{http_code}' "$S$u")
+            echo "$u -> $c $(echo "$b" | grep -c '<script>alert\|<script>x' ) odbić, config w odpowiedzi: $(echo "$b" | grep -ci 'brevo_api_key\|api-key')"
+          done
+          echo "== Nagłówki =="
+          curl -sI $S/ | grep -iE "strict|content-security|x-frame|x-content|referrer|permissions|server:|x-powered"
+          echo "== HTTP -> HTTPS i www =="
+          curl -sI http://ktotyjestes.eu/ | grep -iE "^HTTP|location"; curl -sI https://www.ktotyjestes.eu/ | grep -iE "^HTTP|location"
+          echo "== TLS =="
+          echo | openssl s_client -connect ktotyjestes.eu:443 -servername ktotyjestes.eu 2>/dev/null | openssl x509 -noout -dates -subject
+          for v in tls1 tls1_1; do echo | timeout 5 openssl s_client -$v -connect ktotyjestes.eu:443 2>&1 | grep -qE "Cipher is \(NONE\)|alert|error" && echo "$v wyłączony" || echo "$v DOSTĘPNY"; done
+          echo "== Poczta (DNS) =="
+          dig +short TXT _dmarc.ktotyjestes.eu; dig +short TXT ktotyjestes.eu | grep -i spf
+          for s in ovhmo1 ovhmo2 mail brevo1 brevo2 mail._domainkey; do r=$(dig +short TXT $s._domainkey.ktotyjestes.eu); [ -n "$r" ] && echo "DKIM $s: ${r:0:60}"; done; dig +short CNAME brevo1._domainkey.ktotyjestes.eu
