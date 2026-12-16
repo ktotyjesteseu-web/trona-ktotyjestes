@@ -161,4 +161,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 20:26: Spotify USUNĘŁO nowy show 5vIQ… (potwierdzone). Stary 6BpL… ma teraz przypisane konto kontakt@ktotyjestes.eu. Strona ustawień dalej daje błąd, więc poprosiłem konsultanta o ustawienie 301 po ich stronie. Drugi kod weryfikacyjny wysłany na kontakt@ktotyjestes.eu – Marek wpisuje sam.
 - Link Spotify do podmiany: 5vIQDpx6eqxVBDPOzPZFr1 -> 6BpLZTTZBNxmoYYwVRCvNo (nowy już nie działa).
 - 20:36: ZROBIONE. Konsultant ustawił 301 starego feedu -> https://ktotyjestes.eu/podcast/rss.xml (do 24 h). Jedyny podcast na Spotify: https://open.spotify.com/show/6BpLZTTZBNxmoYYwVRCvNo (185 obs.). Linki w repo podmienione, workflow youtube-podmien puszczony na opisy YT.
-- Dalej: 17.12 sprawdzić, czy stary show ma odcinki z nowego RSS; kanał YT (link w nagłówku), bio TikTok/IG; potem Apple (id1643009534 powinien pójść za 301) i reszta platform.
+- Dalej: 17.12 sprawdzić, czy stary show ma odcinki z nowego RSS; kanał YT – link podmieniony 20:40; bio TikTok/IG sprawdzić; potem Apple (id1643009534 powinien pójść za 301) i reszta platform.
