@@ -1,6 +1,6 @@
 # KTO TY JESTEŚ? – co już zrobione (czytaj przed każdą nową pracą)
 
-Stan na 15 grudnia 2026 (wieczór). Uzupełniaj ten plik po każdej większej zmianie.
+Stan na 16 grudnia 2026, 2:00. NAJPIERW PRZECZYTAJ TEN PLIK – zastępuje czytanie całego czatu. Po każdej pracy dopisz zmiany. Uzupełniaj ten plik po każdej większej zmianie.
 Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wygoda).
 
 ## Zasady ustalone z Markiem
@@ -93,7 +93,8 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 ## Stan rolek
 
 - Zaplanowane (FB, IG, TikTok, 19:00): 16.12 rolka 1 (rano bez kaca), 18.12 rolka 2 (wątroba), 21.12 rolka 11 (każdy powód jest dobry), 23.12 rolka 12 (należy ci się), 27.12 rolka 3 (sen), 29.12 rolka 4 (mgła w głowie), 31.12 12:00 rolka 13 (życzenia na nowy rok).
-- Do zrobienia: rolki 5–10 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”) i 0YNHFV71H8E („Samodzielny detoks”, bez fragmentów o suplementach i dawkach). Pliki pobrane 15.12 do Pobranych (nazwy jak tytuły filmów). Proponowane terminy od 2.01.2027 (styczeń = szczyt wyszukiwań o odstawieniu alkoholu).
+- Rolki 8–10 (detoks, www jeszcze nie) zrobione 16.12, wysłane Markowi; czekają na jego wyraźne „tak” do zaplanowania (propozycja 2, 5, 8.01.2027, 19:00). Pliki w wynik/ lokalnie – przy planowaniu skopiować do www/rolki/detoks-N.mp4.
+- Do zrobienia: rolki 5–7 z -q_V_2Gs8Mk (plik w Pobranych Marka, nazwa nieznana – lista folderu ucina się na 2000 plików alfabetycznie). Dawniej: rolki 5–10 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”) i 0YNHFV71H8E („Samodzielny detoks”, bez fragmentów o suplementach i dawkach). Pliki pobrane 15.12 do Pobranych (nazwy jak tytuły filmów). Proponowane terminy od 2.01.2027 (styczeń = szczyt wyszukiwań o odstawieniu alkoholu).
 - Pliki mp4 i opisy: `rolki/Opisy-*.txt`.
 
 ## Najbliższe kroki
@@ -113,3 +114,12 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Do zrobienia: Apple Podcasts (Marek loguje się Apple ID), Podcast Index, Amazon; usunięcie starego podcastu z innych katalogów; dodawanie kolejnych odcinków (pobrać z Studio do Pobranych, mp3, wpis w podcast.json, python3 narzedzia/podcast.py).
 - 16.12: do podcastu TYLKO pełne odcinki, nigdy Shorty (decyzja Marka). Stary link spoti.fi podmieniony w 18 opisach YouTube (workflow youtube-podmien.yml). Spotify dodany do ikon w stopce strony. FB i IG nie miały linku do Spotify.
 - Plików na komputerze Marka nie umiem usuwać (brak narzędzia do kasowania) – Marek kasuje je sam z Pobranych.
+
+## Komputer Marka i pobieranie (16.12)
+- Czat połączony z laptopem Marka (aplikacja Claude), folder C:\Users\marek\Downloads (tylko czytanie i staging; NIE umiem kasować – mówić Markowi, co usunąć). Limit stagingu 400 MB na plik – nowsze odcinki (2026) są większe.
+- Pobieranie z YouTube Studio: przycisk ⋮ (aria-label „Opcje”) → „Pobierz”. Plik ma nazwę = tytuł filmu (znaki \/:*?"<>| → _). Działa zwykłe kliknięcie; po kilku pobraniach Chrome blokuje kolejne i czeka na kliknięcie „Zezwól” na ekranie (stoi plik .tmp). Marek ma rano zezwolić na automatyczne pobieranie dla studio.youtube.com.
+- Do usunięcia przez Marka z Pobranych: Najtrudniejszy czas…, Samodzielny detoks…, Odstawić alkohol…, Samotny Wilk…, Jak wybaczyć… (po dokończeniu).
+
+## Podcast – kolejne kroki
+- podcast_odcinki.json: 66 pełnych odcinków (bez Shortów, >4 min), okładki odcinków www/podcast/img/<id>.jpg (z miniatur). Dodawanie: pobrać z Studio, staging, mp3 64–96 kb/s mono do www/podcast/<id>.mp3, wpis do podcast.json, python3 narzedzia/podcast.py, push.
+- YouTube: linki kanału i 18 opisów mają nowy link Spotify. Facebook: link Spotify do dodania przez Marka w aplikacji (Edytuj szczegóły → Linki) – w Chrome brak edycji.
