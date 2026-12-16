@@ -145,4 +145,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - zapis.php: limit 5/h na IP (był), + 1 mail na adres na 24 h, + 40 zapisów/h na cały formularz.
 - Cal.com ładuje się tylko na /jak-pracuje/ (przyciski „Bezpłatna rozmowa” prowadzą do /jak-pracuje/#zapisy). Miniatury odcinków z własnego serwera (assets/yt, build.py yt_thumb i odcinki.php miniatura()).
 - Audyt (audyt.yml, tylko odczyt): pliki wrażliwe 403/404, formularz odrzuca złe dane, brak odbicia wstrzykniętego kodu, TLS 1.0/1.1 wyłączone, certyfikat do 1.03.2027.
-- DMARC p=none (rua Brevo), SPF include:mx.ovh.com, DKIM Brevo jest. Zmiana na p=quarantine = modyfikacja DNS → tylko za zgodą Marka.
+- DMARC zmieniony 16.12 na p=quarantine (za zgodą Marka, w panelu OVH): "v=DMARC1; p=quarantine; rua=mailto:rua@dmarc.brevo.com". SPF include:mx.ovh.com, DKIM Brevo jest. Raporty DMARC idą do Brevo.
