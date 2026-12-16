@@ -111,3 +111,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Spotify: zgłoszony 16.12 o 1:10, https://open.spotify.com/show/5vIQDpx6eqxVBDPOzPZFr1. Spotify for Creators: logowanie „Kontynuuj z Google” na marek.sroda@gmail.com.
 - YouTube Music: NIE zgłaszać RSS – podcast jest tam jako playlista kanału.
 - Do zrobienia: Apple Podcasts (Marek loguje się Apple ID), Podcast Index, Amazon; usunięcie starego podcastu z innych katalogów; dodawanie kolejnych odcinków (pobrać z Studio do Pobranych, mp3, wpis w podcast.json, python3 narzedzia/podcast.py).
+- 16.12: do podcastu TYLKO pełne odcinki, nigdy Shorty (decyzja Marka). Stary link spoti.fi podmieniony w 18 opisach YouTube (workflow youtube-podmien.yml). Spotify dodany do ikon w stopce strony. FB i IG nie miały linku do Spotify.
+- Plików na komputerze Marka nie umiem usuwać (brak narzędzia do kasowania) – Marek kasuje je sam z Pobranych.
