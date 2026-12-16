@@ -1,13 +1,17 @@
 # KTO TY JESTEŚ? – co już zrobione (czytaj przed każdą nową pracą)
 
-Stan na 16 grudnia 2026, 2:00. NAJPIERW PRZECZYTAJ TEN PLIK – zastępuje czytanie całego czatu. Po każdej pracy dopisz zmiany. Uzupełniaj ten plik po każdej większej zmianie.
+Stan na 17 grudnia 2026, 0:10. NAJPIERW PRZECZYTAJ TEN PLIK – zastępuje czytanie całego czatu. Po każdej pracy dopisz zmiany. Uzupełniaj ten plik po każdej większej zmianie.
 Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wygoda).
 
 
 ## GOTOWE – nie proponować ponownie
 - Scenariusz odcinka „Sylwester bez alkoholu” (plany/Sylwester-bez-alkoholu-scenariusz.txt) + wersja do słuchawki. Po nagraniu zostaje tylko: miniatura, opis z rozdziałami, przypięty komentarz, artykuł, rolki.
 - Seria powitalna Brevo (5 maili, dzień 0/2/5/9/14) dla osób z poradnika – działa. Cotygodniowego newslettera NIE ma (osobna rzecz, tylko jeśli Marek zechce).
-- Artykuł „Święta bez alkoholu” + post FB (15.12). Rolki 1–4, 8–13 zaplanowane. Podcast w Spotify (2 odcinki). TikTok w Bufferze. IndexNow/Bing. Odpowiedzi na 27 komentarzy YT (15.12).
+- Artykuł „Święta bez alkoholu” + post FB (15.12). Odpowiedzi na 27 komentarzy YT (15.12).
+- Rolki 1–4, 8–13 zaplanowane na FB, IG, TikTok (do 8.01.2027). TikTok podpięty do Buffera, bio TikToka poprawione.
+- Bing przez IndexNow. Search Console: mapa witryny przesłana, indeksowanie 4 stron zlecone 16.12.
+- Bezpieczeństwo strony po audycie (nagłówki, limity formularza, DMARC quarantine).
+- PODCAST – ZAKOŃCZONE 16.12: jeden podcast na Spotify https://open.spotify.com/show/6BpLZTTZBNxmoYYwVRCvNo (185 obserwujących, ocena 4,8), czyta nasz RSS: nowy tytuł, okładka, opisy, miniatury, 62 pełne odcinki, bez Shortów. Stary feed Anchora ma 301 – Apple, Amazon, Pocket Casts itd. przejdą same (bez logowania, Marek nie ma tam kont – Anchor wysyłał ze swoich). Linki Spotify podmienione: strona, 18 opisów YT, linki kanału YT.
 
 ## Zasady ustalone z Markiem
 
@@ -103,14 +107,17 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Do zrobienia: rolki 5–7 z -q_V_2Gs8Mk (plik w Pobranych Marka, nazwa nieznana – lista folderu ucina się na 2000 plików alfabetycznie). Dawniej: rolki 5–10 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”) i 0YNHFV71H8E („Samodzielny detoks”, bez fragmentów o suplementach i dawkach). Pliki pobrane 15.12 do Pobranych (nazwy jak tytuły filmów). Proponowane terminy od 2.01.2027 (styczeń = szczyt wyszukiwań o odstawieniu alkoholu).
 - Pliki mp4 i opisy: `rolki/Opisy-*.txt`.
 
-## Najbliższe kroki
+## Najbliższe kroki – CO I KIEDY (ustalone 17.12)
 
-1. Odcinek „Sylwester bez alkoholu” – Marek nagrywa w najbliższych dniach (scenariusz w plany/Sylwester-bez-alkoholu-scenariusz.txt). Gdy wrzuci na YouTube (cel: do 27–28.12): miniatura w stylu kanału, tytuł pod wyszukiwanie, opis z rozdziałami i zapisami, przypięty komentarz, artykuł na blog, 2–3 rolki (pobrać z Studio do Pobranych), post FB. Wszystko do akceptacji.
-2. Rolki 5–10 (patrz wyżej).
-3. Komentarze YouTube: co kilka dni TRYB=pobierz, odpowiedzi do akceptacji Marka. 3 komentarze PILNE czekają na Marka.
-4. Wtorki: artykuł + post FB i przypinanie komentarzy (zadania mogą paść na limicie – sprawdzić i zrobić ręcznie).
-5. 14.01.2027: przegląd (testy A/B, CTR, Search Console, źródła zapisów w Cal.com).
-6. Po stronie Marka: JDG, superwizja, OC, kontrakt z klientem, cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie. Decyzja: „trzeźwy od 2020” w opisie FB.
+1. 17.12 (czw) lub 19.12 (sob) – Marek nagrywa „Sylwester bez alkoholu”. Dzień po wrzuceniu na YouTube: miniatura, tytuł, opis z rozdziałami, przypięty komentarz, 2–3 rolki, post FB, odcinek do podcastu. Wszystko do akceptacji. Cel publikacji: do 27–28.12.
+2. 17–20.12 – Search Console: prośby o indeksowanie /depresja/, /dda/, /dla-bliskich/, /grupa-wsparcia/ (limit dzienny). Robię sam w przeglądarce.
+3. 18–20.12 – rolki 5–7 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”), do akceptacji, terminy od 11.01.2027.
+4. 23.12 (śr) 8:37 – artykuł o odcinku sylwestrowym (zadanie automatyczne). 23.12 21:07 – sprawdzenie Apple i Amazon (czy przeszły na nowy RSS).
+5. WIZYTÓWKA GOOGLE – w weryfikacji (17.12). Po weryfikacji: opis bez zakazanych słów, kategoria, link do /jak-pracuje/#zapisy, zdjęcia, godziny; adres UKRYTY (obszar działania: Szczecin + online). Potem Bing Places (import z Google) – robię w przeglądarce, Marek tylko zatwierdza kod/logowanie.
+6. Sesja z Markiem przy komputerze (backlinki): Podcast Index (CAPTCHA), Listen Notes, pkt.pl, Panorama Firm.
+7. 1.01 i 15.01 – komentarze YouTube (automat, odpowiedzi do akceptacji). 14.01.2027 – przegląd: testy A/B, CTR, Search Console, zapisy z Cal.com.
+8. Brakujące 4 odcinki podcastu (kBG78TKmBzw, AsCLTkM6bQg, R3vpCivqu_I, F0Sbr1xoqYs) – kiedyś, gdy Marek da pliki lub zgodę na mniejsze wersje.
+9. Po stronie Marka: link Spotify na Facebooku (nowy: 6BpLZTTZBNxmoYYwVRCvNo), skasowanie folderu C:\Users\marek\Videos\Claude (~13 GB, przerobione), JDG, superwizja, OC, kontrakt z klientem, cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie.
 
 ## Podcast (16.12.2026)
 - Stary podcast z Anchora (konto marek.sroda@gmail.com) przepadł przy przejściu na logowanie Spotify w 2024. Link spoti.fi/3KwwUnQ w starych opisach YouTube prowadzi donikąd – do podmiany.
