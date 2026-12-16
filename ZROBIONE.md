@@ -117,7 +117,7 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 6. Sesja z Markiem przy komputerze (backlinki): Podcast Index (CAPTCHA), Listen Notes, pkt.pl, Panorama Firm.
 7. 1.01 i 15.01 – komentarze YouTube (automat, odpowiedzi do akceptacji). 14.01.2027 – przegląd: testy A/B, CTR, Search Console, zapisy z Cal.com.
 8. Brakujące 4 odcinki podcastu (kBG78TKmBzw, AsCLTkM6bQg, R3vpCivqu_I, F0Sbr1xoqYs) – kiedyś, gdy Marek da pliki lub zgodę na mniejsze wersje.
-9. Po stronie Marka: link Spotify na Facebooku (nowy: 6BpLZTTZBNxmoYYwVRCvNo), skasowanie folderu C:\Users\marek\Videos\Claude (~13 GB, przerobione), JDG, superwizja, OC, kontrakt z klientem, cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie.
+9. Po stronie Marka: skasowanie folderu C:\Users\marek\Videos\Claude (~13 GB, przerobione), JDG, superwizja, OC, kontrakt z klientem, cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie.
 
 ## Podcast (16.12.2026)
 - Stary podcast z Anchora (konto marek.sroda@gmail.com) przepadł przy przejściu na logowanie Spotify w 2024. Link spoti.fi/3KwwUnQ w starych opisach YouTube prowadzi donikąd – do podmiany.
@@ -171,3 +171,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Dalej: 17.12 sprawdzić, czy stary show ma odcinki z nowego RSS; kanał YT – link podmieniony 20:40; bio TikTok/IG sprawdzić; potem Apple (id1643009534 powinien pójść za 301) i reszta platform.
 - 20:45: sprawdzone – stary feed https://anchor.fm/s/b3915538/podcast/rss zwraca 301 na nasz RSS. Spotify jeszcze pokazuje stare dane (tytuł, opis, krótkie odcinki). Po wczytaniu RSS sam podmieni logo, opisy, miniatury (wszystko jest w rss.xml: 62 odc., okładki). Sprawdzenia: dziś 23:13 i jutro 21:13.
 - 23:13: Spotify 6BpL… już na naszym RSS: nowy tytuł, opis, okładka, miniatury odcinków; stare krótkie odcinki zniknęły. Merge zakończony. Jutrzejsze sprawdzenie (21:13) tylko kontrolne.
+- 17.12 0:10: Facebook (strona Kto ty jesteś?, przełączenie z Realbud przez menu profilu) – dodany link „Posłuchaj podcastu na Spotify” (Informacje → Linki). Posta o zmianie NIE publikowałem.
+- 17.12 0:10: Apple Podcasts (id1643009534) już na naszym RSS: nowy tytuł, 62 odcinki. Amazon i inne – sprawdzenie 23.12.
