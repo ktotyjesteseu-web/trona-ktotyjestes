@@ -4,7 +4,70 @@
  "email": "ktotyjestes.eu@gmail.com",
  "opis": "Szczerze i po ludzku o uzależnieniu od alkoholu i benzodiazepin, depresji, DDA i drodze do wolności. Prowadzi Marek Środziński – psychoedukacja i wsparcie dla osób uzależnionych i ich bliskich. Bezpłatna, 15-minutowa rozmowa: https://ktotyjestes.eu/jak-pracuje/#zapisy. W sytuacji zagrożenia życia dzwoń pod 112, wsparcie w kryzysie: 116 123.",
  "odcinki": [
-  {"id": "S3PJThI1_3I", "plik": "S3PJThI1_3I.mp3", "data": "2025-12-27T14:04:44Z"},
-  {"id": "0YNHFV71H8E", "plik": "0YNHFV71H8E.mp3", "data": "2025-05-20T16:04:12Z"}
+  {
+   "id": "S3PJThI1_3I",
+   "plik": "S3PJThI1_3I.mp3",
+   "data": "2025-12-27T14:04:44Z"
+  },
+  {
+   "id": "0YNHFV71H8E",
+   "plik": "0YNHFV71H8E.mp3",
+   "data": "2025-05-20T16:04:12Z"
+  },
+  {
+   "id": "OZt46PonfQw",
+   "plik": "OZt46PonfQw.mp3",
+   "data": "2025-10-12T10:54:54Z"
+  },
+  {
+   "id": "ewg3aHDaKWM",
+   "plik": "ewg3aHDaKWM.mp3",
+   "data": "2025-12-13T13:09:50Z"
+  },
+  {
+   "id": "dss0T0aRquw",
+   "plik": "dss0T0aRquw.mp3",
+   "data": "2025-10-18T12:09:53Z"
+  },
+  {
+   "id": "gOM_phA-TFE",
+   "plik": "gOM_phA-TFE.mp3",
+   "data": "2025-10-11T16:00:33Z"
+  },
+  {
+   "id": "1gPUJMev2u8",
+   "plik": "1gPUJMev2u8.mp3",
+   "data": "2025-06-12T10:24:43Z"
+  },
+  {
+   "id": "xlTyjBXOWVg",
+   "plik": "xlTyjBXOWVg.mp3",
+   "data": "2026-09-22T04:45:15Z"
+  },
+  {
+   "id": "mYhTnqRFe5I",
+   "plik": "mYhTnqRFe5I.mp3",
+   "data": "2025-06-03T17:46:00Z"
+  },
+  {
+   "id": "36XqQ-PgqB0",
+   "plik": "36XqQ-PgqB0.mp3",
+   "data": "2025-10-05T11:37:47Z"
+  },
+  {
+   "id": "X9l6bFzwIEg",
+   "plik": "X9l6bFzwIEg.mp3",
+   "data": "2025-06-07T12:07:38Z"
+  },
+  {
+   "id": "0D_jrlEAwHE",
+   "plik": "0D_jrlEAwHE.mp3",
+   "data": "2025-08-10T13:40:11Z"
+  },
+  {
+   "id": "v0lKk_nGEAU",
+   "plik": "v0lKk_nGEAU.mp3",
+   "data": "2025-06-08T17:27:37Z"
+  }
  ]
 }
