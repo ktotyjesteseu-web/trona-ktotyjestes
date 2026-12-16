@@ -162,3 +162,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Link Spotify do podmiany: 5vIQDpx6eqxVBDPOzPZFr1 -> 6BpLZTTZBNxmoYYwVRCvNo (nowy już nie działa).
 - 20:36: ZROBIONE. Konsultant ustawił 301 starego feedu -> https://ktotyjestes.eu/podcast/rss.xml (do 24 h). Jedyny podcast na Spotify: https://open.spotify.com/show/6BpLZTTZBNxmoYYwVRCvNo (185 obs.). Linki w repo podmienione, workflow youtube-podmien puszczony na opisy YT.
 - Dalej: 17.12 sprawdzić, czy stary show ma odcinki z nowego RSS; kanał YT – link podmieniony 20:40; bio TikTok/IG sprawdzić; potem Apple (id1643009534 powinien pójść za 301) i reszta platform.
+- 20:45: sprawdzone – stary feed https://anchor.fm/s/b3915538/podcast/rss zwraca 301 na nasz RSS. Spotify jeszcze pokazuje stare dane (tytuł, opis, krótkie odcinki). Po wczytaniu RSS sam podmieni logo, opisy, miniatury (wszystko jest w rss.xml: 62 odc., okładki). Sprawdzenia: dziś 23:13 i jutro 21:13.
