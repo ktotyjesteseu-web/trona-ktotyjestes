@@ -1,8 +1,8 @@
 {
- "tytul": "KTO TY JESTEŚ? Podcast o uzależnieniach i zdrowiu psychicznym",
+ "tytul": "KTO TY JESTEŚ? – Marek Środziński",
  "autor": "Marek Środziński",
  "email": "ktotyjestes.eu@gmail.com",
- "opis": "Szczerze i po ludzku o uzależnieniu od alkoholu i benzodiazepin, depresji, DDA i drodze do wolności. Prowadzi Marek Środziński – psychoedukacja i wsparcie dla osób uzależnionych i ich bliskich. Bezpłatna, 15-minutowa rozmowa: https://ktotyjestes.eu/jak-pracuje/#zapisy. W sytuacji zagrożenia życia dzwoń pod 112, wsparcie w kryzysie: 116 123.",
+ "opis": "Szczere rozmowy o uzależnieniu od alkoholu i leków, trzeźwieniu, emocjach, relacjach i odnajdywaniu siebie. Bez lukru i bez moralizowania. Prowadzi Marek Środziński. Więcej na https://ktotyjestes.eu. W sytuacji zagrożenia życia dzwoń pod 112, telefon zaufania dla dorosłych: 116 123.",
  "odcinki": [
   {
    "id": "S3PJThI1_3I",
@@ -68,6 +68,41 @@
    "id": "v0lKk_nGEAU",
    "plik": "v0lKk_nGEAU.mp3",
    "data": "2025-06-08T17:27:37Z"
+  },
+  {
+   "id": "jmnBdkxHjCk",
+   "plik": "jmnBdkxHjCk.mp3",
+   "data": "2024-06-09T17:30:07Z"
+  },
+  {
+   "id": "cyAy74qWLAc",
+   "plik": "cyAy74qWLAc.mp3",
+   "data": "2022-12-13T15:59:13Z"
+  },
+  {
+   "id": "kXcO_l0wW1k",
+   "plik": "kXcO_l0wW1k.mp3",
+   "data": "2023-08-05T18:00:10Z"
+  },
+  {
+   "id": "Zm_SEvI_qtc",
+   "plik": "Zm_SEvI_qtc.mp3",
+   "data": "2024-06-02T15:00:06Z"
+  },
+  {
+   "id": "YImqNoB3-_c",
+   "plik": "YImqNoB3-_c.mp3",
+   "data": "2024-09-01T17:35:46Z"
+  },
+  {
+   "id": "a5oyO3BTDiY",
+   "plik": "a5oyO3BTDiY.mp3",
+   "data": "2023-08-12T18:00:08Z"
+  },
+  {
+   "id": "p1qMEygTZ2Y",
+   "plik": "p1qMEygTZ2Y.mp3",
+   "data": "2023-08-19T18:00:11Z"
   }
  ]
 }
