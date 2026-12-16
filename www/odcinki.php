@@ -1,4 +1,16 @@
 <?php
+// Miniatura z własnego serwera (pobrana raz z YouTube i zapisana w assets/yt) – odwiedzający nie łączą się z YouTube.
+function miniatura($id) {
+    if (!preg_match('/^[A-Za-z0-9_-]{11}$/', $id)) return '';
+    $plik = __DIR__ . '/assets/yt/' . $id . '.jpg';
+    if (!is_file($plik)) {
+        $ctx = stream_context_create(['http' => ['timeout' => 4]]);
+        $dane = @file_get_contents('https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg', false, $ctx);
+        if ($dane && strlen($dane) > 1000) { @mkdir(dirname($plik), 0755, true); @file_put_contents($plik, $dane); }
+    }
+    return is_file($plik) ? '/assets/yt/' . $id . '.jpg' : 'https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg';
+}
+
 // KTO TY JESTEŚ? – odcinki z YouTube do pasków na stronie głównej.
 //   /odcinki.php?typ=nowe       – 3 najnowsze odcinki (kanał RSS, bez klucza), odświeżane co godzinę
 //   /odcinki.php?typ=popularne  – 3 najczęściej oglądane (YouTube Data API, wymaga klucza w config.php), co 24 godziny
@@ -64,7 +76,7 @@ function latest_from_rss() {
             'id' => $id,
             'title' => (string) $entry->title,
             'url' => 'https://www.youtube.com/watch?v=' . $id,
-            'thumb' => is_file(__DIR__ . '/assets/yt/' . $id . '.jpg') ? '/assets/yt/' . $id . '.jpg' : 'https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg',
+            'thumb' => miniatura($id),
             'published' => (string) $entry->published,
             'description' => mb_substr((string) $media->group->description, 0, 400),
         ];
@@ -97,7 +109,7 @@ function popular_from_api($key) {
             'id' => $id,
             'title' => $it['snippet']['title'],
             'url' => 'https://www.youtube.com/watch?v=' . $id,
-            'thumb' => is_file(__DIR__ . '/assets/yt/' . $id . '.jpg') ? '/assets/yt/' . $id . '.jpg' : 'https://i.ytimg.com/vi/' . $id . '/mqdefault.jpg',
+            'thumb' => miniatura($id),
             'published' => $it['snippet']['publishedAt'],
             'views' => (int)($it['statistics']['viewCount'] ?? 0),
             'description' => mb_substr($it['snippet']['description'] ?? '', 0, 400),
