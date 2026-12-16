@@ -3,6 +3,7 @@ Odcinek: {"id": YouTube id, "plik": "ID.mp3", "dodano": ISO}. Tytuł, opis i dat
 import json, os, re, subprocess, html, email.utils, datetime
 D = "https://ktotyjestes.eu"
 P = json.load(open("podcast.json", encoding="utf-8"))
+LISTA = {x["id"]: x for x in json.load(open("podcast_odcinki.json", encoding="utf-8"))}
 def czysc(opis):
     out = []
     for l in opis.split("\n"):
@@ -12,9 +13,9 @@ def czysc(opis):
     return t
 items = []
 for o in sorted(P["odcinki"], key=lambda o: o["data"], reverse=True):
-    meta = json.load(open(f"transkrypcje/{o['id']}.json", encoding="utf-8"))
-    tytul = re.sub(r"\s*[-–|]\s*(Alkoholizm\s*[-–]\s*)?KTO TY JESTEŚ\??\s*$", "", meta["title"]).strip()
-    opis = czysc(meta.get("description", "")) + f"\n\nOdcinek wideo: https://youtu.be/{o['id']}\nStrona: {D}"
+    meta = LISTA[o["id"]]
+    tytul = re.sub(r"\s*[-–|]\s*(Alkoholizm\s*[-–]\s*)?KTO TY JESTEŚ\??\s*$", "", meta["tytul"]).strip()
+    opis = czysc(meta.get("opis", "")) + f"\n\nOdcinek wideo: https://youtu.be/{o['id']}\nStrona: {D}"
     sciezka = f"www/podcast/{o['plik']}"
     rozm = os.path.getsize(sciezka)
     dl = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", sciezka]).strip())
@@ -28,6 +29,7 @@ for o in sorted(P["odcinki"], key=lambda o: o["data"], reverse=True):
    <guid isPermaLink="false">ktotyjestes-{o['id']}</guid>
    <pubDate>{data}</pubDate>
    <enclosure url="{D}/podcast/{o['plik']}" length="{rozm}" type="audio/mpeg"/>
+   <itunes:image href="{D}/podcast/img/{o['id']}.jpg"/>
    <itunes:duration>{int(dl)}</itunes:duration>
    <itunes:explicit>false</itunes:explicit>
    <itunes:episodeType>full</itunes:episodeType>
