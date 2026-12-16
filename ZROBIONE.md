@@ -137,3 +137,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 
 ## Backlinki
 - Bez udziału Marka nie da się: katalogi mają CAPTCHA (Podcast Index – formularz wypełniony, zatrzymał się na „Jestem człowiekiem”) albo wymagają konta z kodem e-mail. Lista do jednej wspólnej sesji z Markiem przy komputerze: Podcast Index (tylko CAPTCHA), Apple Podcasts, Amazon Music for Podcasters, Listen Notes, Profil Firmy w Google, Bing Places, katalogi firm (pkt.pl, Panorama Firm).
+- 16.12: TikTok – poprawiony biogram (był błędny link „https//”): „Uzależnienia, depresja, DDA. Bezpłatna rozmowa 👉 ktotyjestes.eu”, nazwa „KTO TY JESTEŚ? Marek” (zmiana nazwy możliwa raz na 7 dni). W Chrome TikTok jest teraz zalogowany na ktotyjestes.eu (Realbud wylogowany – Marek loguje sam).
+- Marek pozwolił: wszystko, co mogę dodać sam (linki, profile) – robić bez pytania i tylko raportować. Publikacja treści (posty, artykuły, rolki) nadal po akceptacji.
