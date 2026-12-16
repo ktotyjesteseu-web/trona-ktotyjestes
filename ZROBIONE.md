@@ -93,7 +93,7 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 ## Stan rolek
 
 - Zaplanowane (FB, IG, TikTok, 19:00): 16.12 rolka 1 (rano bez kaca), 18.12 rolka 2 (wątroba), 21.12 rolka 11 (każdy powód jest dobry), 23.12 rolka 12 (należy ci się), 27.12 rolka 3 (sen), 29.12 rolka 4 (mgła w głowie), 31.12 12:00 rolka 13 (życzenia na nowy rok).
-- Rolki 8–10 (detoks, www jeszcze nie) zrobione 16.12, wysłane Markowi; czekają na jego wyraźne „tak” do zaplanowania (propozycja 2, 5, 8.01.2027, 19:00). Pliki w wynik/ lokalnie – przy planowaniu skopiować do www/rolki/detoks-N.mp4.
+- Rolki 8–10 (detoks) zaakceptowane i zaplanowane: 2, 5, 8.01.2027 19:00, FB+IG+TikTok (www/rolki/detoks-N.mp4). Wejdą do Buffera same (okno 12 dni).
 - Do zrobienia: rolki 5–7 z -q_V_2Gs8Mk (plik w Pobranych Marka, nazwa nieznana – lista folderu ucina się na 2000 plików alfabetycznie). Dawniej: rolki 5–10 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”) i 0YNHFV71H8E („Samodzielny detoks”, bez fragmentów o suplementach i dawkach). Pliki pobrane 15.12 do Pobranych (nazwy jak tytuły filmów). Proponowane terminy od 2.01.2027 (styczeń = szczyt wyszukiwań o odstawieniu alkoholu).
 - Pliki mp4 i opisy: `rolki/Opisy-*.txt`.
 
