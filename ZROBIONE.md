@@ -139,3 +139,10 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Bez udziału Marka nie da się: katalogi mają CAPTCHA (Podcast Index – formularz wypełniony, zatrzymał się na „Jestem człowiekiem”) albo wymagają konta z kodem e-mail. Lista do jednej wspólnej sesji z Markiem przy komputerze: Podcast Index (tylko CAPTCHA), Apple Podcasts, Amazon Music for Podcasters, Listen Notes, Profil Firmy w Google, Bing Places, katalogi firm (pkt.pl, Panorama Firm).
 - 16.12: TikTok – poprawiony biogram (był błędny link „https//”): „Uzależnienia, depresja, DDA. Bezpłatna rozmowa 👉 ktotyjestes.eu”, nazwa „KTO TY JESTEŚ? Marek” (zmiana nazwy możliwa raz na 7 dni). W Chrome TikTok jest teraz zalogowany na ktotyjestes.eu (Realbud wylogowany – Marek loguje sam).
 - Marek pozwolił: wszystko, co mogę dodać sam (linki, profile) – robić bez pytania i tylko raportować. Publikacja treści (posty, artykuły, rolki) nadal po akceptacji.
+
+## Bezpieczeństwo strony (16.12, po audycie kolegi Marka)
+- .htaccess (generowany z www/htaccess.txt przy wdrożeniu): Options -Indexes, cache/ zablokowany, nagłówki HSTS, CSP (self + app.cal.com, ramki cal.com i youtube), X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy. Workflow htaccess.yml (porównanie / wgranie z cofnięciem).
+- zapis.php: limit 5/h na IP (był), + 1 mail na adres na 24 h, + 40 zapisów/h na cały formularz.
+- Cal.com ładuje się tylko na /jak-pracuje/ (przyciski „Bezpłatna rozmowa” prowadzą do /jak-pracuje/#zapisy). Miniatury odcinków z własnego serwera (assets/yt, build.py yt_thumb i odcinki.php miniatura()).
+- Audyt (audyt.yml, tylko odczyt): pliki wrażliwe 403/404, formularz odrzuca złe dane, brak odbicia wstrzykniętego kodu, TLS 1.0/1.1 wyłączone, certyfikat do 1.03.2027.
+- DMARC p=none (rua Brevo), SPF include:mx.ovh.com, DKIM Brevo jest. Zmiana na p=quarantine = modyfikacja DNS → tylko za zgodą Marka.
