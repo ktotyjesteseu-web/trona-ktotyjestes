@@ -122,6 +122,7 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Plików na komputerze Marka nie umiem usuwać (brak narzędzia do kasowania) – Marek kasuje je sam z Pobranych.
 
 ## Komputer Marka i pobieranie (16.12)
+- Przeglądarka z rozszerzeniem Claude to BRAVE (zgłasza się jak Chrome). Ustawienia: brave://settings/... Pobieranie idzie do C:\Users\marek\Videos\Claude (dostęp tylko do odczytu). Pobierz – klikać prawdziwym kliknięciem (find „Pobierz” → click ref); kliknięcie z JS nie startuje pobierania.
 - Czat połączony z laptopem Marka (aplikacja Claude), folder C:\Users\marek\Downloads (tylko czytanie i staging; NIE umiem kasować – mówić Markowi, co usunąć). Limit stagingu 400 MB na plik – nowsze odcinki (2026) są większe.
 - Pobieranie z YouTube Studio: przycisk ⋮ (aria-label „Opcje”) → „Pobierz”. Plik ma nazwę = tytuł filmu (znaki \/:*?"<>| → _). Działa zwykłe kliknięcie; po kilku pobraniach Chrome blokuje kolejne i czeka na kliknięcie „Zezwól” na ekranie (stoi plik .tmp). Marek ma rano zezwolić na automatyczne pobieranie dla studio.youtube.com.
 - Do usunięcia przez Marka z Pobranych: Najtrudniejszy czas…, Samodzielny detoks…, Odstawić alkohol…, Samotny Wilk…, Jak wybaczyć… (po dokończeniu).
