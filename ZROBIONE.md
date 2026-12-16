@@ -158,3 +158,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Czat z supportem Spotify for Creators (doradca BJ S / Bon). Zgodzili się: usuną NOWY show 5vIQDpx6eqxVBDPOzPZFr1, a STARY 6BpLZTTZBNxmoYYwVRCvNo (185 obserwujących, ten sam URL) dostanie 301 na https://ktotyjestes.eu/podcast/rss.xml.
 - Czeka na weryfikację: kod wysłany na marek.sroda@gmail.com, Marek wpisuje go sam w okienku czatu (Brave, karta support.spotify.com).
 - PO MERGE: podmienić link Spotify 5vIQ… -> 6BpLZTTZBNxmoYYwVRCvNo w: build.py (stopka SOCIAL), opisach YouTube (youtube_podmien.py), stronie kanału YT, bio TikTok/IG, podcast.json jeśli jest. Dopiero potem Apple i reszta platform.
+- 20:26: Spotify USUNĘŁO nowy show 5vIQ… (potwierdzone). Stary 6BpL… ma teraz przypisane konto kontakt@ktotyjestes.eu. Strona ustawień dalej daje błąd, więc poprosiłem konsultanta o ustawienie 301 po ich stronie. Drugi kod weryfikacyjny wysłany na kontakt@ktotyjestes.eu – Marek wpisuje sam.
+- Link Spotify do podmiany: 5vIQDpx6eqxVBDPOzPZFr1 -> 6BpLZTTZBNxmoYYwVRCvNo (nowy już nie działa).
