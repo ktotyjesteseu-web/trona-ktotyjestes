@@ -104,3 +104,10 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 4. Wtorki: artykuł + post FB i przypinanie komentarzy (zadania mogą paść na limicie – sprawdzić i zrobić ręcznie).
 5. 14.01.2027: przegląd (testy A/B, CTR, Search Console, źródła zapisów w Cal.com).
 6. Po stronie Marka: JDG, superwizja, OC, kontrakt z klientem, cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie. Decyzja: „trzeźwy od 2020” w opisie FB.
+
+## Podcast (16.12.2026)
+- Stary podcast z Anchora (konto marek.sroda@gmail.com) przepadł przy przejściu na logowanie Spotify w 2024. Link spoti.fi/3KwwUnQ w starych opisach YouTube prowadzi donikąd – do podmiany.
+- Nowy kanał RSS: https://ktotyjestes.eu/podcast/rss.xml, generuje `narzedzia/podcast.py` z `podcast.json` (mp3 96 kb/s mono w www/podcast, okładka 3000 px). Odcinki: S3PJThI1_3I, 0YNHFV71H8E. Bez Patronite w opisach. E-mail właściciela w RSS: ktotyjestes.eu@gmail.com (tam idą kody).
+- Spotify: zgłoszony 16.12 o 1:10, https://open.spotify.com/show/5vIQDpx6eqxVBDPOzPZFr1. Spotify for Creators: logowanie „Kontynuuj z Google” na marek.sroda@gmail.com.
+- YouTube Music: NIE zgłaszać RSS – podcast jest tam jako playlista kanału.
+- Do zrobienia: Apple Podcasts (Marek loguje się Apple ID), Podcast Index, Amazon; usunięcie starego podcastu z innych katalogów; dodawanie kolejnych odcinków (pobrać z Studio do Pobranych, mp3, wpis w podcast.json, python3 narzedzia/podcast.py).
