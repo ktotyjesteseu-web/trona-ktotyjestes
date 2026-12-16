@@ -129,3 +129,11 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 ## Podcast – kolejne kroki
 - podcast_odcinki.json: 66 pełnych odcinków (bez Shortów, >4 min), okładki odcinków www/podcast/img/<id>.jpg (z miniatur). Dodawanie: pobrać z Studio, staging, mp3 64–96 kb/s mono do www/podcast/<id>.mp3, wpis do podcast.json, python3 narzedzia/podcast.py, push.
 - YouTube: linki kanału i 18 opisów mają nowy link Spotify. Facebook: link Spotify do dodania przez Marka w aplikacji (Edytuj szczegóły → Linki) – w Chrome brak edycji.
+
+## Zadania zaplanowane (16.12)
+- Artykuł na blog + posty: ŚRODA 8:37 (trig_01WTeB1JzkpxhRVp22kLkPhE). Strażnik: pomija tydzień, jeśli artykuł był w ostatnich 6 dniach. Artykuł 23.12 o odcinku sylwestrowym (Marek nagrywa w czwartek 17.12 lub sobotę 19.12).
+- Komentarze YouTube: 1. i 15. dnia miesiąca 10:47 (trig_01XDdsHHucrZNr1mNkWoraJA), odpowiedzi tylko po akceptacji.
+- Przypinanie komentarzy: wtorki 10:13 (trig_01USvi8XpbfQyzLfujoEJdCS).
+
+## Backlinki
+- Bez udziału Marka nie da się: katalogi mają CAPTCHA (Podcast Index – formularz wypełniony, zatrzymał się na „Jestem człowiekiem”) albo wymagają konta z kodem e-mail. Lista do jednej wspólnej sesji z Markiem przy komputerze: Podcast Index (tylko CAPTCHA), Apple Podcasts, Amazon Music for Podcasters, Listen Notes, Profil Firmy w Google, Bing Places, katalogi firm (pkt.pl, Panorama Firm).
