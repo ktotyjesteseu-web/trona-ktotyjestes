@@ -3,6 +3,12 @@
 Stan na 16 grudnia 2026, 2:00. NAJPIERW PRZECZYTAJ TEN PLIK – zastępuje czytanie całego czatu. Po każdej pracy dopisz zmiany. Uzupełniaj ten plik po każdej większej zmianie.
 Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wygoda).
 
+
+## GOTOWE – nie proponować ponownie
+- Scenariusz odcinka „Sylwester bez alkoholu” (plany/Sylwester-bez-alkoholu-scenariusz.txt) + wersja do słuchawki. Po nagraniu zostaje tylko: miniatura, opis z rozdziałami, przypięty komentarz, artykuł, rolki.
+- Seria powitalna Brevo (5 maili, dzień 0/2/5/9/14) dla osób z poradnika – działa. Cotygodniowego newslettera NIE ma (osobna rzecz, tylko jeśli Marek zechce).
+- Artykuł „Święta bez alkoholu” + post FB (15.12). Rolki 1–4, 8–13 zaplanowane. Podcast w Spotify (2 odcinki). TikTok w Bufferze. IndexNow/Bing. Odpowiedzi na 27 komentarzy YT (15.12).
+
 ## Zasady ustalone z Markiem
 
 - Odpowiedzi tylko po polsku, krótkie zdania, bez tabel, krok po kroku. Marek jest niedowidzący, pracuje na telefonie.
