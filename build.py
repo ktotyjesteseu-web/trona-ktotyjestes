@@ -362,8 +362,8 @@ home = f"""<section class="hero"><div class="wrap">
 <p class="kicker">Za darmo i anonimowo</p>
 <h2 id="sprawdz-h">Sprawdź, gdzie jesteś</h2>
 <div class="eps" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-<a class="ep" href="/czy-moje-picie-to-problem/"><div class="thumb"><img src="/grafiki/test-picie.jpg" alt="" loading="lazy" width="1200" height="630" style="aspect-ratio:1200/630"></div><div class="body"><h3>Czy moje picie to już problem?</h3><p>13 pytań, wynik od razu. Nikt nie zobaczy Twoich odpowiedzi.</p></div></a>
-<a class="ep" href="/licznik-trzezwosci/"><div class="thumb"><img src="/grafiki/licznik-trzezwosci.jpg" alt="" loading="lazy" width="1200" height="630" style="aspect-ratio:1200/630"></div><div class="body"><h3>Licznik trzeźwości</h3><p>Ile dni bez nałogu i ile pieniędzy zostało w kieszeni. Z grafiką do udostępnienia.</p></div></a>
+<a class="ep" style="display:block" href="/czy-moje-picie-to-problem/"><div class="thumb" style="aspect-ratio:1200/630;margin:0;border-radius:0"><img src="/grafiki/test-picie.jpg" alt="" loading="lazy" width="1200" height="630" style="aspect-ratio:1200/630"></div><div class="body"><h3 style="font-size:1.4rem">Czy moje picie to już problem?</h3><p>13 pytań, wynik od razu. Nikt nie zobaczy Twoich odpowiedzi.</p></div></a>
+<a class="ep" style="display:block" href="/licznik-trzezwosci/"><div class="thumb" style="aspect-ratio:1200/630;margin:0;border-radius:0"><img src="/grafiki/licznik-trzezwosci.jpg" alt="" loading="lazy" width="1200" height="630" style="aspect-ratio:1200/630"></div><div class="body"><h3 style="font-size:1.4rem">Licznik trzeźwości</h3><p>Ile dni bez nałogu i ile pieniędzy zostało w kieszeni. Z grafiką do udostępnienia.</p></div></a>
 </div></div></section>
 
 <section aria-labelledby="poradnik-h"><div class="wrap narrow">
