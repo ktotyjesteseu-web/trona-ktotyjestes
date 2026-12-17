@@ -968,8 +968,66 @@ page("/licznik-trzezwosci/", "Licznik trzeźwości – ile dni i ile zaoszczędz
      licznik_body, [breadcrumb_schema("/licznik-trzezwosci/", "Licznik trzeźwości")], noindex=not LICZNIK_PUBLICZNY)
 
 
+# ---------------------------------------------------------------- TEST „Czy moje picie to już problem?” (autorski, Marek Środziński)
+TEST_PUBLICZNY = False  # do akceptacji Marka
+TEST_PYT = [
+    "Czy zdarza Ci się wypić więcej albo pić dłużej, niż planowałeś?",
+    "Czy próbowałeś ograniczyć picie albo zrobić przerwę i nie wyszło?",
+    "Czy myślisz o alkoholu, kiedy nie pijesz – liczysz godziny do wieczoru, wypatrujesz okazji?",
+    "Czy dziś potrzebujesz więcej alkoholu niż kiedyś, żeby poczuć to samo?",
+    "Czy po piciu masz drżenie rąk, poty, niepokój albo bezsenność, które mijają po kolejnym drinku?",
+    "Czy pijesz, żeby uspokoić nerwy, zasnąć albo nie myśleć o problemach?",
+    "Czy przez picie zawaliłeś coś w pracy, w domu albo wobec bliskich?",
+    "Czy ktoś bliski martwi się Twoim piciem albo prosił, żebyś pił mniej?",
+    "Czy ukrywasz, ile pijesz, albo pijesz po kryjomu?",
+    "Czy rezygnujesz z dawnych pasji i spotkań, bo wolisz pić albo odchorowujesz picie?",
+    "Czy po piciu zdarzają Ci się luki w pamięci?",
+    "Czy pijesz dalej, choć widzisz, że szkodzi to Twojemu zdrowiu albo relacjom?",
+]
+_op = lambda n: "".join(f'<label style="display:inline-flex;gap:.4rem;align-items:center;margin:.3rem 1rem .3rem 0;font-size:1.1rem"><input type="radio" name="q{n}" value="{v}" style="width:1.3rem;height:1.3rem"> {l}</label>' for v, l in ((0, "Nigdy"), (1, "Czasem"), (2, "Często")))
+test_pyt_html = "".join(f'<fieldset style="border:0;border-top:1px solid #2a2a2a;padding:1rem 0;margin:0"><legend style="font-weight:700;font-size:1.15rem;padding:0;margin-bottom:.4rem">{i+1}. {html.escape(q)}</legend>{_op(i)}</fieldset>' for i, q in enumerate(TEST_PYT))
+test_body = f"""<section class="hero"><div class="wrap narrow">{crumbs("Czy moje picie to już problem?")}
+<h1>Czy moje picie to już problem?</h1>
+<p class="lead">13 krótkich pytań. Odpowiadaj szczerze, o ostatnich 12 miesiącach. Nikt poza Tobą nie zobaczy odpowiedzi – nic nie wysyłam na serwer.</p></div></section>
+<section class="alt"><div class="wrap narrow">
+<form id="tp" onsubmit="return false">
+{test_pyt_html}
+<fieldset style="border:0;border-top:1px solid #2a2a2a;padding:1rem 0;margin:0"><legend style="font-weight:700;font-size:1.15rem;padding:0;margin-bottom:.4rem">13. Czy w ostatnim czasie miewasz myśli, że nie warto żyć albo że lepiej by było zniknąć?</legend>{_op("s")}</fieldset>
+<p><button class="btn" type="button" id="tp-licz">Pokaż wynik</button></p>
+</form>
+<div id="tp-wynik" role="status" aria-live="polite" tabindex="-1" style="margin-top:1.5rem"></div>
+<p class="small" style="margin-top:2.5rem;font-size:.85rem;opacity:.8">Test nie jest standaryzowanym narzędziem diagnostycznym. Wynik nie jest diagnozą i nie zastępuje rozmowy z lekarzem ani specjalistą. Ma pomóc Ci przyjrzeć się swojemu piciu.<br>© 2026 Marek Środziński. Wszelkie prawa zastrzeżone. Kopiowanie, rozpowszechnianie i wykorzystywanie testu w całości lub w części bez pisemnej zgody autora jest zabronione.</p>
+</div></section>
+<script>
+(function(){{
+var N={len(TEST_PYT)};
+document.getElementById("tp-licz").onclick=function(){{
+  var f=document.getElementById("tp"), w=document.getElementById("tp-wynik"), suma=0, brak=0;
+  for(var i=0;i<N;i++){{var r=f.querySelector('input[name="q'+i+'"]:checked'); if(r) suma+=+r.value; else brak++;}}
+  if(brak){{w.innerHTML="<p><strong>Odpowiedz na wszystkie pytania ("+brak+" bez odpowiedzi).</strong></p>";w.focus();return}}
+  var s=f.querySelector('input[name="qs"]:checked'), kryzys=s&&+s.value>0, odstaw=+(f.querySelector('input[name="q4"]:checked').value)>0;
+  var h="";
+  if(kryzys) h+='<div class="crisis" style="margin-bottom:1.5rem"><h2>Nie zostawaj z tym sam</h2><p>Myśli, że nie warto żyć, to sygnał, żeby od razu porozmawiać z kimś. Zadzwoń na telefon zaufania dla dorosłych <a href="tel:116123">116 123</a> (bezpłatnie). Jeśli jesteś w niebezpieczeństwie, dzwoń pod <a href="tel:112">112</a>.</p></div>';
+  var t,o;
+  if(suma<=2){{t="Nie widać wyraźnych sygnałów problemu";o="Twoje odpowiedzi nie pokazują wyraźnych sygnałów problemu z alkoholem. Skoro jednak zrobiłeś ten test, może coś Cię niepokoi. Warto o tym porozmawiać.";}}
+  else if(suma<=8){{t="Pojawiają się sygnały ostrzegawcze";o="Część odpowiedzi pokazuje, że alkohol zaczyna mieć wpływ na Twoje życie. To dobry moment, żeby się zatrzymać – zanim problem urośnie.";}}
+  else if(suma<=15){{t="Wiele sygnałów, że alkohol przejmuje kontrolę";o="Twoje odpowiedzi pokazują wiele typowych sygnałów uzależnienia. Nie musisz radzić sobie z tym sam. Porozmawiaj z kimś, kto zna ten temat.";}}
+  else {{t="Bardzo wiele sygnałów uzależnienia";o="Twoje odpowiedzi pokazują bardzo wiele sygnałów uzależnienia od alkoholu. To nie wyrok – z tego naprawdę się wychodzi. Ale warto zrobić to z pomocą, nie samemu.";}}
+  h+='<p class="kicker">Twój wynik: '+suma+' z '+(2*N)+' punktów</p><h2>'+t+'</h2><p>'+o+'</p>';
+  if(odstaw) h+='<div class="note"><strong>Ważne:</strong> drżenie rąk, poty i niepokój po piciu mogą oznaczać zespół abstynencyjny. Nie przerywaj nagle picia na własną rękę po długim piciu – najpierw skonsultuj się z lekarzem. Odstawienie bez opieki może być niebezpieczne.</div>';
+  h+='<div class="btns" style="margin-top:1.5rem"><a class="btn" href="/jak-pracuje/#zapisy">Porozmawiajmy – bezpłatna rozmowa (15 min)</a><a class="btn btn-ghost" href="/poradnik/">Darmowy poradnik „Pierwsze 30 dni”</a></div>';
+  w.innerHTML=h; w.focus(); w.scrollIntoView({{behavior:"smooth",block:"start"}});
+}};
+}})();
+</script>
+{CTA}"""
+page("/czy-moje-picie-to-problem/", "Czy moje picie to już problem? Test – 13 pytań | KTO TY JESTEŚ?",
+     "Krótki test: 13 pytań o Twoje picie w ostatnim roku. Wynik od razu, bez logowania i bez zapisywania odpowiedzi. Autor: Marek Środziński.",
+     test_body, [breadcrumb_schema("/czy-moje-picie-to-problem/", "Czy moje picie to już problem?")], noindex=not TEST_PUBLICZNY)
+
+
 # ---------------------------------------------------------------- PLIKI POMOCNICZE
-paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ((["/odcinki/"] + ODC_PATHS) if ODCINKI_PUBLICZNE else []) + ["/polityka-prywatnosci/"] + (["/licznik-trzezwosci/"] if LICZNIK_PUBLICZNY else [])
+paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ((["/odcinki/"] + ODC_PATHS) if ODCINKI_PUBLICZNE else []) + ["/polityka-prywatnosci/"] + (["/licznik-trzezwosci/"] if LICZNIK_PUBLICZNY else []) + (["/czy-moje-picie-to-problem/"] if TEST_PUBLICZNY else [])
 today = datetime.date.today().isoformat()
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
