@@ -784,8 +784,191 @@ page("/blog/", "Blog o uzależnieniach i trzeźwieniu | KTO TY JESTEŚ?",
 {"".join(f'<a class="card" href="/{p["slug"]}/"><p class="kicker" style="margin-bottom:.6rem">{pl_date(p["date"])}</p><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["desc"])}</p><span class="more">Czytaj →</span></a>' for p in BLOG)}
 </div></div></section>{CTA}""", [breadcrumb_schema("/blog/", "Blog")])
 
+# ---------------------------------------------------------------- ODCINKI (strona każdego odcinka + mapa wideo)
+ODCINKI_PUBLICZNE = False  # do akceptacji Marka: noindex, bez menu i bez map witryny
+import unicodedata
+ODC = json.load(open(os.path.join(os.path.dirname(__file__), "podcast_odcinki.json"), encoding="utf-8"))
+ODC.sort(key=lambda x: x["data"], reverse=True)
+
+def slugify(t):
+    t = t.replace("ł", "l").replace("Ł", "L")
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    return t[:70].rstrip("-") or "odcinek"
+
+def odc_tytul(t):
+    return re.sub(r"\s*[-–|]\s*(Alkoholizm\s*[-–]\s*)?KTO TY JESTEŚ\??\s*$", "", t).strip()
+
+RYZYKO = re.compile(r"\d\s?(mg|mcg|µg|ml|tabl)|dawk|witamin|magnez|suplement|ashwagand|melatonin|\bcbd\b|taper", re.I)
+def bez_dawek(t):
+    """Usuwa zdania z dawkami i suplementami (zasada: bez dawek i schematów na stronie)."""
+    out = []
+    for line in t.split("\n"):
+        zd = re.split(r"(?<=[.!?…])\s+", line)
+        out.append(" ".join(z for z in zd if not RYZYKO.search(z)))
+    return "\n".join(out)
+
+def odc_opis(o):
+    out = []
+    for l in o.split("\n"):
+        if re.search(r"patronite|buycoffee|wesprzyj|postaw mi kaw|zasubskrybuj|bit\.ly/ktotyjestes|spoti\.fi|anchor\.fm|={3,}|_{3,}|ZNAJDZIESZ MNIE", l, re.I):
+            continue
+        out.append(l)
+    t = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    t = bez_dawek(t)
+    paras = []
+    for p in t.split("\n\n"):
+        p = html.escape(p.strip())
+        p = re.sub(r"(https?://[^\s<]+)", r'<a href="\1" rel="noopener nofollow">\1</a>', p)
+        if p: paras.append("<p>" + p.replace("\n", "<br>") + "</p>")
+    return "\n".join(paras)
+
+def iso_dur(s):
+    s = int(s or 0); return f"PT{s//3600}H{s%3600//60}M{s%60}S"
+
+uzyte = set(); ODC_PATHS = []
+for o in ODC:
+    tyt = odc_tytul(o["tytul"]); sl = slugify(tyt)
+    while sl in uzyte: sl += "-2"
+    uzyte.add(sl); o["_path"] = f"/odcinki/{sl}/"; o["_tyt"] = tyt
+for i, o in enumerate(ODC):
+    path = o["_path"]; tyt = o["_tyt"]
+    czyste = [l for l in o.get("opis", "").split("\n") if not re.search(r"patronite|buycoffee|wesprzyj|kaw|zasubskrybuj|bezpłatna, 15|={3,}|_{3,}|ZNAJDZIESZ", l, re.I)]
+    opis_txt = re.sub(r"\s+", " ", re.sub(r"https?://\S+|[#@]\S+", "", bez_dawek("\n".join(czyste)))).strip()
+    desc = (opis_txt[:150].rsplit(" ", 1)[0] + "…") if len(opis_txt) > 155 else (opis_txt or tyt)
+    thumb = f"https://i.ytimg.com/vi/{o['id']}/hqdefault.jpg"
+    video = {"@context": "https://schema.org", "@type": "VideoObject", "name": tyt[:100], "description": desc or tyt,
+             "thumbnailUrl": thumb, "uploadDate": o["data"], "duration": iso_dur(o.get("sekundy")),
+             "embedUrl": f"https://www.youtube-nocookie.com/embed/{o['id']}", "contentUrl": f"https://www.youtube.com/watch?v={o['id']}",
+             "inLanguage": "pl-PL", "author": {"@id": DOMAIN + "/#marek"}}
+    sasiedzi = [x for x in (ODC[i-1] if i > 0 else None, ODC[i+1] if i + 1 < len(ODC) else None) if x]
+    dalej = "".join(f'<li><a href="{x["_path"]}">{html.escape(x["_tyt"])}</a></li>' for x in sasiedzi)
+    mins = round(int(o.get("sekundy") or 0) / 60)
+    page(path, f"{tyt[:52]} | Podcast KTO TY JESTEŚ?", desc, f"""<section><div class="wrap narrow article">
+<p class="crumbs"><a href="/">Strona główna</a> › <a href="/odcinki/">Odcinki</a></p>
+<h1 style="font-size:clamp(1.8rem,4.5vw,3rem)">{html.escape(tyt)}</h1>
+<p class="kicker">Marek Środziński · <time datetime="{o["data"][:10]}">{pl_date(o["data"])}</time>{f" · {mins} min" if mins else ""}</p>
+<div style="position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;margin:1.5rem 0;background:#000">
+<iframe src="https://www.youtube-nocookie.com/embed/{o['id']}" title="{html.escape(tyt)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<p><a href="https://www.youtube.com/watch?v={o['id']}" rel="noopener">Obejrzyj na YouTube</a> · <a href="{SOCIAL["Spotify"]}" rel="noopener">Posłuchaj na Spotify</a></p>
+<h2>O odcinku</h2>
+{odc_opis(o.get("opis", ""))}
+<div class="note">Materiał ma charakter psychoedukacyjny i nie zastępuje lekarza. W zagrożeniu życia dzwoń pod 112. Telefon zaufania dla dorosłych: 116 123.</div>
+{f'<h2>Inne odcinki</h2><ul>{dalej}</ul>' if dalej else ''}
+</div></section>
+{CTA}""", [video, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": DOMAIN + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Odcinki", "item": DOMAIN + "/odcinki/"},
+        {"@type": "ListItem", "position": 3, "name": tyt, "item": DOMAIN + path}]}], image=f"https://i.ytimg.com/vi/{o['id']}/maxresdefault.jpg", noindex=not ODCINKI_PUBLICZNE)
+    ODC_PATHS.append(path)
+
+page("/odcinki/", "Wszystkie odcinki podcastu KTO TY JESTEŚ?",
+     f"{len(ODC)} odcinków o uzależnieniu od alkoholu i leków, trzeźwieniu, depresji i DDA. Marek Środziński, podcast KTO TY JESTEŚ?.",
+     f"""<section class="hero"><div class="wrap narrow">{crumbs("Odcinki")}
+<h1>Odcinki podcastu</h1><p class="lead">{len(ODC)} rozmów o uzależnieniach, trzeźwieniu i odnajdywaniu siebie. Obejrzyj na stronie, na YouTube albo posłuchaj na Spotify.</p></div></section>
+<section class="alt"><div class="wrap"><div class="eps">
+{"".join(f'<a class="ep" href="{o["_path"]}"><div class="thumb"><img src="{yt_thumb(o["id"])}" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div><div class="body"><h3>{html.escape(o["_tyt"])}</h3><time datetime="{o["data"][:10]}">{pl_date(o["data"])}</time></div></a>' for o in ODC)}
+</div></div></section>{CTA}""", [breadcrumb_schema("/odcinki/", "Odcinki")], noindex=not ODCINKI_PUBLICZNE)
+
+with open(os.path.join(OUT, "sitemap-wideo.xml" if ODCINKI_PUBLICZNE else "sitemap-wideo-szkic.xml"), "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n')
+    for o in ODC:
+        e = lambda s: html.escape(s, quote=True)
+        czyste = [l for l in o.get("opis", "").split("\n") if not re.search(r"patronite|buycoffee|wesprzyj|kaw|zasubskrybuj|bezpłatna, 15|={3,}|_{3,}|ZNAJDZIESZ", l, re.I)]
+        opis_txt = re.sub(r"\s+", " ", re.sub(r"https?://\S+", "", bez_dawek("\n".join(czyste)))).strip()[:900] or o["_tyt"]
+        f.write(f'  <url><loc>{DOMAIN}{o["_path"]}</loc><video:video>'
+                f'<video:thumbnail_loc>https://i.ytimg.com/vi/{o["id"]}/hqdefault.jpg</video:thumbnail_loc>'
+                f'<video:title>{e(o["_tyt"][:100])}</video:title><video:description>{e(opis_txt)}</video:description>'
+                f'<video:player_loc>https://www.youtube-nocookie.com/embed/{o["id"]}</video:player_loc>'
+                f'<video:duration>{int(o.get("sekundy") or 0)}</video:duration>'
+                f'<video:publication_date>{o["data"]}</video:publication_date>'
+                f'<video:family_friendly>yes</video:family_friendly></video:video></url>\n')
+    f.write("</urlset>\n")
+
+
+# ---------------------------------------------------------------- LICZNIK TRZEŹWOŚCI (noindex do akceptacji Marka)
+LICZNIK_PUBLICZNY = False
+_pole = "width:100%;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"
+licznik_body = f"""<section class="hero"><div class="wrap narrow">{crumbs("Licznik trzeźwości")}
+<h1>Licznik trzeźwości</h1>
+<p class="lead">Policz, ile dni jesteś wolny od nałogu i ile pieniędzy już zostało w Twojej kieszeni. Alkohol, papierosy, leki, hazard, cokolwiek.</p></div></section>
+<section class="alt"><div class="wrap narrow">
+<form id="lk" onsubmit="return false">
+<p><label for="lk-co"><strong>Od czego jesteś wolny?</strong></label><br>
+<input id="lk-co" list="lk-lista" maxlength="40" placeholder="np. alkohol" style="{_pole}">
+<datalist id="lk-lista"><option value="alkohol"><option value="papierosy"><option value="e-papierosy"><option value="leki uspokajające"><option value="marihuana"><option value="hazard"><option value="napoje energetyczne"></datalist></p>
+<p><label for="lk-od"><strong>Od kiedy?</strong></label><br><input id="lk-od" type="date" required style="{_pole};max-width:260px"></p>
+<p><label for="lk-kwota"><strong>Ile na to wydawałeś?</strong> (zł, nieobowiązkowo)</label><br>
+<span style="display:flex;gap:.6rem;flex-wrap:wrap"><input id="lk-kwota" type="number" min="0" step="1" inputmode="decimal" placeholder="np. 30" style="{_pole};max-width:160px">
+<select id="lk-okres" style="{_pole};max-width:200px"><option value="1">złotych dziennie</option><option value="7">złotych tygodniowo</option><option value="30.44">złotych miesięcznie</option></select></span></p>
+<p><label for="lk-czas"><strong>Ile czasu dziennie Ci to zabierało?</strong> (godziny, nieobowiązkowo)</label><br><input id="lk-czas" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="np. 2" style="{_pole};max-width:160px"></p>
+</form>
+<div id="lk-wynik" role="status" aria-live="polite" style="margin-top:2rem"></div>
+<div id="lk-akcje" class="btns" hidden><button class="btn" type="button" id="lk-grafika">Pobierz grafikę do udostępnienia</button><button class="btn btn-ghost" type="button" id="lk-udostepnij">Udostępnij</button></div>
+<canvas id="lk-canvas" width="1080" height="1080" hidden></canvas>
+<p class="small">Twoje dane zostają tylko w Twojej przeglądarce. Nic nie wysyłam na serwer.</p>
+<div class="note">Potknięcie nie przekreśla drogi. Jeśli wróciłeś do nałogu, ustaw nową datę i licz dalej. Gdy jest bardzo źle: 112, telefon zaufania dla dorosłych 116 123. Przy odstawianiu alkoholu po długim piciu albo leków uspokajających skonsultuj się z lekarzem.</div>
+</div></section>
+<script>
+(function(){{
+var $=function(i){{return document.getElementById(i)}}, f=["co","od","kwota","okres","czas"];
+function zapisz(){{try{{var d={{}};f.forEach(function(k){{d[k]=$("lk-"+k).value}});localStorage.setItem("licznik",JSON.stringify(d))}}catch(e){{}}}}
+function wczytaj(){{try{{var d=JSON.parse(localStorage.getItem("licznik")||"{{}}");f.forEach(function(k){{if(d[k])$("lk-"+k).value=d[k]}})}}catch(e){{}}}}
+function zl(x){{return Math.round(x).toLocaleString("pl-PL")+" zł"}}
+function dni(n){{return n===1?"1 dzień":n+" dni"}}
+var KAMIENIE=[[1,"Pierwsza doba za Tobą."],[7,"Tydzień. Najtrudniejsze pierwsze dni są już za Tobą."],[30,"Miesiąc. To już nowy nawyk, nie przypadek."],[90,"90 dni. Mózg ma czas, żeby się przestawiać."],[180,"Pół roku."],[365,"Rok. Pełny cykl świąt, urodzin i trudnych dni."],[730,"Dwa lata."],[1825,"Pięć lat."]];
+var stan=null;
+function licz(){{
+  var od=$("lk-od").value, w=$("lk-wynik");
+  if(!od){{w.innerHTML="";$("lk-akcje").hidden=true;return}}
+  var start=new Date(od+"T00:00:00"), teraz=new Date(), ms=teraz-start;
+  if(isNaN(ms)||ms<0){{w.innerHTML="<p>Wybierz datę z przeszłości albo dzisiejszą.</p>";$("lk-akcje").hidden=true;return}}
+  var d=Math.floor(ms/864e5), h=Math.floor(ms/36e5);
+  var kw=parseFloat(($("lk-kwota").value||"0").replace(",",".")), okr=parseFloat($("lk-okres").value), oszcz=kw>0?kw/okr*ms/864e5:0;
+  var cz=parseFloat(($("lk-czas").value||"0").replace(",",".")), godz=cz>0?cz*ms/864e5:0;
+  var co=($("lk-co").value||"nałogu").trim();
+  var nast=KAMIENIE.filter(function(k){{return k[0]>d}})[0], ost=KAMIENIE.filter(function(k){{return k[0]<=d}}).pop();
+  var html='<p class="kicker">Bez: '+co.replace(/[<>&]/g,"")+'</p><p style="font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;line-height:1;margin:.2rem 0">'+dni(d)+'</p><p class="lead">czyli '+h.toLocaleString("pl-PL")+' godzin</p><ul>';
+  if(oszcz>0)html+='<li><strong>'+zl(oszcz)+'</strong> zostało w Twojej kieszeni. Rocznie to '+zl(kw/okr*365)+'.</li>';
+  if(godz>0)html+='<li><strong>'+Math.round(godz).toLocaleString("pl-PL")+' godzin</strong> odzyskanego czasu.</li>';
+  if(ost)html+='<li>'+ost[1]+'</li>';
+  if(nast)html+='<li>Następny próg: '+dni(nast[0])+', za '+dni(nast[0]-d)+'.</li>';
+  html+='</ul><p>Gratuluję. Każdy z tych dni to Twoja decyzja.</p><p><a class="btn" href="/jak-pracuje/#zapisy">Chcesz pogadać? Bezpłatna rozmowa (15 min)</a></p>';
+  w.innerHTML=html; $("lk-akcje").hidden=false; stan={{d:d,co:co,oszcz:oszcz}}; zapisz();
+}}
+function grafika(){{
+  var c=$("lk-canvas"),x=c.getContext("2d");
+  x.fillStyle="#0b0b0b";x.fillRect(0,0,1080,1080);
+  x.fillStyle="#f5c542";x.fillRect(0,0,1080,16);x.fillRect(0,1064,1080,16);
+  x.textAlign="center";x.fillStyle="#f4f1ea";
+  x.font="700 54px system-ui,sans-serif";x.fillText("Jestem wolny od: "+stan.co.slice(0,24),540,300);
+  x.fillStyle="#f5c542";x.font="800 260px system-ui,sans-serif";x.fillText(String(stan.d),540,600);
+  x.fillStyle="#f4f1ea";x.font="700 80px system-ui,sans-serif";x.fillText(stan.d===1?"dzień":"dni",540,700);
+  if(stan.oszcz>0){{x.font="500 50px system-ui,sans-serif";x.fillText(zl(stan.oszcz)+" zostało w kieszeni",540,800)}}
+  x.fillStyle="#bdb8ad";x.font="500 40px system-ui,sans-serif";x.fillText("Policz swoje dni: ktotyjestes.eu/licznik-trzezwosci",540,980);
+  return c;
+}}
+$("lk-grafika").onclick=function(){{var a=document.createElement("a");a.download="licznik-trzezwosci.png";a.href=grafika().toDataURL("image/png");a.click()}};
+$("lk-udostepnij").onclick=function(){{
+  var url=location.origin+"/licznik-trzezwosci/", t="Jestem wolny od "+stan.co+" od "+dni(stan.d)+". Policz swoje dni:";
+  grafika().toBlob(function(b){{
+    try{{var file=new File([b],"licznik-trzezwosci.png",{{type:"image/png"}});
+      if(navigator.canShare&&navigator.canShare({{files:[file]}})){{navigator.share({{files:[file],text:t+" "+url}});return}}}}catch(e){{}}
+    if(navigator.share){{navigator.share({{title:"Licznik trzeźwości",text:t,url:url}}).catch(function(){{}})}}
+    else{{window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url),"_blank","noopener")}}
+  }});
+}};
+wczytaj(); f.forEach(function(k){{$("lk-"+k).addEventListener("input",licz)}}); licz(); setInterval(licz,60000);
+}})();
+</script>
+{CTA}"""
+page("/licznik-trzezwosci/", "Licznik trzeźwości – ile dni i ile zaoszczędziłeś | KTO TY JESTEŚ?",
+     "Policz dni bez alkoholu, papierosów, leków czy hazardu i ile pieniędzy zostało w kieszeni. Grafika do udostępnienia. Za darmo, bez logowania.",
+     licznik_body, [breadcrumb_schema("/licznik-trzezwosci/", "Licznik trzeźwości")], noindex=not LICZNIK_PUBLICZNY)
+
+
 # ---------------------------------------------------------------- PLIKI POMOCNICZE
-paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ["/polityka-prywatnosci/"]
+paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ((["/odcinki/"] + ODC_PATHS) if ODCINKI_PUBLICZNE else []) + ["/polityka-prywatnosci/"] + (["/licznik-trzezwosci/"] if LICZNIK_PUBLICZNY else [])
 today = datetime.date.today().isoformat()
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -793,5 +976,5 @@ with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{today}</lastmod></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\nDisallow: /cache/\nSitemap: {DOMAIN}/sitemap.xml\n")
+    f.write(f"User-agent: *\nAllow: /\nDisallow: /cache/\nSitemap: {DOMAIN}/sitemap.xml\n" + (f"Sitemap: {DOMAIN}/sitemap-wideo.xml\n" if ODCINKI_PUBLICZNE else ""))
 print("Gotowe:", len(paths), "stron")
