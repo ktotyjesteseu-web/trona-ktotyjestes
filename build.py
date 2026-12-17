@@ -293,7 +293,7 @@ CTA = f"""<section class="alt"><div class="wrap narrow">
 <p class="lead">Zacznij od bezpłatnej, 15-minutowej rozmowy przez telefon. Opowiadasz w skrócie, co się dzieje, a ja mówię, jak mogę pomóc – albo gdzie lepiej szukać pomocy.</p>
 <div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}<a class="btn btn-ghost" href="/jak-pracuje/">Jak pracuję</a></div>
 <div class="note" style="margin-top:2rem"><strong>Darmowy poradnik „Pierwsze 30 dni bez alkoholu”</strong> z dzienniczkiem głodu alkoholowego – co dzieje się w głowie i w ciele, jak przejść przez głód i co robić, gdy się potkniesz. <a href="/poradnik/">Pobierz poradnik →</a></div>
-<p style="margin-top:1.2rem"><strong>Licznik trzeźwości:</strong> policz, ile dni jesteś wolny i ile pieniędzy zostało w kieszeni. <a href="/licznik-trzezwosci/">Policz swoje dni →</a></p>
+<p style="margin-top:1.2rem"><strong>Licznik trzeźwości:</strong> policz, ile dni jesteś wolny i ile pieniędzy zostało w kieszeni. <a href="/licznik-trzezwosci/">Policz swoje dni →</a><br><strong>Test:</strong> czy moje picie to już problem? 13 pytań, wynik od razu. <a href="/czy-moje-picie-to-problem/">Zrób test →</a></p>
 </div></section>"""
 
 def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, vids=None):
@@ -356,6 +356,14 @@ home = f"""<section class="hero"><div class="wrap">
 <a class="card" href="/dda/"><h3>DDA</h3><p>Dorastałeś w domu, w którym ktoś pił. Dziś trudno ci ufać, odpoczywać i być blisko.</p><span class="more">Dorosłe Dzieci Alkoholików →</span></a>
 <a class="card" href="/dla-bliskich/"><h3>Dla bliskich</h3><p>Pije mąż, syn albo ojciec. Próbowałaś już wszystkiego i nie wiesz, co dalej.</p><span class="more">Pomoc dla rodziny →</span></a>
 <a class="card" href="/grupa-wsparcia/"><h3>Grupa wsparcia</h3><p>Mała grupa mężczyzn w pierwszym roku trzeźwości. Raz w tygodniu, online.</p><span class="more">Grupa wsparcia →</span></a>
+</div></div></section>
+
+<section aria-labelledby="sprawdz-h"><div class="wrap">
+<p class="kicker">Za darmo i anonimowo</p>
+<h2 id="sprawdz-h">Sprawdź, gdzie jesteś</h2>
+<div class="eps" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<a class="ep" href="/czy-moje-picie-to-problem/"><div class="thumb"><img src="/grafiki/test-picie.jpg" alt="" loading="lazy" width="1200" height="630" style="aspect-ratio:1200/630"></div><div class="body"><h3>Czy moje picie to już problem?</h3><p>13 pytań, wynik od razu. Nikt nie zobaczy Twoich odpowiedzi.</p></div></a>
+<a class="ep" href="/licznik-trzezwosci/"><div class="thumb"><img src="/grafiki/licznik-trzezwosci.jpg" alt="" loading="lazy" width="1200" height="630" style="aspect-ratio:1200/630"></div><div class="body"><h3>Licznik trzeźwości</h3><p>Ile dni bez nałogu i ile pieniędzy zostało w kieszeni. Z grafiką do udostępnienia.</p></div></a>
 </div></div></section>
 
 <section aria-labelledby="poradnik-h"><div class="wrap narrow">
@@ -965,11 +973,11 @@ wczytaj(); f.forEach(function(k){{$("lk-"+k).addEventListener("input",licz)}}); 
 {CTA}"""
 page("/licznik-trzezwosci/", "Licznik trzeźwości – ile dni i ile zaoszczędziłeś | KTO TY JESTEŚ?",
      "Policz dni bez alkoholu, papierosów, leków czy hazardu i ile pieniędzy zostało w kieszeni. Grafika do udostępnienia. Za darmo, bez logowania.",
-     licznik_body, [breadcrumb_schema("/licznik-trzezwosci/", "Licznik trzeźwości")], noindex=not LICZNIK_PUBLICZNY)
+     licznik_body, [breadcrumb_schema("/licznik-trzezwosci/", "Licznik trzeźwości")], noindex=not LICZNIK_PUBLICZNY, image=DOMAIN + "/grafiki/licznik-trzezwosci.jpg")
 
 
 # ---------------------------------------------------------------- TEST „Czy moje picie to już problem?” (autorski, Marek Środziński)
-TEST_PUBLICZNY = False  # do akceptacji Marka
+TEST_PUBLICZNY = True  # Marek zaakceptował 18.12
 TEST_PYT = [
     "Czy zdarza Ci się wypić więcej albo pić dłużej, niż planowałeś?",
     "Czy próbowałeś ograniczyć picie albo zrobić przerwę i nie wyszło?",
@@ -1023,7 +1031,7 @@ document.getElementById("tp-licz").onclick=function(){{
 {CTA}"""
 page("/czy-moje-picie-to-problem/", "Czy moje picie to już problem? Test – 13 pytań | KTO TY JESTEŚ?",
      "Krótki test: 13 pytań o Twoje picie w ostatnim roku. Wynik od razu, bez logowania i bez zapisywania odpowiedzi. Autor: Marek Środziński.",
-     test_body, [breadcrumb_schema("/czy-moje-picie-to-problem/", "Czy moje picie to już problem?")], noindex=not TEST_PUBLICZNY)
+     test_body, [breadcrumb_schema("/czy-moje-picie-to-problem/", "Czy moje picie to już problem?")], noindex=not TEST_PUBLICZNY, image=DOMAIN + "/grafiki/test-picie.jpg")
 
 
 # ---------------------------------------------------------------- PLIKI POMOCNICZE
