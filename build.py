@@ -293,6 +293,7 @@ CTA = f"""<section class="alt"><div class="wrap narrow">
 <p class="lead">Zacznij od bezpłatnej, 15-minutowej rozmowy przez telefon. Opowiadasz w skrócie, co się dzieje, a ja mówię, jak mogę pomóc – albo gdzie lepiej szukać pomocy.</p>
 <div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}<a class="btn btn-ghost" href="/jak-pracuje/">Jak pracuję</a></div>
 <div class="note" style="margin-top:2rem"><strong>Darmowy poradnik „Pierwsze 30 dni bez alkoholu”</strong> z dzienniczkiem głodu alkoholowego – co dzieje się w głowie i w ciele, jak przejść przez głód i co robić, gdy się potkniesz. <a href="/poradnik/">Pobierz poradnik →</a></div>
+<p style="margin-top:1.2rem"><strong>Licznik trzeźwości:</strong> policz, ile dni jesteś wolny i ile pieniędzy zostało w kieszeni. <a href="/licznik-trzezwosci/">Policz swoje dni →</a></p>
 </div></section>"""
 
 def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, vids=None):
@@ -785,7 +786,7 @@ page("/blog/", "Blog o uzależnieniach i trzeźwieniu | KTO TY JESTEŚ?",
 </div></div></section>{CTA}""", [breadcrumb_schema("/blog/", "Blog")])
 
 # ---------------------------------------------------------------- ODCINKI (strona każdego odcinka + mapa wideo)
-ODCINKI_PUBLICZNE = False  # do akceptacji Marka: noindex, bez menu i bez map witryny
+ODCINKI_PUBLICZNE = True  # Marek 17.12: publikować, ale bez linków w menu i na stronie głównej
 import unicodedata
 ODC = json.load(open(os.path.join(os.path.dirname(__file__), "podcast_odcinki.json"), encoding="utf-8"))
 ODC.sort(key=lambda x: x["data"], reverse=True)
@@ -887,7 +888,7 @@ with open(os.path.join(OUT, "sitemap-wideo.xml" if ODCINKI_PUBLICZNE else "sitem
 
 
 # ---------------------------------------------------------------- LICZNIK TRZEŹWOŚCI (noindex do akceptacji Marka)
-LICZNIK_PUBLICZNY = False
+LICZNIK_PUBLICZNY = True
 _pole = "width:100%;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"
 licznik_body = f"""<section class="hero"><div class="wrap narrow">{crumbs("Licznik trzeźwości")}
 <h1>Licznik trzeźwości</h1>

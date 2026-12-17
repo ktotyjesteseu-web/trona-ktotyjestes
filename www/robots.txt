@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /cache/
 Sitemap: https://ktotyjestes.eu/sitemap.xml
+Sitemap: https://ktotyjestes.eu/sitemap-wideo.xml
