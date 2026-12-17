@@ -110,7 +110,7 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 ## Najbliższe kroki – CO I KIEDY (ustalone 17.12)
 
 1. 17.12 (czw) lub 19.12 (sob) – Marek nagrywa „Sylwester bez alkoholu”. Dzień po wrzuceniu na YouTube: miniatura, tytuł, opis z rozdziałami, przypięty komentarz, 2–3 rolki, post FB, odcinek do podcastu. Wszystko do akceptacji. Cel publikacji: do 27–28.12.
-2. 17–20.12 – Search Console: prośby o indeksowanie /depresja/, /dda/, /dla-bliskich/, /grupa-wsparcia/ (limit dzienny). Robię sam w przeglądarce.
+2. ZROBIONE 17.12: Search Console (konto u/1) – /depresja/ już w indeksie; prośby o indeksowanie /dda/, /dla-bliskich/, /grupa-wsparcia/. Razem 6 stron w indeksie, 7 kliknięć.
 3. 18–20.12 – rolki 5–7 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”), do akceptacji, terminy od 11.01.2027.
 4. 23.12 (śr) 8:37 – artykuł o odcinku sylwestrowym (zadanie automatyczne). 23.12 21:07 – sprawdzenie Apple i Amazon (czy przeszły na nowy RSS).
 5. WIZYTÓWKA GOOGLE – w weryfikacji (17.12). Po weryfikacji: opis bez zakazanych słów, kategoria, link do /jak-pracuje/#zapisy, zdjęcia, godziny; adres UKRYTY (obszar działania: Szczecin + online). Potem Bing Places (import z Google) – robię w przeglądarce, Marek tylko zatwierdza kod/logowanie.
