@@ -103,3 +103,7 @@ footer a{color:var(--soft)}
 .doc h1{font-size:clamp(34px,5vw,48px)}
 .doc h2{font-size:26px;margin-top:1.6em}
 .doc li{margin-bottom:.4em}
+
+.cele{margin:0 0 8px;padding-left:1.2em;columns:2 320px;column-gap:40px;color:var(--soft)}
+.cele li{margin-bottom:6px;break-inside:avoid}
+#fundacja h3{margin-top:28px;color:var(--gold)}

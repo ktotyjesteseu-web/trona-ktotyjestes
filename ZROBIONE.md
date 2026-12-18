@@ -193,9 +193,9 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 18.12 1:30: Superpodziękowania WŁĄCZONE (zgoda Marka, umowa zaakceptowana). Superczat i supernaklejki – wyłączone (tylko live).
 
 ## FUNDACJA STADO – MĘSKA RZECZ (stado.team) – od 18.12.2026
-- Fundacja zarejestrowana w KRS 18.12.2026 (numer KRS, NIP, REGON, zarząd, fundator, konto – Marek ma podać). Siedziba Szczecin. Telefon 530 812 681, e-mail kontakt@stado.team, FB https://www.facebook.com/people/STADO/61579498016099/.
-- Strona w folderze `stado/` (czysty HTML, bez cookie i analityki). Hosting: GitHub Pages z tego repozytorium, workflow `stado-strona.yml` (wdraża po zmianie w stado/). Plik stado/CNAME = stado.team.
+- Fundacja „STADO – MĘSKA RZECZ”: KRS 0001286382, NIP 8513362480, REGON 546402520, wpis 18.12.2026, siedziba ul. Kolarska 3/1, 71-836 Szczecin (na stronie tylko „Szczecin”, do decyzji Marka). Zarząd: Marek Środziński (prezes), L. M. (wiceprezes – imię i nazwisko od Marka). Nadzór: minister ds. zabezpieczenia społecznego + Prezydent Szczecina. Konto – Marek ma podać. Telefon 530 812 681, e-mail kontakt@stado.team, FB https://www.facebook.com/people/STADO/61579498016099/.
+- Strona w folderze `stado/` (czysty HTML, bez cookie i analityki). Hosting: ten sam serwer OVH co ktotyjestes.eu, folder `stado` w katalogu głównym hostingu (decyzja Marka 18.12). Workflow `stado-strona.yml` wysyła stado/ przez SFTP po każdej zmianie. W OVH: Multisite → dodać domenę zewnętrzną stado.team (i www) → folder `stado`, SSL Let's Encrypt.
 - Domena stado.team w Spaceship (NS launch1/2.spaceship.net). 18.12: domena przekierowuje na FB (A 15.197.162.184), brak MX (maile na kontakt@stado.team nie dochodzą), DNSSEC daje błąd walidacji.
-- Do zrobienia: w GitHub Settings → Pages: źródło „GitHub Actions”, domena stado.team, Enforce HTTPS; w Spaceship: wyłączyć przekierowanie, A @ → 185.199.108.153, .109.153, .110.153, .111.153, CNAME www → ktotyjesteseu-web.github.io; przekierowanie poczty kontakt@stado.team.
+- Do zrobienia: w Spaceship wyłączyć przekierowanie na FB, dodać rekordy z OVH (A/AAAA hostingu, TXT ovhcontrol), www; przekierowanie poczty kontakt@stado.team; naprawić DNSSEC. Po SSL – przekierowanie na https w stado/.htaccess.
 - Logo na stronie wycięte z avatara FB (jakość ok. 600 px) – podmienić na oryginał od Marka. Film promujący – Marek ma dać plik lub link.
 - Treść jak u Marka: bez „terapia”, „leczenie”; 112 i 116 123; nie grupa kościelna, seria „Kręgosłup” o mężczyznach z Biblii.
