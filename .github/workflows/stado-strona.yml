@@ -1,0 +1,32 @@
+name: Strona fundacji STADO (stado.team) na OVH
+on:
+  push:
+    branches: [main]
+    paths: ['stado/**', '.github/workflows/stado-strona.yml']
+  workflow_dispatch:
+concurrency: stado-strona
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wyślij na serwer OVH (SFTP) – tylko folder stado, bez kasowania innych plików
+        if: env.FTP_SERVER != ''
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mkdir -p stado;
+            mirror --reverse --verbose --parallel=4 stado/ stado/;
+            echo '--- Zawartość stado na serwerze ---';
+            cls -l stado/;
+            bye"
