@@ -198,4 +198,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Domena stado.team w Spaceship (NS launch1/2.spaceship.net). 18.12: domena przekierowuje na FB (A 15.197.162.184), brak MX (maile na kontakt@stado.team nie dochodzą), DNSSEC daje błąd walidacji.
 - Do zrobienia: w Spaceship wyłączyć przekierowanie na FB, dodać rekordy z OVH (A/AAAA hostingu, TXT ovhcontrol), www; przekierowanie poczty kontakt@stado.team; naprawić DNSSEC. Po SSL – przekierowanie na https w stado/.htaccess.
 - Logo na stronie wycięte z avatara FB (jakość ok. 600 px) – podmienić na oryginał od Marka. Zwiastun (plik od Marka 18.12, 1 min) skompresowany do 720p, 9 MB: stado/film/stado-zwiastun.mp4.
+- Wersja angielska: stado/en/ (index.html, privacy-policy.html), przełącznik języka w menu. Nazwy fundacji i logo nie tłumaczyć (decyzja Marka). Każdą zmianę treści robić w obu wersjach.
 - Treść jak u Marka: bez „terapia”, „leczenie”; 112 i 116 123; nie grupa kościelna, seria „Kręgosłup” o mężczyznach z Biblii.
