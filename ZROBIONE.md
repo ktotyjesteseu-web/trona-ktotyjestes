@@ -191,3 +191,11 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 18.12 1:45: YOUTUBE WSPIERANIE KANAŁU (członkostwo, kanał jest partnerem YT): było 0 wspierających. Poziomy: WSPIERAJĄCY 9,99 (plakietki, emotki, Shorty tylko dla wspierających), SUPERWSPIERAJĄCY 19,99 (wcześniejszy dostęp do filmów), trzeci zmieniony: PATRON 99,99 → FILAR 39,99 zł, USUNIĘTE „30 min kontaktu przez telefon” i „kontakt przez media społecznościowe” (bez rozmów poza płatnymi). Bonus „podziękowanie w odcinku i imię w napisach” – YouTube nie przyjął (błąd/przegląd), pominięty. Link do dołączenia: https://www.youtube.com/channel/UCNusieepc7t_GyHy7hBfenw/join
 - Superpodziękowania (Super Thanks): kanał się kwalifikuje, WYŁĄCZONE – włączenie wymaga akceptacji umowy YouTube → czeka na zgodę Marka.
 - 18.12 1:30: Superpodziękowania WŁĄCZONE (zgoda Marka, umowa zaakceptowana). Superczat i supernaklejki – wyłączone (tylko live).
+
+## FUNDACJA STADO – MĘSKA RZECZ (stado.team) – od 18.12.2026
+- Fundacja zarejestrowana w KRS 18.12.2026 (numer KRS, NIP, REGON, zarząd, fundator, konto – Marek ma podać). Siedziba Szczecin. Telefon 530 812 681, e-mail kontakt@stado.team, FB https://www.facebook.com/people/STADO/61579498016099/.
+- Strona w folderze `stado/` (czysty HTML, bez cookie i analityki). Hosting: GitHub Pages z tego repozytorium, workflow `stado-strona.yml` (wdraża po zmianie w stado/). Plik stado/CNAME = stado.team.
+- Domena stado.team w Spaceship (NS launch1/2.spaceship.net). 18.12: domena przekierowuje na FB (A 15.197.162.184), brak MX (maile na kontakt@stado.team nie dochodzą), DNSSEC daje błąd walidacji.
+- Do zrobienia: w GitHub Settings → Pages: źródło „GitHub Actions”, domena stado.team, Enforce HTTPS; w Spaceship: wyłączyć przekierowanie, A @ → 185.199.108.153, .109.153, .110.153, .111.153, CNAME www → ktotyjesteseu-web.github.io; przekierowanie poczty kontakt@stado.team.
+- Logo na stronie wycięte z avatara FB (jakość ok. 600 px) – podmienić na oryginał od Marka. Film promujący – Marek ma dać plik lub link.
+- Treść jak u Marka: bez „terapia”, „leczenie”; 112 i 116 123; nie grupa kościelna, seria „Kręgosłup” o mężczyznach z Biblii.
