@@ -107,3 +107,4 @@ footer a{color:var(--soft)}
 .cele{margin:0 0 8px;padding-left:1.2em;columns:2 320px;column-gap:40px;color:var(--soft)}
 .cele li{margin-bottom:6px;break-inside:avoid}
 #fundacja h3{margin-top:28px;color:var(--gold)}
+.video{margin:32px 0 0}.video video{width:100%;height:auto;display:block;border-radius:10px;background:#000;aspect-ratio:16/9}.video figcaption{color:var(--soft);font-size:16px;margin-top:10px}
