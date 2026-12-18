@@ -90,10 +90,6 @@ dl.dane dd{font-weight:600}
 .brak{color:var(--gold);font-weight:400;font-style:italic}
 .konto{font:700 clamp(20px,3vw,28px) Oswald,sans-serif;letter-spacing:.04em;overflow-wrap:anywhere}
 
-.kryzys{background:var(--red2);color:#fff}
-.kryzys .wrap{padding-top:22px;padding-bottom:22px;display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center}
-.kryzys b{font:700 22px Oswald,sans-serif;text-transform:uppercase}
-.kryzys a{color:#fff;font-weight:700}
 
 footer{padding:36px 0 48px;color:var(--soft);font-size:15px}
 footer .wrap{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-between}
