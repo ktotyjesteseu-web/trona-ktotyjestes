@@ -109,3 +109,11 @@ footer a{color:var(--soft)}
 #fundacja h3{margin-top:28px;color:var(--gold)}
 .video{margin:32px 0 0}.video video{width:100%;height:auto;display:block;border-radius:10px;background:#000;aspect-ratio:16/9}.video figcaption{color:var(--soft);font-size:16px;margin-top:10px}
 nav.menu a.lang{color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:6px 10px;margin:4px 0}
+section.mini{padding:28px 0 8px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+section.mini h2{font-size:16px;margin:0 0 6px;color:var(--soft)}
+section.mini p{margin:0 0 8px}
+section.mini dl.dane{grid-template-columns:minmax(0,160px) minmax(0,1fr);margin:8px 0;border:0}
+section.mini dl.dane dt,section.mini dl.dane dd{padding:3px 0;border:0;font-weight:400}
+section.mini details{margin:6px 0 0}section.mini summary{cursor:pointer;color:var(--gold);min-height:32px}
+section.mini .cele{columns:1;color:var(--soft)}
+@media(max-width:560px){section.mini dl.dane{grid-template-columns:1fr}section.mini dl.dane dd{padding-bottom:6px}}
