@@ -215,3 +215,10 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
   3. „Grupa wsparcia dla mężczyzn – pierwszy rok bez alkoholu” – kategoria Grupa wsparcia – cena 80 zł, w opisie 544 zł z góry, start 3.02.2027, środy 18:00–19:30 – link /grupa-wsparcia/
 - Pokazują się w wizytówce do 30 minut po dodaniu.
 - Sposób: obraz otwarty w karcie → zrzut → upload_image (przeciągnięcie) na pole zdjęcia.
+
+## 20.12.2026 – Odcinek „Sylwester bez alkoholu” zmontowany (czeka na akceptację Marka)
+- Źródło: C:\Users\marek\Videos\VHS\Sylwester.mp4 (pocięte skryptem podziel.bat na części, bo limit 400 MB). Robocze pliki: /home/claude/sylwester.
+- Montaż: start 23,0 s, koniec 896,6 s, 66 cięć pauz + 2 cięcia treści (pomyłka „spragniony” w HALT i wyjaśnienie „Tired… zachwianie”). Naprzemienne przybliżenie 1,0/1,12 maskuje cięcia. Korekta koloru (look.txt).
+- Dźwięk: mono, filtr górnoprzepustowy, arnndn + afftdn, EQ (+4,5 dB 110 Hz, −2,5 dB 320 Hz, +2,5 dB 3,2 kHz), de-esser, kompresor, limiter −3 dBTP, ok. −14 LUFS.
+- Plansze: intro 4 s, outro 12 s (miejsce na ekran końcowy YT). Miniatura z logo, kropka na koszulce usunięta.
+- Gotowy plik 13:53, 384 MB, wysłany Markowi w czacie (zapis na dysk przez most przekracza czas). Rozdziały: /home/claude/sylwester/rozdzialy.txt.
