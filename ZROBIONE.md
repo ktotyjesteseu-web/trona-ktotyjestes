@@ -231,3 +231,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Artykuł 23.12 (zadanie środowe) ma być o tym odcinku: XRoxPSYxWAM.
 - 20.12 19:15: Zarabianie włączone na XRoxPSYxWAM (ocena: treści edukacyjne o używkach → reklamy OK, reklamy w trakcie filmu ON) i na V4KFzt8D0CY (jedyny film bez zarabiania, niepubliczny). Filtr „Bez zarabiania” = 0 filmów.
 - Tagi Sylwester: 492/500 znaków. Post FB o odcinku zaplanowany 20.12 19:20 (Buffer). Rolki sylwester 17/15/16/14: 22, 27, 29, 30.12 o 19:00; pierwszy-rok 3 i 4 przeniesione na 11 i 14.01 (stare usunięte z Buffera, nowe id -v2).
+- 20.12 19:40: Rolki Sylwester 17/15/16/14 wgrane też jako YouTube Shorts (na prośbę Marka), zaplanowane 22, 27, 29, 30.12 o 19:00. Każdy: opis z linkiem do XRoxPSYxWAM, „Podobny film” = odcinek Sylwester, ocena reklam „Można wyświetlać reklamy” (Shorts – podział przychodów automatyczny). Pliki 720p <3,8 MB (limit wgrywania z przeglądarki) w /home/claude/shorts.
