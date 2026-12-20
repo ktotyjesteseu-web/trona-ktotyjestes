@@ -229,3 +229,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Rolki 14–17 (fala, toast, od jutra, odmowa) gotowe w /home/claude/rolki-syl/wynik – CZEKAJĄ NA AKCEPTACJĘ. Proponowane: 22.12 rolka 17, 26.12 rolka 15, 28.12 rolka 16, 30.12 rolka 14, 19:00, FB+IG+TikTok. Post FB o odcinku – do akceptacji.
 - Napisy w rolkach poprawione ręcznie (Miej, kacem, do kieliszka, Wydech, Jak sobie z nim poradzić?).
 - Artykuł 23.12 (zadanie środowe) ma być o tym odcinku: XRoxPSYxWAM.
+- 20.12 19:15: Zarabianie włączone na XRoxPSYxWAM (ocena: treści edukacyjne o używkach → reklamy OK, reklamy w trakcie filmu ON) i na V4KFzt8D0CY (jedyny film bez zarabiania, niepubliczny). Filtr „Bez zarabiania” = 0 filmów.
+- Tagi Sylwester: 492/500 znaków. Post FB o odcinku zaplanowany 20.12 19:20 (Buffer). Rolki sylwester 17/15/16/14: 22, 27, 29, 30.12 o 19:00; pierwszy-rok 3 i 4 przeniesione na 11 i 14.01 (stare usunięte z Buffera, nowe id -v2).
