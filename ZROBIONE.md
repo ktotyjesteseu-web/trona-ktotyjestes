@@ -207,3 +207,11 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 20.12 1:30: Wizytówka Google: Marek dodał logo i zdjęcie. Dodane usługi (7, w sprawdzaniu do 1 dnia): bezpłatna rozmowa 15 min; spotkania indywidualne (Szczecin i online); wsparcie – leki uspokajające; DDA; bliscy; depresja i kryzys; grupa wsparcia online dla mężczyzn w 1. roku. Link do rezerwacji: https://ktotyjestes.eu/jak-pracuje/#zapisy. LINK DO OPINII: https://g.page/r/CR4oBqo1Ssj6EBM/review (tylko prawdziwi klienci, za zgodą, bez nagród).
 - Wizytówka – dalej: wpisy (posty) co tydzień – do akceptacji Marka; opinie od klientów.
 - 20.12 2:00: Zadanie środowe (artykuł) rozszerzone o wpis na wizytówkę Google po publikacji artykułu (krok 4e i 7b; zgoda Marka). Uwaga: zadanie „przypinanie komentarzy” (wtorki) 15.12 nie ruszyło – limit użycia.
+
+## 20.12.2026 – Wizytówka Google: produkty (kafelki z miniaturami)
+- Dodane 3 produkty z grafikami (www/grafiki/oferta-*.jpg):
+  1. „Bezpłatna rozmowa (15 minut)” – kategoria Pierwszy krok – link /jak-pracuje/#zapisy
+  2. „Darmowy poradnik „Pierwsze 30 dni bez alkoholu”” – Pierwszy krok – link /poradnik/
+  3. „Grupa wsparcia dla mężczyzn – pierwszy rok bez alkoholu” – kategoria Grupa wsparcia – cena 80 zł, w opisie 544 zł z góry, start 3.02.2027, środy 18:00–19:30 – link /grupa-wsparcia/
+- Pokazują się w wizytówce do 30 minut po dodaniu.
+- Sposób: obraz otwarty w karcie → zrzut → upload_image (przeciągnięcie) na pole zdjęcia.
