@@ -1,54 +1,5 @@
 [
  {
-  "id": "2026-12-17-odcinek-swieta",
-  "kiedy": "2026-12-17T19:00:00+01:00",
-  "kanaly": [
-   "facebook"
-  ],
-  "link": "https://www.youtube.com/watch?v=S3PJThI1_3I",
-  "tekst": "Wszyscy mają być szczęśliwi. A w środku często jest napięcie, złość i lęk. 🎄\nDla osób uzależnionych i trzeźwiejących święta i Sylwester to jeden z najtrudniejszych momentów w roku. W tym odcinku nazywam powody: przedświąteczną presję, obrazek „idealnych świąt”, stare rodzinne role i etykietki, które wracają przy stole. Czasem samo nazwanie problemu odbiera mu trochę siły.\nCały odcinek: https://www.youtube.com/watch?v=S3PJThI1_3I\n#trzeźwość #święta #uzależnienie #ktotyjestes"
- },
- {
-  "id": "2026-12-19-cytat-rodzina",
-  "kiedy": "2026-12-19T10:00:00+01:00",
-  "kanaly": [
-   "facebook",
-   "instagram"
-  ],
-  "obraz": "https://ktotyjestes.eu/grafiki/cytat-rodzina-ma-swoja-pamiec.png",
-  "tekst": "Przy wigilijnym stole łatwo wrócić do starej roli: tego, który zawsze zawalał, tej, której nie można ufać. To nie znaczy, że Twoja zmiana jest nieprawdziwa. Ludzie wokół potrzebują czasu, żeby ją zobaczyć.\nWięcej w odcinku o świętach i Sylwestrze na ktotyjestes.eu (na Instagramie link w bio).\n#trzeźwość #DDA #rodzina #święta #ktotyjestes",
-  "usun": true
- },
- {
-  "id": "2026-12-20-pytanie-swieta",
-  "kiedy": "2026-12-20T20:00:00+01:00",
-  "kanaly": [
-   "facebook"
-  ],
-  "tekst": "Pytanie do Was na tydzień przed Wigilią:\nCo pomaga Wam przetrwać święta bez alkoholu? Konkretna rzecz: plan, osoba, napój, spacer, cokolwiek.\nNapiszcie w komentarzu. Wasze odpowiedzi mogą komuś bardzo pomóc w tym tygodniu. 👇\nJeśli jest Ci teraz bardzo ciężko, zadzwoń na telefon zaufania 116 123 albo pod 112."
- },
- {
-  "id": "2026-12-19-cytat-rodzina-v2",
-  "kiedy": "2026-12-19T10:00:00+01:00",
-  "kanaly": [
-   "facebook",
-   "instagram"
-  ],
-  "obraz": "https://ktotyjestes.eu/grafiki/cytat-rodzina-pamiec-v2.png",
-  "tekst": "Przy wigilijnym stole łatwo wrócić do starej roli: tego, który zawsze zawalał, tej, której nie można ufać. To nie znaczy, że Twoja zmiana jest nieprawdziwa. Ludzie wokół potrzebują czasu, żeby ją zobaczyć.\nWięcej w odcinku o świętach i Sylwestrze na ktotyjestes.eu (na Instagramie link w bio).\n#trzeźwość #DDA #rodzina #święta #ktotyjestes",
-  "usun": true
- },
- {
-  "id": "2026-12-19-cytat-rodzina-v3",
-  "kiedy": "2026-12-19T10:00:00+01:00",
-  "kanaly": [
-   "facebook",
-   "instagram"
-  ],
-  "obraz": "https://ktotyjestes.eu/grafiki/cytat-rodzina-pamiec-v3.png",
-  "tekst": "Przy wigilijnym stole łatwo wrócić do starej roli: tego, który zawsze zawalał, tej, której nie można ufać. To nie znaczy, że Twoja zmiana jest nieprawdziwa. Ludzie wokół potrzebują czasu, żeby ją zobaczyć.\nWięcej w odcinku o świętach i Sylwestrze na ktotyjestes.eu (na Instagramie link w bio).\n#trzeźwość #DDA #rodzina #święta #ktotyjestes"
- },
- {
   "id": "2026-12-15-artykul-swieta",
   "kiedy": "2026-12-15T19:30:00+01:00",
   "kanaly": [
@@ -76,6 +27,24 @@
   "tekst": "Pierwsza zmiana po odstawieniu alkoholu? Budzisz się rano i po prostu żyjesz. Bez kaca, bez litra wody na start, bez mdłości.\n\nCały odcinek „Pierwszy rok bez alkoholu – co się zmieni?” znajdziesz na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#trzeźwość #bezalkoholu #uzależnienie #alkoholizm #trzeźwienie #KTOTYJESTEŚ"
  },
  {
+  "id": "rolka-pierwszy-rok-1-tt",
+  "kiedy": "2026-12-16T19:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-1.mp4",
+  "tekst": "Pierwsza zmiana po odstawieniu alkoholu? Budzisz się rano i po prostu żyjesz. Bez kaca, bez litra wody na start, bez mdłości.\n\nCały odcinek „Pierwszy rok bez alkoholu – co się zmieni?” znajdziesz na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#trzeźwość #bezalkoholu #uzależnienie #alkoholizm #trzeźwienie #KTOTYJESTEŚ"
+ },
+ {
+  "id": "2026-12-17-odcinek-swieta",
+  "kiedy": "2026-12-17T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "link": "https://www.youtube.com/watch?v=S3PJThI1_3I",
+  "tekst": "Wszyscy mają być szczęśliwi. A w środku często jest napięcie, złość i lęk. 🎄\nDla osób uzależnionych i trzeźwiejących święta i Sylwester to jeden z najtrudniejszych momentów w roku. W tym odcinku nazywam powody: przedświąteczną presję, obrazek „idealnych świąt”, stare rodzinne role i etykietki, które wracają przy stole. Czasem samo nazwanie problemu odbiera mu trochę siły.\nCały odcinek: https://www.youtube.com/watch?v=S3PJThI1_3I\n#trzeźwość #święta #uzależnienie #ktotyjestes"
+ },
+ {
   "id": "rolka-pierwszy-rok-2-fb",
   "kiedy": "2026-12-18T19:00:00+01:00",
   "kanaly": [
@@ -94,51 +63,6 @@
   "tekst": "Wątroba potrafi się zregenerować, i to szybciej, niż myślisz. Po kilku tygodniach bez alkoholu widać to nawet w oczach.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#wątroba #bezalkoholu #trzeźwość #zdrowie #alkoholizm #KTOTYJESTEŚ"
  },
  {
-  "id": "rolka-pierwszy-rok-3-fb",
-  "kiedy": "2026-12-27T19:00:00+01:00",
-  "kanaly": [
-   "facebook"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3.mp4",
-  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\nhttps://youtu.be/HJQ9u3gkfZI\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
- },
- {
-  "id": "rolka-pierwszy-rok-3-ig",
-  "kiedy": "2026-12-27T19:00:00+01:00",
-  "kanaly": [
-   "instagram"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3.mp4",
-  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
- },
- {
-  "id": "rolka-pierwszy-rok-4-fb",
-  "kiedy": "2026-12-29T19:00:00+01:00",
-  "kanaly": [
-   "facebook"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-4.mp4",
-  "tekst": "Kiedy piłem, nie wiedziałem, jak bardzo alkohol zabiera mi koncentrację i pamięć. Ta mgła w głowie naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\nhttps://youtu.be/HJQ9u3gkfZI\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#koncentracja #pamięć #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
- },
- {
-  "id": "rolka-pierwszy-rok-4-ig",
-  "kiedy": "2026-12-29T19:00:00+01:00",
-  "kanaly": [
-   "instagram"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-4.mp4",
-  "tekst": "Kiedy piłem, nie wiedziałem, jak bardzo alkohol zabiera mi koncentrację i pamięć. Ta mgła w głowie naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#koncentracja #pamięć #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
- },
- {
-  "id": "rolka-pierwszy-rok-1-tt",
-  "kiedy": "2026-12-16T19:00:00+01:00",
-  "kanaly": [
-   "tiktok"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-1.mp4",
-  "tekst": "Pierwsza zmiana po odstawieniu alkoholu? Budzisz się rano i po prostu żyjesz. Bez kaca, bez litra wody na start, bez mdłości.\n\nCały odcinek „Pierwszy rok bez alkoholu – co się zmieni?” znajdziesz na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#trzeźwość #bezalkoholu #uzależnienie #alkoholizm #trzeźwienie #KTOTYJESTEŚ"
- },
- {
   "id": "rolka-pierwszy-rok-2-tt",
   "kiedy": "2026-12-18T19:00:00+01:00",
   "kanaly": [
@@ -148,22 +72,44 @@
   "tekst": "Wątroba potrafi się zregenerować, i to szybciej, niż myślisz. Po kilku tygodniach bez alkoholu widać to nawet w oczach.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#wątroba #bezalkoholu #trzeźwość #zdrowie #alkoholizm #KTOTYJESTEŚ"
  },
  {
-  "id": "rolka-pierwszy-rok-3-tt",
-  "kiedy": "2026-12-27T19:00:00+01:00",
+  "id": "2026-12-19-cytat-rodzina",
+  "kiedy": "2026-12-19T10:00:00+01:00",
   "kanaly": [
-   "tiktok"
+   "facebook",
+   "instagram"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3.mp4",
-  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+  "obraz": "https://ktotyjestes.eu/grafiki/cytat-rodzina-ma-swoja-pamiec.png",
+  "tekst": "Przy wigilijnym stole łatwo wrócić do starej roli: tego, który zawsze zawalał, tej, której nie można ufać. To nie znaczy, że Twoja zmiana jest nieprawdziwa. Ludzie wokół potrzebują czasu, żeby ją zobaczyć.\nWięcej w odcinku o świętach i Sylwestrze na ktotyjestes.eu (na Instagramie link w bio).\n#trzeźwość #DDA #rodzina #święta #ktotyjestes",
+  "usun": true
  },
  {
-  "id": "rolka-pierwszy-rok-4-tt",
-  "kiedy": "2026-12-29T19:00:00+01:00",
+  "id": "2026-12-19-cytat-rodzina-v2",
+  "kiedy": "2026-12-19T10:00:00+01:00",
   "kanaly": [
-   "tiktok"
+   "facebook",
+   "instagram"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-4.mp4",
-  "tekst": "Kiedy piłem, nie wiedziałem, jak bardzo alkohol zabiera mi koncentrację i pamięć. Ta mgła w głowie naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#koncentracja #pamięć #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+  "obraz": "https://ktotyjestes.eu/grafiki/cytat-rodzina-pamiec-v2.png",
+  "tekst": "Przy wigilijnym stole łatwo wrócić do starej roli: tego, który zawsze zawalał, tej, której nie można ufać. To nie znaczy, że Twoja zmiana jest nieprawdziwa. Ludzie wokół potrzebują czasu, żeby ją zobaczyć.\nWięcej w odcinku o świętach i Sylwestrze na ktotyjestes.eu (na Instagramie link w bio).\n#trzeźwość #DDA #rodzina #święta #ktotyjestes",
+  "usun": true
+ },
+ {
+  "id": "2026-12-19-cytat-rodzina-v3",
+  "kiedy": "2026-12-19T10:00:00+01:00",
+  "kanaly": [
+   "facebook",
+   "instagram"
+  ],
+  "obraz": "https://ktotyjestes.eu/grafiki/cytat-rodzina-pamiec-v3.png",
+  "tekst": "Przy wigilijnym stole łatwo wrócić do starej roli: tego, który zawsze zawalał, tej, której nie można ufać. To nie znaczy, że Twoja zmiana jest nieprawdziwa. Ludzie wokół potrzebują czasu, żeby ją zobaczyć.\nWięcej w odcinku o świętach i Sylwestrze na ktotyjestes.eu (na Instagramie link w bio).\n#trzeźwość #DDA #rodzina #święta #ktotyjestes"
+ },
+ {
+  "id": "2026-12-20-pytanie-swieta",
+  "kiedy": "2026-12-20T20:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "tekst": "Pytanie do Was na tydzień przed Wigilią:\nCo pomaga Wam przetrwać święta bez alkoholu? Konkretna rzecz: plan, osoba, napój, spacer, cokolwiek.\nNapiszcie w komentarzu. Wasze odpowiedzi mogą komuś bardzo pomóc w tym tygodniu. 👇\nJeśli jest Ci teraz bardzo ciężko, zadzwoń na telefon zaufania 116 123 albo pod 112."
  },
  {
   "id": "rolka-swieta-11-fb",
@@ -193,6 +139,33 @@
   "tekst": "Smutno? Trzeba się pocieszyć. Wesoło? Trzeba uczcić. Stres, samotność, sukces, porażka – dla uzależnienia każdy powód jest dobry. A ja mówię odwrotnie: każdy z tych powodów to dobry powód, żeby nie pić.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#święta #trzeźwość #bezalkoholu #uzależnienie #alkoholizm #KTOTYJESTEŚ"
  },
  {
+  "id": "rolka-sylwester-17-fb",
+  "kiedy": "2026-12-22T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-17.mp4",
+  "tekst": "„Napijesz się?” Przygotuj sobie zdanie odmowy, zanim ktoś zapyta. „Dzięki, dziś nie piję.” Nie musisz się tłumaczyć ani wymyślać antybiotyku. Po którymś „dzięki” ludzie odpuszczają.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube:\nhttps://youtu.be/XRoxPSYxWAM\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#sylwester #odmowa #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-17-in",
+  "kiedy": "2026-12-22T19:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-17.mp4",
+  "tekst": "„Napijesz się?” Przygotuj sobie zdanie odmowy, zanim ktoś zapyta. „Dzięki, dziś nie piję.” Nie musisz się tłumaczyć ani wymyślać antybiotyku. Po którymś „dzięki” ludzie odpuszczają.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sylwester #odmowa #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-17-ti",
+  "kiedy": "2026-12-22T19:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-17.mp4",
+  "tekst": "„Napijesz się?” Przygotuj sobie zdanie odmowy, zanim ktoś zapyta. „Dzięki, dziś nie piję.” Nie musisz się tłumaczyć ani wymyślać antybiotyku. Po którymś „dzięki” ludzie odpuszczają.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sylwester #odmowa #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
   "id": "rolka-swieta-12-fb",
   "kiedy": "2026-12-23T19:00:00+01:00",
   "kanaly": [
@@ -218,6 +191,87 @@
   ],
   "wideo": "https://ktotyjestes.eu/rolki/swieta-12.mp4",
   "tekst": "Uzależnienie nie mówi „zniszczysz sobie życie”. Mówi „będzie miło, należy ci się”. Szczególnie w święta.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#święta #trzeźwość #bezalkoholu #uzależnienie #nawrót #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-15-fb",
+  "kiedy": "2026-12-27T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-15.mp4",
+  "tekst": "Toast o północy, a ty nie pijesz? Miej w ręku swój kieliszek – z czymś bezalkoholowym albo z wodą. Toast to nie alkohol. Toast to życzenia. I ten moment trwa tylko kilka minut.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube:\nhttps://youtu.be/XRoxPSYxWAM\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#sylwester #toast #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-15-in",
+  "kiedy": "2026-12-27T19:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-15.mp4",
+  "tekst": "Toast o północy, a ty nie pijesz? Miej w ręku swój kieliszek – z czymś bezalkoholowym albo z wodą. Toast to nie alkohol. Toast to życzenia. I ten moment trwa tylko kilka minut.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sylwester #toast #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-15-ti",
+  "kiedy": "2026-12-27T19:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-15.mp4",
+  "tekst": "Toast o północy, a ty nie pijesz? Miej w ręku swój kieliszek – z czymś bezalkoholowym albo z wodą. Toast to nie alkohol. Toast to życzenia. I ten moment trwa tylko kilka minut.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sylwester #toast #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-16-fb",
+  "kiedy": "2026-12-29T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-16.mp4",
+  "tekst": "„Od jutra nie piję. Dziś jeszcze ostatni raz.” To jedna z najbardziej podstępnych myśli w uzależnieniu. Brzmi rozsądnie, ale to pułapka. Najłatwiej nie wypić tego pierwszego.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube:\nhttps://youtu.be/XRoxPSYxWAM\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#sylwester #postanowienianoworoczne #trzeźwość #bezalkoholu #nowyrok #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-16-in",
+  "kiedy": "2026-12-29T19:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-16.mp4",
+  "tekst": "„Od jutra nie piję. Dziś jeszcze ostatni raz.” To jedna z najbardziej podstępnych myśli w uzależnieniu. Brzmi rozsądnie, ale to pułapka. Najłatwiej nie wypić tego pierwszego.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sylwester #postanowienianoworoczne #trzeźwość #bezalkoholu #nowyrok #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-16-ti",
+  "kiedy": "2026-12-29T19:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-16.mp4",
+  "tekst": "„Od jutra nie piję. Dziś jeszcze ostatni raz.” To jedna z najbardziej podstępnych myśli w uzależnieniu. Brzmi rozsądnie, ale to pułapka. Najłatwiej nie wypić tego pierwszego.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sylwester #postanowienianoworoczne #trzeźwość #bezalkoholu #nowyrok #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-14-fb",
+  "kiedy": "2026-12-30T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-14.mp4",
+  "tekst": "Głód alkoholu działa jak fala: narasta, osiąga szczyt i opada – zwykle w ciągu kilkunastu do 30 minut. Nazwij go: „to głód, to fala, minie”. Oddychaj tak, żeby wydech był dłuższy niż wdech.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube:\nhttps://youtu.be/XRoxPSYxWAM\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#głódalkoholowy #sylwester #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-14-in",
+  "kiedy": "2026-12-30T19:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-14.mp4",
+  "tekst": "Głód alkoholu działa jak fala: narasta, osiąga szczyt i opada – zwykle w ciągu kilkunastu do 30 minut. Nazwij go: „to głód, to fala, minie”. Oddychaj tak, żeby wydech był dłuższy niż wdech.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#głódalkoholowy #sylwester #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-sylwester-14-ti",
+  "kiedy": "2026-12-30T19:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/sylwester-14.mp4",
+  "tekst": "Głód alkoholu działa jak fala: narasta, osiąga szczyt i opada – zwykle w ciągu kilkunastu do 30 minut. Nazwij go: „to głód, to fala, minie”. Oddychaj tak, żeby wydech był dłuższy niż wdech.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#głódalkoholowy #sylwester #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
  },
  {
   "id": "rolka-swieta-13-fb",
@@ -326,5 +380,59 @@
   ],
   "wideo": "https://ktotyjestes.eu/rolki/detoks-10.mp4",
   "tekst": "Pierwsze dni bez alkoholu potrafią być ciężkie: pocenie, lęk, osłabienie, bezsenność. Daj sobie czas. To mija. Naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#odstawieniealkoholu #pierwszedni #trzeźwość #bezalkoholu #wsparcie #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-3-fb",
+  "kiedy": "2027-01-11T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3.mp4",
+  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\nhttps://youtu.be/HJQ9u3gkfZI\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-3-ig",
+  "kiedy": "2027-01-11T19:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3.mp4",
+  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-3-tt",
+  "kiedy": "2027-01-11T19:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3.mp4",
+  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-4-fb",
+  "kiedy": "2027-01-14T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-4.mp4",
+  "tekst": "Kiedy piłem, nie wiedziałem, jak bardzo alkohol zabiera mi koncentrację i pamięć. Ta mgła w głowie naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\nhttps://youtu.be/HJQ9u3gkfZI\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#koncentracja #pamięć #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-4-ig",
+  "kiedy": "2027-01-14T19:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-4.mp4",
+  "tekst": "Kiedy piłem, nie wiedziałem, jak bardzo alkohol zabiera mi koncentrację i pamięć. Ta mgła w głowie naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#koncentracja #pamięć #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-4-tt",
+  "kiedy": "2027-01-14T19:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-4.mp4",
+  "tekst": "Kiedy piłem, nie wiedziałem, jak bardzo alkohol zabiera mi koncentrację i pamięć. Ta mgła w głowie naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#koncentracja #pamięć #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
  }
 ]
