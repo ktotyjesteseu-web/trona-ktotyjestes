@@ -222,3 +222,10 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Dźwięk: mono, filtr górnoprzepustowy, arnndn + afftdn, EQ (+4,5 dB 110 Hz, −2,5 dB 320 Hz, +2,5 dB 3,2 kHz), de-esser, kompresor, limiter −3 dBTP, ok. −14 LUFS.
 - Plansze: intro 4 s, outro 12 s (miejsce na ekran końcowy YT). Miniatura z logo, kropka na koszulce usunięta.
 - Gotowy plik 13:53, 384 MB, wysłany Markowi w czacie (zapis na dysk przez most przekracza czas). Rozdziały: /home/claude/sylwester/rozdzialy.txt.
+
+## 20.12.2026 wieczór – Odcinek „Sylwester bez alkoholu” OPUBLIKOWANY
+- YouTube: https://youtu.be/XRoxPSYxWAM (Marek wgrał z telefonu; ja: tytuł, opis z rozdziałami, tagi, język polski, miniatura, playlisty „Jak przestać pić” i „KTO TY JESTEŚ?”, ekran końcowy od 13:41 (film + subskrypcja po prawej), przypięty komentarz, publiczny).
+- Podcast: dodany do RSS (63 odcinki), mp3 i okładka w www/podcast.
+- Rolki 14–17 (fala, toast, od jutra, odmowa) gotowe w /home/claude/rolki-syl/wynik – CZEKAJĄ NA AKCEPTACJĘ. Proponowane: 22.12 rolka 17, 26.12 rolka 15, 28.12 rolka 16, 30.12 rolka 14, 19:00, FB+IG+TikTok. Post FB o odcinku – do akceptacji.
+- Napisy w rolkach poprawione ręcznie (Miej, kacem, do kieliszka, Wydech, Jak sobie z nim poradzić?).
+- Artykuł 23.12 (zadanie środowe) ma być o tym odcinku: XRoxPSYxWAM.
