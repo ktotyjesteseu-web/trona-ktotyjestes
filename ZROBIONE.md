@@ -239,3 +239,7 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Przeglądarka = Brave z rozszerzeniem Claude (zgłasza się jako „Claude in Chrome”). Zadania w chmurze nie widzą Brave – zadanie musi mieć włączone „Wymagaj tego komputera”.
 - Przypinania komentarzy NIE da się zrobić przez API YouTube (brak takiej funkcji) – tylko przez przeglądarkę.
 - Rolka 18 „Napiłeś się? To jeszcze nie koniec” (XRoxPSYxWAM 125,4–153,1 s, obraz = stały kadr, dźwięk z mp3) gotowa w /home/claude/rolka18/wynik – czeka na decyzję Marka (propozycja 1.01).
+
+## 23.12.2026 – Wizytówka Google: przygotowane do wgrania (brak przeglądarki o 00:20)
+- Zdjęcia 1200×900 w /home/claude/gbp: 01 kadr Marka, 02 miniatura Sylwester, 03 licznik, 04 test, 05 poradnik, 06 grupa.
+- Do zrobienia przy włączonym komputerze: zdjęcia, obszar działania (Szczecin + online, bez adresu), sprawdzić telefon/przycisk zapisów, wpis o odcinku Sylwester (POKAZAĆ Markowi przed publikacją), opinie, frazy w opisie/usługach.
