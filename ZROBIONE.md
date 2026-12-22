@@ -233,3 +233,9 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Tagi Sylwester: 492/500 znaków. Post FB o odcinku zaplanowany 20.12 19:20 (Buffer). Rolki sylwester 17/15/16/14: 22, 27, 29, 30.12 o 19:00; pierwszy-rok 3 i 4 przeniesione na 11 i 14.01 (stare usunięte z Buffera, nowe id -v2).
 - 20.12 19:40: Rolki Sylwester 17/15/16/14 wgrane też jako YouTube Shorts (na prośbę Marka), zaplanowane 22, 27, 29, 30.12 o 19:00. Każdy: opis z linkiem do XRoxPSYxWAM, „Podobny film” = odcinek Sylwester, ocena reklam „Można wyświetlać reklamy” (Shorts – podział przychodów automatyczny). Pliki 720p <3,8 MB (limit wgrywania z przeglądarki) w /home/claude/shorts.
 - 20.12 19:55: Post FB o odcinku powtórzony z polem "link" (Buffer linkAttachment) – miniatura YouTube się wyświetla. ZASADA: post FB z linkiem do filmu ZAWSZE z polem "link": "https://youtu.be/ID" w posty_social.json, inaczej brak podglądu. Stary post bez miniatury (19:20) przeniesiony do kosza FB za zgodą Marka (20.12 20:00).
+
+## 22.12.2026 – ZASADY od Marka
+- MAKSYMALNIE 1 publikacja (rolka/post) DZIENNIE na kanał. Każdą nową rolkę/post i termin ZAWSZE najpierw pokazać Markowi i zapytać – nic nie planować bez jego zgody.
+- Przeglądarka = Brave z rozszerzeniem Claude (zgłasza się jako „Claude in Chrome”). Zadania w chmurze nie widzą Brave – zadanie musi mieć włączone „Wymagaj tego komputera”.
+- Przypinania komentarzy NIE da się zrobić przez API YouTube (brak takiej funkcji) – tylko przez przeglądarkę.
+- Rolka 18 „Napiłeś się? To jeszcze nie koniec” (XRoxPSYxWAM 125,4–153,1 s, obraz = stały kadr, dźwięk z mp3) gotowa w /home/claude/rolka18/wynik – czeka na decyzję Marka (propozycja 1.01).
