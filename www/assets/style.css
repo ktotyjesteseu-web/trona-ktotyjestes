@@ -159,3 +159,5 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
 .okladka-link{display:block;flex:1 1 100%;max-width:100%}
 .okladka{display:block;width:100%;height:auto;border-radius:12px}
 @media(min-width:760px){.okladka-link{flex:0 0 240px;max-width:240px}}
+
+.okladka-3d{border-radius:0;max-width:340px;margin:0 auto}

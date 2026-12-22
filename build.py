@@ -369,7 +369,7 @@ home = f"""<section class="hero"><div class="wrap">
 
 <section aria-labelledby="poradnik-h"><div class="wrap narrow">
 <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start">
-<a href="/poradnik/" class="okladka-link"><img class="okladka" src="/grafiki/poradnik-okladka.jpg" alt="Okładka poradnika Pierwsze 30 dni bez alkoholu" loading="lazy"></a>
+<a href="/poradnik/" class="okladka-link"><picture><source srcset="/grafiki/poradnik-ksiazka.webp" type="image/webp"><img class="okladka okladka-3d" src="/grafiki/poradnik-ksiazka.png" alt="Poradnik Pierwsze 30 dni bez alkoholu – Marek Środziński" loading="lazy" width="720" height="935"></picture></a>
 <div style="flex:1;min-width:260px">
 <p class="kicker">Darmowy poradnik PDF</p>
 <h2 id="poradnik-h" style="margin-top:0">Pierwsze 30 dni bez alkoholu</h2>
@@ -611,7 +611,7 @@ poradnik = f"""<section class="hero"><div class="wrap narrow">
 </div></section>
 <section class="alt"><div class="wrap narrow">
 <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start">
-<div class="okladka-link"><img class="okladka" src="/grafiki/poradnik-okladka.jpg" alt="Okładka poradnika Pierwsze 30 dni bez alkoholu"></div>
+<div class="okladka-link"><picture><source srcset="/grafiki/poradnik-ksiazka.webp" type="image/webp"><img class="okladka okladka-3d" src="/grafiki/poradnik-ksiazka.png" alt="Poradnik Pierwsze 30 dni bez alkoholu – Marek Środziński" width="720" height="935"></picture></div>
 <div style="flex:1;min-width:260px">
 <h2 style="margin-top:0">Co znajdziesz w środku</h2>
 <ul><li>bezpieczeństwo: kiedy nie odstawiać alkoholu samemu i jakie objawy wymagają pomocy lekarza,</li><li>co dzieje się w dniach 1–3, 4–7 i w kolejnych tygodniach, także ze snem,</li><li>czym jest głód alkoholowy i dlaczego mija,</li><li>plan na chwilę głodu w 7 krokach,</li><li>co robić po potknięciu,</li><li>dzienniczek głodu i podsumowanie tygodnia,</li><li>odcinki podcastu z kodami QR.</li></ul>
