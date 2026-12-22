@@ -141,6 +141,7 @@ VIDEOS = {
     "F0Sbr1xoqYs": ("Samotny wilk też potrzebuje stada", "1,4 tys."),
     "9w0wRMKHNgA": ("Zakaz reklamowania alkoholu. Serio?", "392"),
     "S3PJThI1_3I": ("Najtrudniejszy czas dla uzależnionych: święta i sylwester", "1,8 tys."),
+    "XRoxPSYxWAM": ("Sylwester bez alkoholu – jak przetrwać tę noc trzeźwo? Plan krok po kroku", ""),
 }
 
 def video_cards(ids):
