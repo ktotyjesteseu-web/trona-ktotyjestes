@@ -243,3 +243,6 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 ## 23.12.2026 – Wizytówka Google: przygotowane do wgrania (brak przeglądarki o 00:20)
 - Zdjęcia 1200×900 w /home/claude/gbp: 01 kadr Marka, 02 miniatura Sylwester, 03 licznik, 04 test, 05 poradnik, 06 grupa.
 - Do zrobienia przy włączonym komputerze: zdjęcia, obszar działania (Szczecin + online, bez adresu), sprawdzić telefon/przycisk zapisów, wpis o odcinku Sylwester (POKAZAĆ Markowi przed publikacją), opinie, frazy w opisie/usługach.
+- 23.12 00:50 ZROBIONE w wizytówce (Brave): 6 zdjęć dodane (czekają na sprawdzenie Google), zdjęcie główne/okładka = kadr Marka, godziny świąteczne (24–26.12, 1.01, 6.01 zamknięte; 31.12 normalnie), obszar: Szczecin + Polska. Adres nadal ukryty. Kontakt (tel., WhatsApp, strona, social) – kompletny. Opinii brak.
+- Do zgłoszenia Markowi: opis kanału YouTube ma „studiuję psychologię kliniczną” (wbrew zasadzie). Kategoria główna GBP = „Life coach” (do decyzji).
+- Grafiki do wizytówki: www/grafiki/gbp/ (+ pokaz.html – niepotrzebny).
