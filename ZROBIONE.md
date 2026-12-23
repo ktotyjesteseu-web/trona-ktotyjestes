@@ -249,3 +249,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 23.12 01:00: Przypięty komentarz pod XRoxPSYxWAM (starszy, z 20.12). Pod filmem jest DUPLIKAT tego komentarza (z 21/22.12, prawdopodobnie z zadania) – czeka na zgodę Marka na usunięcie.
 - Marek: kategorii GBP NIE zamieniać; zdania o psychologii klinicznej na YT NIE usuwać (to prawda, tylko nie eksponować na stronie).
 - Makieta książki poradnika: /home/claude/ksiazka/poradnik-ksiazka.png (przezroczyste tło) – pokazana Markowi, czeka na akceptację przed wstawieniem na /poradnik/ i stronę główną.
+- 23.12 01:10: Duplikat komentarza pod XRoxPSYxWAM usunięty. Makieta książki poradnika NA STRONIE (/poradnik/ i główna; www/grafiki/poradnik-ksiazka.webp/png, klasa .okladka-3d).
+- Badanie rynku ebooków: TOP luki = 1) bliscy osoby pijącej (jak rozmawiać, gdy nie chce się leczyć), 2) sen bez alkoholu, 3) „zanim dostanę terapię” (kolejki), 4) codzienne piwo/wino wieczorem (wysokofunkcjonujący), 5) alkohol + leki nasenne/uspokajające (bez dawek). Rekomendacja nr 1: ebook dla bliskich.
