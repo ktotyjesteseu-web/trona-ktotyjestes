@@ -257,3 +257,10 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Ebook „Najpierw Twoja maska – jak kochać kogoś, kto pije i nie stracić siebie” – pełny szkic w Claude Docs: https://claude.ai/artifact/MTXX8b7wrBdYXGdRUQspfe
   Przesłanie Marka: miłość i poświęcenie; metafora maski tlenowej (najpierw ratujesz siebie). Wstęp + 9 rozdziałów + zakończenie, 7 ćwiczeń, plan 14 dni, telefony 112/116 123/800 120 002/116 111, procedura GKRPA.
   Dalej: Marek czyta i poprawia → okładka i PDF → strona sprzedażowa ~49 zł (do decyzji: platforma płatności).
+
+## 23.12.2026 rano – pakiet Sylwester OPUBLIKOWANY (z tej rozmowy)
+- Zadanie środowe przygotowało pakiet, ale nie mogło zapisać do repo (blokada zapisu). Pakiet zrobiony od nowa tutaj, Marek zaakceptował („Wrzucaj”).
+- Artykuł: https://ktotyjestes.eu/sylwester-bez-alkoholu/ (blog_posts.json, 23.12). Grafika www/grafiki/cytat-sylwester-toast.png.
+- Posty (Buffer, wszystkie zaplanowane): 24.12 10:00 FB artykuł (link); 25.12 17:00 FB grupa wsparcia; 26.12 10:00 FB+IG cytat; 28.12 20:00 FB pytanie.
+- Wizytówka Google: wpis o artykule z przyciskiem „Więcej informacji” – wysłany, czeka na sprawdzenie przez Google (bez zdjęcia).
+- DO NAPRAWY: zadanie środowe nie ma prawa push do repo – sprawdzić przed 30.12.
