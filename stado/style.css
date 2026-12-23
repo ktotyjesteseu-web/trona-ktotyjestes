@@ -114,3 +114,4 @@ section.mini details{margin:6px 0 0}section.mini summary{cursor:pointer;color:va
 section.mini .cele{columns:1;color:var(--soft)}
 @media(max-width:560px){section.mini dl.dane{grid-template-columns:1fr}section.mini dl.dane dd{padding-bottom:6px}}
 .fund dl.dane{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.fund dl.dane dd{font-weight:600}.fund .cele{columns:1;color:var(--ink)}
+.konto b{font-size:1.15em;letter-spacing:.03em;white-space:nowrap}
