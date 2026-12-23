@@ -251,3 +251,9 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Makieta książki poradnika: /home/claude/ksiazka/poradnik-ksiazka.png (przezroczyste tło) – pokazana Markowi, czeka na akceptację przed wstawieniem na /poradnik/ i stronę główną.
 - 23.12 01:10: Duplikat komentarza pod XRoxPSYxWAM usunięty. Makieta książki poradnika NA STRONIE (/poradnik/ i główna; www/grafiki/poradnik-ksiazka.webp/png, klasa .okladka-3d).
 - Badanie rynku ebooków: TOP luki = 1) bliscy osoby pijącej (jak rozmawiać, gdy nie chce się leczyć), 2) sen bez alkoholu, 3) „zanim dostanę terapię” (kolejki), 4) codzienne piwo/wino wieczorem (wysokofunkcjonujący), 5) alkohol + leki nasenne/uspokajające (bez dawek). Rekomendacja nr 1: ebook dla bliskich.
+
+## 23.12.2026 – ebook dla bliskich + wizualizacja
+- Wizualizacja książki: poprawiona perspektywa (grzbiet z lewej, bez kartek), na stronie (poradnik-ksiazka.webp/png 688×940). Marek zaakceptował.
+- Ebook „Najpierw Twoja maska – jak kochać kogoś, kto pije i nie stracić siebie” – pełny szkic w Claude Docs: https://claude.ai/artifact/MTXX8b7wrBdYXGdRUQspfe
+  Przesłanie Marka: miłość i poświęcenie; metafora maski tlenowej (najpierw ratujesz siebie). Wstęp + 9 rozdziałów + zakończenie, 7 ćwiczeń, plan 14 dni, telefony 112/116 123/800 120 002/116 111, procedura GKRPA.
+  Dalej: Marek czyta i poprawia → okładka i PDF → strona sprzedażowa ~49 zł (do decyzji: platforma płatności).
