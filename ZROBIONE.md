@@ -264,3 +264,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Posty (Buffer, wszystkie zaplanowane): 24.12 10:00 FB artykuł (link); 25.12 17:00 FB grupa wsparcia; 26.12 10:00 FB+IG cytat; 28.12 20:00 FB pytanie.
 - Wizytówka Google: wpis o artykule z przyciskiem „Więcej informacji” – wysłany, czeka na sprawdzenie przez Google (bez zdjęcia).
 - DO NAPRAWY: zadanie środowe nie ma prawa push do repo – sprawdzić przed 30.12.
+- 23.12 10:10: Życzenia świąteczne 25.12 9:00 – grafika www/grafiki/swieta-2026.png (pionowa) i gbp/swieta-2026-szer.png (pozioma). Zaplanowane: Facebook, Instagram, TikTok (Buffer), post społeczności YouTube (Studio, zaplanowany), wizytówka Google (zaplanowany wpis ze zdjęciem). Zaproszenie do grupy przeniesione z 25.12 na 4.01 17:00 (nowe id 2027-01-04-grupa-wsparcia; Buffer doda je, gdy wejdzie w okno 12 dni).
