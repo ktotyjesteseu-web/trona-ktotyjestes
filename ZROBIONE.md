@@ -265,3 +265,5 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Wizytówka Google: wpis o artykule z przyciskiem „Więcej informacji” – wysłany, czeka na sprawdzenie przez Google (bez zdjęcia).
 - DO NAPRAWY: zadanie środowe nie ma prawa push do repo – sprawdzić przed 30.12.
 - 23.12 10:10: Życzenia świąteczne 25.12 9:00 – grafika www/grafiki/swieta-2026.png (pionowa) i gbp/swieta-2026-szer.png (pozioma). Zaplanowane: Facebook, Instagram, TikTok (Buffer), post społeczności YouTube (Studio, zaplanowany), wizytówka Google (zaplanowany wpis ze zdjęciem). Zaproszenie do grupy przeniesione z 25.12 na 4.01 17:00 (nowe id 2027-01-04-grupa-wsparcia; Buffer doda je, gdy wejdzie w okno 12 dni).
+- 24.12 19:45: Post z artykułem Sylwester przypięty na FB (Marek, oznaczenie „Ulubione”). Laptop: Pulpit zdalny Chrome skonfigurowany (LAPTOP-F153AKR6), Marek ma aplikację na telefonie.
+- 24.12: Na 30.12 8:37 ustawione przypomnienie do TEJ rozmowy (trig_01RwEYVTYUPyP75zp8zCqFuS) – pakiet artykułu zrobi ta rozmowa (ma prawo zapisu). Wyłączenie starego zadania środowego zablokował automat – czeka na zgodę Marka.
