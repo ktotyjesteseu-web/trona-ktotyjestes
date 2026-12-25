@@ -1196,7 +1196,7 @@ eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla ro
 </div></section>
 
 <section id="kup"><div class="wrap narrow" style="text-align:center">
-<img src="/grafiki/ebook/okladka-lod.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="640" height="982" loading="lazy" draggable="false" style="width:300px;max-width:80%;height:auto;margin:0 auto 1rem;display:block">
+<img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" draggable="false" style="width:220px;height:auto;margin:0 auto 1rem;display:block;box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 0 1px #2a2a2a">
 <div style="display:flex;justify-content:center">{ikona("kup")}</div><h2>Pije i nie chce się leczyć. Co może zrobić rodzina</h2>
 <p class="amount" style="font-size:2.4rem;font-weight:700;margin:.3em 0">{EBOOK_CENA} zł</p>
 <p style="color:#ffc629;font-weight:700;margin-top:0">Premiera {EBOOK_PREMIERA}</p>
