@@ -37,8 +37,8 @@ jobs:
           u = json.load(open("brevo_ustawienia.json")) if os.path.exists("brevo_ustawienia.json") else {}
           esc = lambda v: str(v).replace("\\", "").replace("'", "")
           open("www/config.php", "w").write(
-            "<?php return ['youtube_api_key' => '%s', 'brevo_api_key' => '%s', 'brevo_list_id' => %d, 'brevo_doi_template_id' => %d];\n"
-            % (esc(os.environ.get("YT_API_KEY", "")), esc(os.environ.get("BREVO_API_KEY", "")), int(u.get("list_id", 0)), int(u.get("doi_template_id", 0))))
+            "<?php return ['youtube_api_key' => '%s', 'brevo_api_key' => '%s', 'brevo_list_id' => %d, 'brevo_doi_template_id' => %d, 'przed_list_id' => %d, 'przed_template_id' => %d];\n"
+            % (esc(os.environ.get("YT_API_KEY", "")), esc(os.environ.get("BREVO_API_KEY", "")), int(u.get("list_id", 0)), int(u.get("doi_template_id", 0)), int(u.get("przed_list_id", 0)), int(u.get("przed_template_id", 0))))
           PY
       - name: Wyślij na serwer OVH (SFTP) – tylko folder www/marek, bez kasowania innych plików
         if: env.FTP_SERVER != ''

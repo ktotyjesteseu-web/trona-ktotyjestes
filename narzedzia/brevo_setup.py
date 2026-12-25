@@ -35,6 +35,34 @@ Administratorem danych jest Marek Środziński, kontakt@ktotyjestes.eu. Adres e-
 W sytuacji zagrożenia życia dzwoń pod 112. Telefon zaufania dla dorosłych: 116 123.
 </td></tr></table></td></tr></table></body></html>"""
 
+
+HTML_P = HTML.replace("KTO TY JESTEŚ? · PORADNIK", "KTO TY JESTEŚ? · PRZEDSPRZEDAŻ").replace(
+ 'dziękuję za zapis na poradnik <b>„Pierwsze 30 dni bez alkoholu”</b> z dzienniczkiem głodu alkoholowego.',
+ 'dziękuję za zamówienie w przedsprzedaży przewodnika <b>„Pije i nie chce się leczyć. Co może zrobić rodzina”</b>.').replace(
+ 'Kliknij przycisk poniżej, żeby potwierdzić, że to Twój adres. Zaraz potem pobierzesz poradnik.',
+ 'Kliknij przycisk poniżej, żeby potwierdzić, że to Twój adres. W dniu premiery, 29 grudnia 2026, wyślę Ci link do zakupu. Teraz nic nie płacisz.').replace(
+ 'Potwierdzam i pobieram poradnik', 'Potwierdzam zapis').replace(
+ 'Jeśli to nie Ty zapisałeś się na poradnik,', 'Jeśli to nie Ty zapisałeś się,').replace(
+ 'żeby wysłać poradnik i (jeśli zechcesz)', 'żeby wysłać informację o premierze przewodnika i (jeśli zechcesz)')
+
+def przedsprzedaz(ust, nad):
+    if not ust.get("przed_list_id"):
+        listy = req("GET", "/contacts/lists?limit=50").get("lists", [])
+        nazwa = "Przedsprzedaż – Pije i nie chce się leczyć"
+        l = next((x for x in listy if x["name"] == nazwa), None)
+        if not l:
+            foldery = req("GET", "/contacts/folders?limit=50").get("folders", [])
+            f = next((x for x in foldery if x["name"] == "Strona ktotyjestes.eu"), None) or req("POST", "/contacts/folders", {"name": "Strona ktotyjestes.eu"})
+            l = req("POST", "/contacts/lists", {"name": nazwa, "folderId": f["id"]})
+        ust["przed_list_id"] = l["id"]
+    t = {"templateName": "Potwierdzenie – przedsprzedaż przewodnika", "subject": "Potwierdź zamówienie w przedsprzedaży – premiera 29 grudnia",
+         "sender": {"name": "Marek Środziński – KTO TY JESTEŚ?", "email": nad["email"]},
+         "replyTo": "kontakt@ktotyjestes.eu", "htmlContent": HTML_P, "tag": "optin", "isActive": True}
+    if ust.get("przed_template_id"):
+        req("PUT", f"/smtp/templates/{ust['przed_template_id']}", t)
+    else:
+        ust["przed_template_id"] = req("POST", "/smtp/templates", t)["id"]
+
 def main():
     ust = json.load(open(PLIK, encoding="utf-8")) if os.path.exists(PLIK) else {}
     # nadawca
@@ -61,6 +89,7 @@ def main():
         req("PUT", f"/smtp/templates/{ust['doi_template_id']}", t)
     else:
         ust["doi_template_id"] = req("POST", "/smtp/templates", t)["id"]
+    przedsprzedaz(ust, nad)
     ust["nadawca"] = nad["email"]
     json.dump(ust, open(PLIK, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("Gotowe:", ust)

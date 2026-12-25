@@ -1035,8 +1035,193 @@ page("/czy-moje-picie-to-problem/", "Czy moje picie to już problem? Test – 13
      test_body, [breadcrumb_schema("/czy-moje-picie-to-problem/", "Czy moje picie to już problem?")], noindex=not TEST_PUBLICZNY, image=DOMAIN + "/grafiki/test-picie.jpg")
 
 
+# ---------------------------------------------------------------- EBOOK „Pije i nie chce się leczyć” (noindex do akceptacji Marka)
+EBOOK_PUBLICZNY = True   # Marek: „Możesz wrzucać stronę” (25.12)
+EBOOK_PRZED = True       # przedsprzedaż (zapis e-mail, bez płatności) do premiery
+EBOOK_PREMIERA = "29 grudnia 2026"
+EBOOK_CENA = "49"
+EBOOK_LINK = ""           # link sprzedażowy Naffy – wkleić po założeniu produktu
+
+_IK = {
+ "pytanie": '<circle cx="24" cy="24" r="10"/><path d="M14 46c0-6 4-10 10-10s10 4 10 10"/><path d="M40 10c0-3 2-5 5-5s5 2 5 5-3 4-5 5v3"/><circle cx="45" cy="23" r="1.6" fill="currentColor"/>',
+ "roznica": '<path d="M16 8h28l10 12-24 32L6 20z"/><path d="M6 20h48M24 8l-6 12 12 32 12-32-6-12"/>',
+ "zmiana": '<path d="M6 48h48"/><path d="M14 40l10-10 8 6 16-18"/><path d="M38 18h10v10"/>',
+ "srodek": '<path d="M30 14c-6-4-14-5-22-4v34c8-1 16 0 22 4 6-4 14-5 22-4V10c-8-1-16 0-22 4z"/><path d="M30 14v34"/><path d="M14 20h9M14 27h9M37 20h9M37 27h9"/>',
+ "autor": '<rect x="22" y="6" width="16" height="26" rx="8"/><path d="M14 26c0 9 7 16 16 16s16-7 16-16M30 42v10M22 52h16"/>',
+ "kup": '<rect x="10" y="22" width="40" height="30" rx="4"/><path d="M20 22v-6a10 10 0 0 1 20 0v6"/><path d="M24 37l5 5 9-10"/>',
+ "faq": '<path d="M8 10h44v30H26l-10 10V40H8z"/><path d="M26 20c0-3 2-5 4-5s4 2 4 4-4 3-4 6"/><circle cx="30" cy="31" r="1.6" fill="currentColor"/>',
+ "sos": '<path d="M16 8l8 2 4 10-6 4c3 6 8 11 14 14l4-6 10 4 2 8c-2 4-6 6-10 6C24 50 10 36 10 18c0-4 2-8 6-10z"/>',
+}
+def ikona(n):
+    return f'<div aria-hidden="true" style="width:72px;height:72px;border-radius:50%;border:2px solid #e0a800;display:flex;align-items:center;justify-content:center;margin:0 0 .8rem;background:radial-gradient(circle,rgba(224,168,0,.18),transparent 70%)"><svg viewBox="0 0 60 60" width="40" height="40" fill="none" stroke="#ffc629" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:#ffc629">{_IK[n]}</svg></div>'
+
+def kup(label=None, ghost=False):
+    t = label or ("Jestem zainteresowany – zamów w przedsprzedaży" if EBOOK_PRZED else f"Kupuję przewodnik – {EBOOK_CENA} zł")
+    href = "#kup" if EBOOK_PRZED else (EBOOK_LINK or "#kup")
+    return f'<a class="btn{" btn-ghost" if ghost else ""}" href="{href}"{" rel=noopener" if EBOOK_LINK else ""}>{html.escape(t)}</a>'
+
+def kup_blok():
+    return f'<div class="btns" style="justify-content:center">{kup("Kupuję i pobieram przewodnik")}</div>\n<p style="font-size:.95rem;opacity:.85">Płatność jednorazowa: BLIK, karta, Apple Pay, Google Pay. Plik od razu na maila.</p>'
+_inp = "width:100%;max-width:420px;font-size:1.1rem;padding:.7rem;border-radius:10px;border:2px solid #3a3a3a;background:#151515;color:#f4f1ea"
+def przed_form():
+    return f"""<div style="text-align:left;max-width:460px;margin:1.2rem auto 0">
+<h3 style="margin:0 0 .5rem">Zamów w przedsprzedaży</h3>
+<p>Zostaw adres e-mail. W dniu premiery, {EBOOK_PREMIERA}, wyślę Ci link do zakupu. Teraz nic nie płacisz i do niczego się nie zobowiązujesz.</p>
+<form id="przed-form" novalidate>
+<p><label for="p-email"><strong>Adres e-mail</strong></label><br><input id="p-email" name="email" type="email" autocomplete="email" required style="{_inp}"></p>
+<p><label for="p-imie">Imię (nieobowiązkowo)</label><br><input id="p-imie" name="imie" type="text" autocomplete="given-name" maxlength="40" style="{_inp}"></p>
+<p style="position:absolute;left:-5000px" aria-hidden="true"><input name="strona" tabindex="-1" autocomplete="off"></p>
+<p><label style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" name="zgoda" value="tak" required style="width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none"> <span>Zgadzam się na wiadomość o premierze przewodnika oraz na rzadkie wiadomości od Marka Środzińskiego o nowych materiałach. Zgodę mogę wycofać w każdej chwili. Szczegóły w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</span></label></p>
+<p><button class="btn" type="submit">Zamawiam w przedsprzedaży</button></p>
+<p id="przed-msg" role="status" aria-live="polite" style="font-weight:700"></p>
+</form>
+<p style="font-size:.9rem;opacity:.85">Dostaniesz maila z linkiem potwierdzającym. Nie wysyłam spamu i nie przekazuję adresów nikomu.</p></div>
+<script>
+document.getElementById("przed-form").addEventListener("submit", function(e){{
+  e.preventDefault(); var f=this, m=document.getElementById("przed-msg"), b=f.querySelector("button");
+  if(!f.email.value || f.email.value.indexOf("@")<1){{ m.textContent="Wpisz poprawny adres e-mail."; f.email.focus(); return; }}
+  if(!f.zgoda.checked){{ m.textContent="Zaznacz zgodę, żebym mógł napisać do Ciebie w dniu premiery."; return; }}
+  b.disabled=true; m.textContent="Wysyłam…";
+  fetch("/przedsprzedaz.php",{{method:"POST",body:new FormData(f)}}).then(function(r){{return r.json();}}).then(function(d){{
+    m.textContent=d.msg; if(d.ok){{ f.reset(); }} b.disabled=false;
+  }}).catch(function(){{ m.textContent="Coś poszło nie tak. Spróbuj ponownie za chwilę."; b.disabled=false; }});
+}});
+</script>"""
+
+EB_FAQ = ([("Jak działa przedsprzedaż?",
+     "Zostawiasz adres e-mail i potwierdzasz go jednym kliknięciem. Teraz nic nie płacisz. W dniu premiery, 29 grudnia 2026, dostaniesz maila z linkiem do zakupu. Jeśli zmienisz zdanie, po prostu nie kupujesz.")] if EBOOK_PRZED else []) + [
+    ("Czy mogę zmusić alkoholika do leczenia?",
+     "Leczenie uzależnienia w Polsce jest co do zasady dobrowolne. Obowiązek leczenia może nałożyć tylko sąd, a drogę do sądu otwiera wniosek do gminnej komisji rozwiązywania problemów alkoholowych. W przewodniku opisuję tę procedurę krok po kroku: co napisać we wniosku, co dzieje się potem i czego się spodziewać."),
+    ("Co zrobić, gdy mąż albo żona pije i nie chce o tym rozmawiać?",
+     "Nie zaczynaj rozmowy, gdy bliska osoba jest pijana albo na kacu, i nie zaczynaj od oskarżeń. W przewodniku znajdziesz pięć zasad dobrej rozmowy i gotowe zdania na najczęstsze odpowiedzi: „Nie przesadzaj”, „Piję przez ciebie”, „To ostatni raz”. Jeśli rozmowa nie wychodzi, są też kroki, które działają bez zgody osoby pijącej."),
+    ("Czy przewodnik jest też dla mnie, jeśli pije syn, córka, ojciec albo partnerka?",
+     "Tak. Piszę do każdej bliskiej osoby: żony, męża, matki, ojca, dorosłego dziecka i rodzeństwa. Mechanizmy są te same, niezależnie od tego, kto pije."),
+    ("Skąd mam wiedzieć, czy to już uzależnienie?",
+     "W rozdziale 3 jest prosta lista sygnałów, po których rozpoznasz, czy picie bliskiej osoby to już uzależnienie. Lista nie zastępuje diagnozy, ale pomaga przestać zgadywać i zdecydować, co dalej."),
+    ("Czy przewodnik zastąpi pomoc specjalisty?",
+     "Nie. To poradnik, który porządkuje sytuację i daje konkretne kroki. W przewodniku znajdziesz też listę miejsc, gdzie rodzina może dostać bezpłatną pomoc: poradnie, grupy Al-Anon, telefony zaufania."),
+    ("Jak dostanę przewodnik i czy mogę go wydrukować?",
+     "Po zapłacie dostajesz plik PDF na maila od razu, o każdej porze. Przeczytasz go w telefonie, na komputerze albo wydrukujesz. Ma duży druk, a karty z końca przewodnika są przygotowane do wydruku."),
+    ("Jak mogę zapłacić?",
+     "BLIK-iem, kartą, Apple Pay albo Google Pay. Płatność jest jednorazowa, bez żadnej subskrypcji."),
+]
+eb_rozdz = ["Miłość, która coś kosztuje", "Maska tlenowa", "Czy to już uzależnienie?", "Alkohol w liczbach: skala i skutki",
+            "Co picie bliskiej osoby robi z Tobą", "Trzy historie", "Czego nie robić, choć kusi", "Jak rozmawiać, żeby była szansa na usłyszenie",
+            "Gotowe rozmowy, zdanie po zdaniu", "Granice i konsekwencje", "Pieniądze i sprawy praktyczne",
+            "Gdy nie chce się leczyć: realne możliwości w Polsce", "Gdy podejmie leczenie", "Nawrót", "Bezpieczeństwo Twoje i dzieci",
+            "Jak rozmawiać z dziećmi", "Ty za rok", "14 dni dla siebie", "Karty do wydruku"]
+_img = lambda n, alt: f'<figure style="margin:0;flex:1 1 200px;max-width:260px"><div style="position:relative;border:1px solid #333;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5)" oncontextmenu="return false"><img src="/grafiki/ebook/strona-{n}.webp" alt="{alt}" loading="lazy" width="480" height="679" draggable="false" style="width:100%;height:auto;display:block;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none"><div style="position:absolute;left:0;right:0;bottom:12%;text-align:center"><span style="background:#0b0b0b;color:#ffc629;font-weight:700;font-size:.9rem;padding:.4rem .8rem;border-radius:999px;border:1px solid #e0a800">🔒 Dalej w przewodniku</span></div><div style="position:absolute;inset:0"></div></div><figcaption style="font-size:.9rem;opacity:.8;margin-top:.4rem">{alt}</figcaption></figure>'
+eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla rodziny")}
+<div style="display:flex;gap:1.5rem 2.5rem;flex-wrap:wrap-reverse;align-items:center">
+<div style="flex:1 1 320px">
+<p class="kicker">Przewodnik psychoedukacyjny dla rodziny · PDF · 68 stron</p>
+<p style="display:inline-block;margin:0 0 .8rem;padding:.35rem .9rem;border:1px solid #e0a800;border-radius:999px;color:#ffc629;font-weight:700">Premiera {EBOOK_PREMIERA}</p>
+<h1>Pije i nie chce się leczyć. <em>Co może zrobić rodzina</em></h1>
+<p class="lead">Pije mąż, żona, syn, córka, ojciec albo partner, a każda rozmowa kończy się kłótnią albo kolejną obietnicą? Ten przewodnik pokazuje krok po kroku, co możesz zrobić: dla bliskiej osoby i dla siebie. Bez lukru, bez teorii, z gotowymi zdaniami na trudne rozmowy.</p>
+<div class="btns">{kup()}<a class="btn btn-ghost" href="#w-srodku">Zobacz, co jest w środku</a></div>
+<p style="font-size:.95rem;opacity:.85">{"Przedsprzedaż: teraz nic nie płacisz. W dniu premiery dostaniesz link do zakupu." if EBOOK_PRZED else "Plik PDF od razu na maila · BLIK, karta, Apple Pay, Google Pay · duży druk"}</p>
+</div>
+<div style="flex:1 1 420px;margin:0 auto"><img src="/grafiki/ebook/ksiazka-scena.webp" alt="Ebook Pije i nie chce się leczyć. Co może zrobić rodzina – Marek Środziński, na tle otwartej książki" width="1200" height="1092" style="width:100%;height:auto;mix-blend-mode:lighten"></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap narrow">
+{ikona("pytanie")}<h2>Czy to o Tobie?</h2>
+<ul style="font-size:1.1rem;line-height:1.7">
+<li>Liczysz butelki w koszu i sprawdzasz, czy w szafce czegoś nie ubyło.</li>
+<li>„To ostatni raz” słyszysz tak często, że już w to nie wierzysz.</li>
+<li>Tłumaczysz bliską osobę przed pracodawcą, rodziną i dziećmi, choć masz już dość.</li>
+<li>Każda rozmowa o piciu kończy się awanturą albo milczeniem.</li>
+<li>Boisz się, co będzie dalej, i nie wiesz, czy da się kogoś zmusić do leczenia.</li>
+<li>Coraz częściej myślisz: „to przeze mnie”.</li>
+</ul>
+<p>Jeśli choć jedno zdanie brzmi znajomo, ten przewodnik jest dla Ciebie. To nie Twoja wina. Po prostu nikt Ci nie powiedział, jak się poruszać w tej sytuacji.</p>
+</div></section>
+
+<section><div class="wrap narrow">
+{ikona("roznica")}<h2>Czym ten przewodnik różni się od innych książek</h2>
+<p>O alkoholizmie w rodzinie napisano sporo. Część to podręczniki o współuzależnieniu pisane dla specjalistów. Część to tłumaczenia z innych krajów, gdzie obowiązują inne prawo i inne instytucje. Część to wspomnienia, które poruszają, ale nie mówią, co zrobić jutro rano. Ten przewodnik jest inny:</p>
+<ol style="line-height:1.7">
+<li><strong>Mówi, co zrobić, a nie tylko co się dzieje.</strong> Każdy rozdział kończy się konkretnym zadaniem do zrobienia.</li>
+<li><strong>Daje gotowe słowa.</strong> Rozmowy zdanie po zdaniu, także odpowiedzi na „nie przesadzaj” i „piję przez ciebie”.</li>
+<li><strong>Jest o polskich realiach.</strong> Gminna komisja, wniosek, sąd, poradnie, Niebieska Linia: co działa naprawdę i ile to trwa.</li>
+<li><strong>Stawia Ciebie na równi z osobą, która pije.</strong> Jak w samolocie: najpierw zakładasz maskę tlenową sobie, potem pomagasz innym. Bez tego toną obie strony.</li>
+<li><strong>Chroni dzieci i pieniądze.</strong> Plan bezpieczeństwa, rozmowa z dzieckiem dopasowana do wieku, zabezpieczenie konta.</li>
+<li><strong>Da się go przeczytać w jeden wieczór.</strong> Duży druk, proste ilustracje w każdym rozdziale, karty do wydruku i plan na 14 dni.</li>
+</ol>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+{ikona("zmiana")}<h2>Co się zmieni po przeczytaniu</h2>
+<p>Nie obiecuję, że Twoja bliska osoba przestanie pić. Tego nie obieca Ci nikt uczciwy. Obiecuję, że skończy się Twoja bezradność.</p>
+<ul style="line-height:1.7">
+<li>Będziesz wiedzieć, czy to już uzależnienie, i przestaniesz zgadywać.</li>
+<li>Przestaniesz robić rzeczy, które z dobrych chęci podtrzymują picie.</li>
+<li>Będziesz mieć słowa na rozmowę, która nie kończy się awanturą.</li>
+<li>Postawisz granice, których się dotrzymuje, a nie tylko grozi.</li>
+<li>Będziesz wiedzieć, jak złożyć wniosek do gminnej komisji, jeśli zajdzie taka potrzeba.</li>
+<li>Zabezpieczysz siebie, dzieci i domowe pieniądze.</li>
+<li>Odzyskasz kawałek swojego życia: sen, spokój i ludzi, których od dawna nie widujesz.</li>
+</ul>
+<div class="btns">{kup()}</div>
+</div></section>
+
+<section id="w-srodku"><div class="wrap">
+{ikona("srodek")}<h2>Zajrzyj do środka</h2>
+<p>Fragmenty czterech stron. Całość znajdziesz w przewodniku.</p>
+<div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center">
+{_img(17, "Alkohol w liczbach: Polska i świat")}{_img(32, "Gotowe rozmowy, zdanie po zdaniu")}{_img(42, "Gdy nie chce się leczyć: gminna komisja i sąd")}{_img(58, "14 dni dla siebie")}
+</div>
+<h2 style="margin-top:2.5rem">Spis treści</h2>
+<ol class="narrow" style="line-height:1.7;margin:0 auto">{"".join(f"<li>{html.escape(r)}</li>" for r in eb_rozdz)}</ol>
+<p class="narrow" style="margin:1rem auto 0">Do tego: wstęp, zakończenie i źródła danych (WHO, GUS, Krajowe Centrum Przeciwdziałania Uzależnieniom).</p>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+{ikona("autor")}<h2>Kto to napisał</h2>
+<p>Nazywam się Marek Środziński. Prowadzę podcast i kanał na YouTube <strong>„KTO TY JESTEŚ?”</strong> o uzależnieniach, depresji i DDA. Mam certyfikat terapeuty środowiskowego, szkolenia z pracy z osobami uzależnionymi i DDA oraz pięć lat studiów z psychologii klinicznej.</p>
+<p>Na co dzień spotykam się z rodzinami osób pijących i z dorosłymi dziećmi alkoholików. Ten przewodnik to odpowiedzi na pytania, które słyszę od nich najczęściej. Napisałem go tak, jak rozmawiam: wprost i bez oceniania.</p>
+<p><a href="/o-mnie/">Więcej o mnie</a> · <a href="/dla-bliskich/">Pomoc dla bliskich</a></p>
+</div></section>
+
+<section id="kup"><div class="wrap narrow" style="text-align:center">
+<img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" draggable="false" style="width:220px;height:auto;margin:0 auto 1rem;display:block;box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 0 1px #2a2a2a">
+<div style="display:flex;justify-content:center">{ikona("kup")}</div><h2>Pije i nie chce się leczyć. Co może zrobić rodzina</h2>
+<p class="amount" style="font-size:2.4rem;font-weight:700;margin:.3em 0">{EBOOK_CENA} zł</p>
+<p style="color:#ffc629;font-weight:700;margin-top:0">Premiera {EBOOK_PREMIERA}</p>
+<p>Przewodnik psychoedukacyjny (PDF) · 68 stron · 19 rozdziałów · ilustracje · karty do wydruku · plan na 14 dni</p>
+{przed_form() if EBOOK_PRZED else kup_blok()}
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+{ikona("faq")}<h2>Najczęstsze pytania</h2>
+{faq_html(EB_FAQ)}
+</div></section>
+
+<section><div class="wrap narrow">
+<div class="crisis">{ikona("sos")}<h2>Jeśli jesteś w niebezpieczeństwie</h2><p>Gdy grozi Ci przemoc, dzwoń pod <a href="tel:112">112</a>. Niebieska Linia dla osób doznających przemocy domowej: <a href="tel:800120002">800 120 002</a> (bezpłatnie). Telefon zaufania dla dorosłych: <a href="tel:116123">116 123</a>.</p></div>
+</div></section>
+{CTA}"""
+page("/pije-i-nie-chce-sie-leczyc/", "Pije i nie chce się leczyć – co może zrobić rodzina | przewodnik",
+     "Mąż, żona, syn albo rodzic pije i nie chce się leczyć? Przewodnik krok po kroku: jak rozmawiać, stawiać granice, złożyć wniosek do komisji i chronić siebie.",
+     eb_body, [breadcrumb_schema("/pije-i-nie-chce-sie-leczyc/", "Przewodnik dla rodziny"), faq_schema(EB_FAQ),
+     {"@context": "https://schema.org", "@type": "Book", "name": "Pije i nie chce się leczyć. Co może zrobić rodzina",
+      "author": {"@type": "Person", "name": "Marek Środziński", "url": DOMAIN + "/o-mnie/"}, "inLanguage": "pl", "bookFormat": "https://schema.org/EBook",
+      "numberOfPages": 68, "image": DOMAIN + "/grafiki/ebook/okladka.jpg", "url": DOMAIN + "/pije-i-nie-chce-sie-leczyc/",
+      "offers": {"@type": "Offer", "price": EBOOK_CENA, "priceCurrency": "PLN", "availability": "https://schema.org/PreOrder" if EBOOK_PRZED else "https://schema.org/InStock", "availabilityStarts": "2026-12-29", "url": DOMAIN + "/pije-i-nie-chce-sie-leczyc/"}}],
+     noindex=not EBOOK_PUBLICZNY, image=DOMAIN + "/grafiki/ebook/og.jpg")
+
+
+
+page("/pije-i-nie-chce-sie-leczyc/dziekuje/", "Dziękuję – jesteś na liście przedsprzedaży", "Potwierdzenie zamówienia w przedsprzedaży.", f"""<section class="hero"><div class="wrap narrow">
+<p class="kicker">Zapis potwierdzony</p>
+<h1>Dziękuję! <em>Jesteś na liście</em></h1>
+<p class="lead">W dniu premiery, {EBOOK_PREMIERA}, wyślę Ci maila z linkiem do zakupu przewodnika „Pije i nie chce się leczyć. Co może zrobić rodzina”.</p>
+<p>Jeśli chcesz porozmawiać o swojej sytuacji już teraz, umów się na bezpłatną, 15-minutową rozmowę.</p>
+<div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}<a class="btn btn-ghost" href="/dla-bliskich/">Pomoc dla bliskich</a></div>
+</div></section>""", noindex=True)
+
 # ---------------------------------------------------------------- PLIKI POMOCNICZE
-paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ((["/odcinki/"] + ODC_PATHS) if ODCINKI_PUBLICZNE else []) + ["/polityka-prywatnosci/"] + (["/licznik-trzezwosci/"] if LICZNIK_PUBLICZNY else []) + (["/czy-moje-picie-to-problem/"] if TEST_PUBLICZNY else [])
+paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ((["/odcinki/"] + ODC_PATHS) if ODCINKI_PUBLICZNE else []) + ["/polityka-prywatnosci/"] + (["/licznik-trzezwosci/"] if LICZNIK_PUBLICZNY else []) + (["/czy-moje-picie-to-problem/"] if TEST_PUBLICZNY else []) + (["/pije-i-nie-chce-sie-leczyc/"] if EBOOK_PUBLICZNY else [])
 today = datetime.date.today().isoformat()
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
