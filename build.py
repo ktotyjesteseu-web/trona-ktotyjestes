@@ -358,7 +358,7 @@ home = f"""<section class="hero"><div class="wrap">
 <ul class="trust"><li>Trzeźwy od 2020 roku</li><li>Ponad 500 tys. wyświetleń podcastu</li><li>Terapeuta środowiskowy</li><li>Licencjat z psychologii, studia magisterskie z psychologii klinicznej w toku</li></ul>
 </div></section>
 
-{PRZEWODNIK_BANER.replace('<img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" style="width:120px;height:auto;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.6)">', '<img src="/grafiki/ebook/ksiazka-scena.webp" alt="Przewodnik Pije i nie chce się leczyć. Co może zrobić rodzina – książka na tle otwartej książki" width="1200" height="1092" loading="lazy" style="display:block;max-width:640px;width:100%;height:auto;margin:0 auto;mix-blend-mode:lighten">').replace('style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;', 'style="display:flex;flex-direction:column;gap:1rem;align-items:stretch;').replace('<span style="flex:1 1 240px;display:block">', '<span style="display:block;max-width:640px;margin:0 auto">')}
+{PRZEWODNIK_BANER.replace('<img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" style="width:120px;height:auto;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.6)">', '<img src="/grafiki/ebook/ksiazka-scena.webp" alt="Przewodnik Pije i nie chce się leczyć. Co może zrobić rodzina – książka na tle otwartej książki" width="1200" height="780" loading="lazy" style="display:block;max-width:640px;width:100%;height:auto;margin:0 auto;mix-blend-mode:lighten">').replace('style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;', 'style="display:flex;flex-direction:column;gap:1rem;align-items:stretch;').replace('<span style="flex:1 1 240px;display:block">', '<span style="display:block;max-width:640px;margin:0 auto">')}
 <section class="alt" aria-labelledby="problemy"><div class="wrap">
 <p class="kicker">W czym pomagam</p>
 <h2 id="problemy">Z czym przychodzą do mnie ludzie</h2>
@@ -1133,7 +1133,7 @@ eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla ro
 <div class="btns">{kup()}<a class="btn btn-ghost" href="#w-srodku">Zobacz, co jest w środku</a></div>
 <p style="font-size:.95rem;opacity:.85">{"Przedsprzedaż: teraz nic nie płacisz. W dniu premiery dostaniesz link do zakupu." if EBOOK_PRZED else "Plik PDF od razu na maila · BLIK, karta, Apple Pay, Google Pay · duży druk"}</p>
 </div>
-<div style="flex:1 1 420px;margin:0 auto"><img src="/grafiki/ebook/ksiazka-scena.webp" alt="Ebook Pije i nie chce się leczyć. Co może zrobić rodzina – Marek Środziński, na tle otwartej książki" width="1200" height="1092" style="width:100%;height:auto;mix-blend-mode:lighten"></div>
+<div style="flex:1 1 420px;margin:0 auto"><img src="/grafiki/ebook/ksiazka-scena.webp" alt="Ebook Pije i nie chce się leczyć. Co może zrobić rodzina – Marek Środziński, na tle otwartej książki" width="1200" height="780" style="width:100%;height:auto;mix-blend-mode:lighten"></div>
 </div></div></section>
 
 <section class="alt"><div class="wrap narrow">
@@ -1196,7 +1196,7 @@ eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla ro
 </div></section>
 
 <section id="kup"><div class="wrap narrow" style="text-align:center">
-<img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" draggable="false" style="width:220px;height:auto;margin:0 auto 1rem;display:block;box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 0 1px #2a2a2a">
+<img src="/grafiki/ebook/okladka-lod.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="640" height="982" loading="lazy" draggable="false" style="width:300px;max-width:80%;height:auto;margin:0 auto 1rem;display:block">
 <div style="display:flex;justify-content:center">{ikona("kup")}</div><h2>Pije i nie chce się leczyć. Co może zrobić rodzina</h2>
 <p class="amount" style="font-size:2.4rem;font-weight:700;margin:.3em 0">{EBOOK_CENA} zł</p>
 <p style="color:#ffc629;font-weight:700;margin-top:0">Premiera {EBOOK_PREMIERA}</p>
