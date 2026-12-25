@@ -320,10 +320,10 @@ def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, 
 PRZEWODNIK_BANER = """<section aria-label="Nowość: przewodnik dla rodziny" style="padding:2rem 0"><div class="wrap">
 <a href="/pije-i-nie-chce-sie-leczyc/" style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit;border:1px solid #e0a800;border-radius:16px;padding:1.2rem 1.4rem;background:linear-gradient(135deg,rgba(224,168,0,.14),rgba(224,168,0,.02) 60%)">
 <img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" style="width:120px;height:auto;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.6)">
-<span style="flex:1 1 240px;display:block"><span class="kicker" style="display:block">Nowość · premiera 29 grudnia 2026</span>
+<span style="flex:1 1 240px;display:block"><span class="kicker" style="display:block">Nowość · już dostępny</span>
 <strong style="display:block;font-size:1.45rem;line-height:1.25;margin:.3rem 0 .4rem">Pije i nie chce się leczyć. Co może zrobić rodzina</strong>
 <span style="display:block;opacity:.9">Przewodnik psychoedukacyjny dla bliskich osoby pijącej: jak rozmawiać, stawiać granice i chronić siebie. 68 stron, gotowe zdania do trudnych rozmów.</span>
-<span class="btn" style="margin-top:.9rem;display:inline-block">Zobacz przewodnik i zamów w przedsprzedaży</span></span></a>
+<span class="btn" style="margin-top:.9rem;display:inline-block">Zobacz przewodnik</span></span></a>
 </div></section>
 """
 
@@ -1051,10 +1051,10 @@ page("/czy-moje-picie-to-problem/", "Czy moje picie to już problem? Test – 13
 
 # ---------------------------------------------------------------- EBOOK „Pije i nie chce się leczyć” (noindex do akceptacji Marka)
 EBOOK_PUBLICZNY = True   # Marek: „Możesz wrzucać stronę” (25.12)
-EBOOK_PRZED = True       # przedsprzedaż (zapis e-mail, bez płatności) do premiery
+EBOOK_PRZED = False      # sprzedaż od 26.12.2026 („odpalaj sprzedaż już teraz”); przedsprzedaż (zapis e-mail, bez płatności) do premiery
 EBOOK_PREMIERA = "29 grudnia 2026"
 EBOOK_CENA = "49"
-EBOOK_LINK = ""           # link sprzedażowy Naffy – wkleić po założeniu produktu
+EBOOK_LINK = "https://www.naffy.io/kto-ty-jestes/pije-i-nie-chce-sie-leczyc"
 
 _IK = {
  "pytanie": '<circle cx="24" cy="24" r="10"/><path d="M14 46c0-6 4-10 10-10s10 4 10 10"/><path d="M40 10c0-3 2-5 5-5s5 2 5 5-3 4-5 5v3"/><circle cx="45" cy="23" r="1.6" fill="currentColor"/>',
@@ -1129,7 +1129,7 @@ eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla ro
 <div style="display:flex;gap:1.5rem 2.5rem;flex-wrap:wrap-reverse;align-items:center">
 <div style="flex:1 1 320px">
 <p class="kicker">Przewodnik psychoedukacyjny dla rodziny · PDF · 68 stron</p>
-<p style="display:inline-block;margin:0 0 .8rem;padding:.35rem .9rem;border:1px solid #e0a800;border-radius:999px;color:#ffc629;font-weight:700">Premiera {EBOOK_PREMIERA}</p>
+<p style="display:inline-block;margin:0 0 .8rem;padding:.35rem .9rem;border:1px solid #e0a800;border-radius:999px;color:#ffc629;font-weight:700">{"Premiera " + EBOOK_PREMIERA if EBOOK_PRZED else "Już dostępny · PDF od razu"}</p>
 <h1>Pije i nie chce się leczyć. <em>Co może zrobić rodzina</em></h1>
 <p class="lead">Pije mąż, żona, syn, córka, ojciec albo partner, a każda rozmowa kończy się kłótnią albo kolejną obietnicą? Ten przewodnik pokazuje krok po kroku, co możesz zrobić: dla bliskiej osoby i dla siebie. Bez lukru, bez teorii, z gotowymi zdaniami na trudne rozmowy.</p>
 <div class="btns">{kup()}<a class="btn btn-ghost" href="#w-srodku">Zobacz, co jest w środku</a></div>
@@ -1201,7 +1201,7 @@ eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla ro
 <img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" draggable="false" style="width:220px;height:auto;margin:0 auto 1rem;display:block;box-shadow:0 18px 50px rgba(0,0,0,.7),0 0 0 1px #2a2a2a">
 <div style="display:flex;justify-content:center">{ikona("kup")}</div><h2>Pije i nie chce się leczyć. Co może zrobić rodzina</h2>
 <p class="amount" style="font-size:2.4rem;font-weight:700;margin:.3em 0">{EBOOK_CENA} zł</p>
-<p style="color:#ffc629;font-weight:700;margin-top:0">Premiera {EBOOK_PREMIERA}</p>
+<p style="color:#ffc629;font-weight:700;margin-top:0">{"Premiera " + EBOOK_PREMIERA if EBOOK_PRZED else "Już dostępny"}</p>
 <p>Przewodnik psychoedukacyjny (PDF) · 68 stron · 19 rozdziałów · ilustracje · karty do wydruku · plan na 14 dni</p>
 {przed_form() if EBOOK_PRZED else kup_blok()}
 </div></section>
@@ -1221,15 +1221,15 @@ page("/pije-i-nie-chce-sie-leczyc/", "Pije i nie chce się leczyć – co może 
      {"@context": "https://schema.org", "@type": "Book", "name": "Pije i nie chce się leczyć. Co może zrobić rodzina",
       "author": {"@type": "Person", "name": "Marek Środziński", "url": DOMAIN + "/o-mnie/"}, "inLanguage": "pl", "bookFormat": "https://schema.org/EBook",
       "numberOfPages": 68, "image": DOMAIN + "/grafiki/ebook/okladka.jpg", "url": DOMAIN + "/pije-i-nie-chce-sie-leczyc/",
-      "offers": {"@type": "Offer", "price": EBOOK_CENA, "priceCurrency": "PLN", "availability": "https://schema.org/PreOrder" if EBOOK_PRZED else "https://schema.org/InStock", "availabilityStarts": "2026-12-29", "url": DOMAIN + "/pije-i-nie-chce-sie-leczyc/"}}],
+      "offers": {"@type": "Offer", "price": EBOOK_CENA, "priceCurrency": "PLN", "availability": "https://schema.org/PreOrder" if EBOOK_PRZED else "https://schema.org/InStock", "availabilityStarts": "2026-12-26", "url": DOMAIN + "/pije-i-nie-chce-sie-leczyc/"}}],
      noindex=not EBOOK_PUBLICZNY, image=DOMAIN + "/grafiki/ebook/og.jpg")
 
 
 
-page("/pije-i-nie-chce-sie-leczyc/dziekuje/", "Dziękuję – jesteś na liście przedsprzedaży", "Potwierdzenie zamówienia w przedsprzedaży.", f"""<section class="hero"><div class="wrap narrow">
+page("/pije-i-nie-chce-sie-leczyc/dziekuje/", "Dziękuję – zapis potwierdzony", "Potwierdzenie zapisu.", f"""<section class="hero"><div class="wrap narrow">
 <p class="kicker">Zapis potwierdzony</p>
 <h1>Dziękuję! <em>Jesteś na liście</em></h1>
-<p class="lead">W dniu premiery, {EBOOK_PREMIERA}, wyślę Ci maila z linkiem do zakupu przewodnika „Pije i nie chce się leczyć. Co może zrobić rodzina”.</p>
+{f'<p class="lead">W dniu premiery, {EBOOK_PREMIERA}, wyślę Ci maila z linkiem do zakupu przewodnika „Pije i nie chce się leczyć. Co może zrobić rodzina”.</p>' if EBOOK_PRZED else f'<p class="lead">Przewodnik „Pije i nie chce się leczyć. Co może zrobić rodzina” jest już dostępny. Nie musisz czekać na maila.</p><div class="btns">{kup()}</div>'}
 <p>Jeśli chcesz porozmawiać o swojej sytuacji już teraz, umów się na bezpłatną, 15-minutową rozmowę.</p>
 <div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}<a class="btn btn-ghost" href="/dla-bliskich/">Pomoc dla bliskich</a></div>
 </div></section>""", noindex=True)

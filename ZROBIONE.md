@@ -350,3 +350,8 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Ustawienia → imię i nazwisko: Marek Środziński (było „KTO TY JESTEŚ?”). Regulamin nie pokazuje adresu ani telefonu, tylko e-mail.
 - Strona ktotyjestes.eu nadal w trybie przedsprzedaży. Sprzedaż na Naffy technicznie otwarta dla każdego z linkiem.
 - Premiera 29.12: EBOOK_LINK + EBOOK_PRZED=False + mail do listy – po „tak” Marka.
+
+## 26.12.2026, 00:30 – SPRZEDAŻ PRZEWODNIKA RUSZYŁA („odpalaj sprzedaż już teraz na stronie”)
+- EBOOK_PRZED=False, EBOOK_LINK=Naffy. Przyciski „Kupuję przewodnik – 49 zł” prowadzą do Naffy. „Już dostępny” zamiast daty premiery (strona produktu, baner na głównej). Schema: InStock.
+- Lista przedsprzedaży (Brevo #7) była PUSTA – mail premierowy niepotrzebny.
+- Opisy YouTube prowadzą na stronę produktu, bez zmian.
