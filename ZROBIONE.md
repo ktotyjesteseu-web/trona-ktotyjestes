@@ -343,3 +343,10 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - CZEKA NA MARKA: „Włącz płatności” (Stripe) – kod SMS, dane osobowe, PESEL, IBAN, dowód. Wpisuje sam. Do tego czasu nikt nie może kupić.
 - W dniu premiery (29.12), po zgodzie Marka: EBOOK_LINK, EBOOK_PRZED=False, deploy, mail do listy przedsprzedaży. Wcześniej zakup próbny w trybie testowym Naffy.
 - 23:48: Stripe: konto na ktotyjestes.eu@gmail.com ISTNIEJE (Marek założył, z hasłem). Zgoda Google (nazwa, zdjęcie, e-mail) kliknięta za „tak” Marka. Stripe chce hasła, żeby powiązać Google – hasło wpisuje Marek sam. Naffy: „Dokończ konfigurację konta Stripe”, płatności wyłączone. Karta na hasło/kod nie działa na telefonie Marka (wymaga komputera) – nie próbować jej, gdy jest na telefonie.
+
+## 26.12.2026, 00:28 – Naffy + Stripe DZIAŁAJĄ (5/5)
+- Marek podłączył Stripe. Na stronie zakupu: BLIK i karta (Apple Pay/Google Pay w zestawie z kartą, widoczne na telefonie klienta). Klarna wyłączona.
+- Zakup próbny w trybie testowym przeszedł, mail z linkiem przyszedł na ktotyjestes.eu@gmail.com (nadawca „Marek Środziński via naffy”). Tryb testowy WYŁĄCZONY, strona znów pokazuje 49 zł.
+- Ustawienia → imię i nazwisko: Marek Środziński (było „KTO TY JESTEŚ?”). Regulamin nie pokazuje adresu ani telefonu, tylko e-mail.
+- Strona ktotyjestes.eu nadal w trybie przedsprzedaży. Sprzedaż na Naffy technicznie otwarta dla każdego z linkiem.
+- Premiera 29.12: EBOOK_LINK + EBOOK_PRZED=False + mail do listy – po „tak” Marka.
