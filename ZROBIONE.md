@@ -342,3 +342,4 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Metody płatności: karty + Apple Pay + Google Pay + BLIK włączone, Klarna wyłączona.
 - CZEKA NA MARKA: „Włącz płatności” (Stripe) – kod SMS, dane osobowe, PESEL, IBAN, dowód. Wpisuje sam. Do tego czasu nikt nie może kupić.
 - W dniu premiery (29.12), po zgodzie Marka: EBOOK_LINK, EBOOK_PRZED=False, deploy, mail do listy przedsprzedaży. Wcześniej zakup próbny w trybie testowym Naffy.
+- 23:48: Stripe: konto na ktotyjestes.eu@gmail.com ISTNIEJE (Marek założył, z hasłem). Zgoda Google (nazwa, zdjęcie, e-mail) kliknięta za „tak” Marka. Stripe chce hasła, żeby powiązać Google – hasło wpisuje Marek sam. Naffy: „Dokończ konfigurację konta Stripe”, płatności wyłączone. Karta na hasło/kod nie działa na telefonie Marka (wymaga komputera) – nie próbować jej, gdy jest na telefonie.
