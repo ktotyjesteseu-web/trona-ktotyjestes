@@ -333,3 +333,12 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
   - „Grafiki i PDF” (11TZQmReWM28GLgJ6HBzlO83w-CfREz5m).
   - „Gotowe do publikacji” (1K5wcOCmzMOIzQCelziozcG_ZQ8g7FouW) – rzeczy do akceptacji przed publikacją.
 - Foldery prywatne, nic nie udostępnione. Innych plików na Dysku nie ruszam.
+
+## 25.12.2026, 22:20 – Naffy: sklep i produkt gotowe, brakuje tylko Stripe
+- Konto: ktotyjestes.eu@gmail.com (logowanie „za pomocą Google”, sesja w Brave). Panel: dash.naffy.io. Rodzaj: działalność nierejestrowana, Polska.
+- Produkt „Pije i nie chce się leczyć. Co może zrobić rodzina”, 49 zł: https://www.naffy.io/kto-ty-jestes/pije-i-nie-chce-sie-leczyc (to jest EBOOK_LINK na premierę). PDF, okładka 1:1, 3 grafiki galerii, opis, oznaczenie Premiera, meta tagi, krótki adres.
+- Sklep https://www.naffy.io/kto-ty-jestes: baner, bio, kolory #1A1A1A / #FFC629, linki YT, strona (?z=naffy), Spotify, FB, IG. Pliki: /home/claude/ebook/naffy/.
+- PDF poprawiony: okładka była przesunięta (biały pasek, ucięte nazwisko). Teraz pełna strona. Plik do klienta 1,2 MB, 68 stron.
+- Metody płatności: karty + Apple Pay + Google Pay + BLIK włączone, Klarna wyłączona.
+- CZEKA NA MARKA: „Włącz płatności” (Stripe) – kod SMS, dane osobowe, PESEL, IBAN, dowód. Wpisuje sam. Do tego czasu nikt nie może kupić.
+- W dniu premiery (29.12), po zgodzie Marka: EBOOK_LINK, EBOOK_PRZED=False, deploy, mail do listy przedsprzedaży. Wcześniej zakup próbny w trybie testowym Naffy.
