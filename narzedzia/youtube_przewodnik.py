@@ -8,7 +8,7 @@ from youtube_opisy import req, access_token, czas_s, Limit, API, GORA, STAN
 URL = "https://ktotyjestes.eu/pije-i-nie-chce-sie-leczyc/"
 LINIA = f"📘 Dla rodziny osoby pijącej – przewodnik „Pije i nie chce się leczyć. Co może zrobić rodzina”: {URL}"
 DRY = os.environ.get("DRY") == "1"
-TEMATY = re.compile(r"alkohol|pij[eąę]|picie|picia|pić|pijan|trzeźw|abstynen|odwyk|kac\b|DDA|dorosł\w* dzieci|współuzależ|wspoluzalez|rodzin|bliski|żona|mąż|ojciec|ojca", re.I)
+TEMATY = re.compile(r"alkohol|pij[eąę]|picie|picia|pić|pijan|trzeźw|abstynen|odwyk|kac\b|piciorys|DDA|dorosł\w* dzieci|współuzależ|wspoluzalez|rodzin|bliski|żona|mąż|ojciec|ojca", re.I)
 WYKLUCZ = re.compile(r"benzodiazep|xanax|relanium|clonazepam|lorafen|depresj(?!.*alkohol)", re.I)
 
 def main():
@@ -33,7 +33,7 @@ def main():
             s = stan.get(vid, {})
             if s.get("pomin_do") and dzis < s["pomin_do"]:
                 print(f"- pomijam (test A/B): {sn['title'][:60]}"); continue
-            tekst = sn["title"] + " " + " ".join(sn.get("tags", []))
+            tekst = sn["title"]
             if not TEMATY.search(tekst) or (WYKLUCZ.search(sn["title"]) and not re.search(r"alkohol", sn["title"], re.I)):
                 continue
             opis = sn.get("description", "")
