@@ -298,3 +298,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 11:58: przejrzane oficjalne skille Anthropic (github anthropics/skills). Polecone Markowi do włączenia w claude.ai/customize/skills: canvas-design, doc-coauthoring (opcjonalnie theme-factory). Zaproponowany własny skill kto-ty-jestes-styl (kolory, czcionki, zasady grafik).
 - 16:13: Marek: w tej rozmowie tylko sprawy KTO TY JESTEŚ? – magisterka osobno. Kopia konspektu usunięta z obszaru roboczego.
 - 17:27: grafika zapowiedzi premiery (/home/claude/grafiki/zapowiedz.png) wstrzymana na prośbę Marka – nie planować.
+- 17:35: Search Console (28 dni do 23.12): 8 kliknięć, 117 wyświetleń, CTR 6,8%, śr. pozycja 16,7 (poprz. 7/109/20,6). Top: główna 3/42 poz. 5,1; o-mnie 3/27 poz. 3,8; grupa-wsparcia 1/7; jak-pracuje 1/6; DDA-odcinek poz. 3,0.
