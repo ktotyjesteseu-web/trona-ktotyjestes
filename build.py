@@ -315,6 +315,17 @@ def topic(path, name, title, desc, h1, lead, sections, faq, yt_query, yt_label, 
 {CTA}"""
     page(path, title, desc, body, [faq_schema(faq), breadcrumb_schema(path, name)], active=path)
 
+# ---------------------------------------------------------------- BANER PRZEWODNIKA (strona główna, dla bliskich)
+PRZEWODNIK_BANER = """<section aria-label="Nowość: przewodnik dla rodziny" style="padding:2rem 0"><div class="wrap">
+<a href="/pije-i-nie-chce-sie-leczyc/" style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit;border:1px solid #e0a800;border-radius:16px;padding:1.2rem 1.4rem;background:linear-gradient(135deg,rgba(224,168,0,.14),rgba(224,168,0,.02) 60%)">
+<img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" style="width:120px;height:auto;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.6)">
+<span style="flex:1 1 240px;display:block"><span class="kicker" style="display:block">Nowość · premiera 29 grudnia 2026</span>
+<strong style="display:block;font-size:1.45rem;line-height:1.25;margin:.3rem 0 .4rem">Pije i nie chce się leczyć. Co może zrobić rodzina</strong>
+<span style="display:block;opacity:.9">Przewodnik psychoedukacyjny dla bliskich osoby pijącej: jak rozmawiać, stawiać granice i chronić siebie. 68 stron, gotowe zdania do trudnych rozmów.</span>
+<span class="btn" style="margin-top:.9rem;display:inline-block">Zobacz przewodnik i zamów w przedsprzedaży</span></span></a>
+</div></section>
+"""
+
 # ---------------------------------------------------------------- STRONA GŁÓWNA
 def zapis_form():
     return f"""<form id="zapis-form" class="zapis" novalidate>
@@ -347,6 +358,7 @@ home = f"""<section class="hero"><div class="wrap">
 <ul class="trust"><li>Trzeźwy od 2020 roku</li><li>Ponad 500 tys. wyświetleń podcastu</li><li>Terapeuta środowiskowy</li><li>Licencjat z psychologii, studia magisterskie z psychologii klinicznej w toku</li></ul>
 </div></section>
 
+{PRZEWODNIK_BANER.replace('<img src="/grafiki/ebook/okladka-mala.webp" alt="Okładka przewodnika Pije i nie chce się leczyć. Co może zrobić rodzina" width="480" height="679" loading="lazy" style="width:120px;height:auto;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.6)">', '<img src="/grafiki/ebook/ksiazka-scena.webp" alt="Przewodnik Pije i nie chce się leczyć. Co może zrobić rodzina – książka na tle otwartej książki" width="1200" height="1092" loading="lazy" style="display:block;max-width:640px;width:100%;height:auto;margin:0 auto;mix-blend-mode:lighten">').replace('style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;', 'style="display:flex;flex-direction:column;gap:1rem;align-items:stretch;').replace('<span style="flex:1 1 240px;display:block">', '<span style="display:block;max-width:640px;margin:0 auto">')}
 <section class="alt" aria-labelledby="problemy"><div class="wrap">
 <p class="kicker">W czym pomagam</p>
 <h2 id="problemy">Z czym przychodzą do mnie ludzie</h2>
@@ -545,7 +557,7 @@ topic("/dla-bliskich/", "Dla bliskich",
       "Pije mąż, syn albo ojciec? Nie da się nikogo zmusić do trzeźwości, ale możesz zadbać o siebie i zwiększyć szansę, że bliski sięgnie po pomoc. Szczecin i online.",
       "Bliski pije. <em style='color:var(--accent);font-style:normal'>Co możesz zrobić?</em>",
       "Prośby, groźby, chowanie butelek, wylewanie alkoholu – wszystko już było. Nie da się nikogo zmusić do trzeźwości. Ale możesz przestać kręcić się wokół jego picia i zadbać o siebie. To często pierwszy moment, w którym coś się zmienia.",
-      """<h2>Co zwykle nie działa</h2>
+      PRZEWODNIK_BANER.replace('<section aria-label="Nowość: przewodnik dla rodziny" style="padding:2rem 0"><div class="wrap">','<div style="margin:0 0 2rem">').replace('</div></section>','</div>') + """<h2>Co zwykle nie działa</h2>
 <ul>
 <li>Kontrolowanie, szukanie butelek, liczenie wypitego.</li>
 <li>Tłumaczenie bliskiego przed innymi i ukrywanie problemu.</li>
