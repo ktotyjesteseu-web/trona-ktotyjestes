@@ -295,3 +295,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 11:45: Buffer podłączony jako connector. Wykryto: IG post świąteczny 25.12 nie wyszedł (błąd mediów – IG przyjmuje tylko JPG). Dodane wersje .jpg grafik (święta, nowy rok, toast) do podmiany w postach IG 26.12 i 1.01.
 - IG 26.12 (toast) i 1.01 (nowy rok): podmienione na JPG przez connector Buffer. posty_social.json też wskazuje teraz .jpg. Zasada: na Instagram tylko JPG.
 - 11:44: za zgodą Marka świąteczny post IG opublikowany z opóźnieniem (JPG): https://www.instagram.com/p/DhXlzVcDV64/
+- 11:58: przejrzane oficjalne skille Anthropic (github anthropics/skills). Polecone Markowi do włączenia w claude.ai/customize/skills: canvas-design, doc-coauthoring (opcjonalnie theme-factory). Zaproponowany własny skill kto-ty-jestes-styl (kolory, czcionki, zasady grafik).
