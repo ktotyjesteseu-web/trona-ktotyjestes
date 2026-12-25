@@ -303,3 +303,9 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 17:50: własny licznik odwiedzin: www/licz.php (zbiorcze liczby na dzień w cache/statystyki-RRRR-MM.json, bez IP/cookies), skrypt w assets/main.js (pomija navigator.webdriver = moje automaty i urządzenia z kt-nie-licz), strona /nie-licz-mnie/ (noindex, Disallow), zdanie w polityce prywatności. Odczyt: workflow statystyki.yml (poniedziałki 7:43 + ręcznie) → statystyki/podsumowanie.md. Znaczniki źródeł w linkach: ?z=yt|fb|ig|tt|mail|gbp|qr.
 - 17:55: Spotify for Creators (logowanie: przycisk „Kontynuuj ze Spotify” na creators.spotify.com/pod/login – sesja Spotify w Brave, bez hasła; panel: creators.spotify.com/home/show/6BpLZTTZBNxmoYYwVRCvNo). 30 dni: 110 odtworzeń (−45,3%), 23 h 33 min (−43,1%), 45 słuchaczy (29 nowych, 16 powracających), 185 obserwujących, łącznie 10 322 (po merge zniknęły stare krótkie odcinki). Sylwester (20.12): 3 odtworzenia.
 - 18:50: ChatGPT Business Hub: tworzę profil „KTO TY JESTEŚ? – Marek Środziński” (konto ChatGPT mareksroda, kategoria Internetowa firma medialna, usługa + online, opis bez adresu gabinetu; regulamin zaakceptowany za zgodą Marka). Weryfikacja witryny tagiem meta na stronie głównej (build.py, ważny do 26.12 18:40).
+
+## 25.12.2026, 19:32 – ChatGPT Business Hub: czeka na kod
+- Profil wypełniony (nazwa, kategoria „Internetowa firma medialna”, opis, strona zweryfikowana, godziny, telefon, e-mail, zdjęcie).
+- Brakuje tylko weryfikacji telefonu kodem z WhatsAppa. Kod wpisuje Marek sam (karta na telefonie nie działa, potrzebny laptop).
+- Marek zrobi to za kilka dni: Brave → grupa kart „Plan rozwoju biznesu” → karta „Firmy | ChatGPT” → „Wyślij kod ponownie”. Jeśli sesja wygaśnie, wypełnić profil od nowa na chatgpt.com/business-hub.
+- Meta tag business-profile-verification zostaje na stronie głównej do końca weryfikacji.
