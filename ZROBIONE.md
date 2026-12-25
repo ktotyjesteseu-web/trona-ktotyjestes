@@ -4,6 +4,23 @@ Stan na 17 grudnia 2026, 0:10. NAJPIERW PRZECZYTAJ TEN PLIK – zastępuje czyta
 Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wygoda).
 
 
+## CO JUŻ DZIAŁA – sprawdź tu, ZANIM cokolwiek zaproponujesz (stan 25.12.2026)
+Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zrobione i za każdym razem nie zaczynać od nowa.” Przed każdą propozycją narzędzia, konektora lub funkcji sprawdź tę listę i resztę pliku.
+- Zapisy klientów: Cal.com, sami się zapisują (bezpłatna rozmowa 15 min, /jak-pracuje/#zapisy, pytanie „Skąd o mnie wiesz?”). NIE proponować Calendly ani innych kalendarzy.
+- Strona ktotyjestes.eu: własny build.py + GitHub Actions + OVH; blog, poradnik, grupa wsparcia, strona przewodnika z przedsprzedażą (premiera 29.12.2026).
+- Własny licznik wejść ze źródłami (licz.php, raport w poniedziałki, statystyki/podsumowanie.md). Search Console i IndexNow działają. NIE proponować Google Analytics.
+- Maile: Brevo (poradnik + seria powitalna 5 maili, lista przedsprzedaży przewodnika).
+- Social: Buffer (FB, IG, TikTok), rolki robię sam (Whisper + ffmpeg).
+- YouTube: opisy, komentarze, miniatury, ekrany końcowe, playlisty, automaty; vidIQ podłączony.
+- Podcast: Spotify z naszego RSS (62 odcinki).
+- Wizytówka Google: założona, produkty dodane.
+- ChatGPT Business Hub: profil wypełniony, czeka na kod od Marka.
+- Fundacja STADO (stado.team) – osobny projekt.
+- Ebook „przewodnik dla rodziny”: PDF, okładka premium, render 3D, sprzedaż przez Naffy (link po założeniu konta).
+- Konektory podłączone: GitHub, Brevo, Buffer, Gmail, Kalendarz Google, Google Drive (folder „KTO TY JESTEŚ”), Descript, vidIQ, PubMed, Claude in Chrome (Brave), laptop (Pobrane, Wideo\VHS; Wideo\Claude – prywatne, nie ruszać).
+- Skille: kto-ty-jestes-marka, -styl, -publikacja, bezpieczne-odpowiedzi, odcinek-w-tresci, canvas-design, doc-coauthoring, theme-factory.
+- Jedyny sensowny brakujący konektor: Windsor.ai for Social Media (statystyki FB/IG/TikTok/wizytówki w jednym miejscu) – zaproponowany 25.12, decyzja Marka.
+
 ## GOTOWE – nie proponować ponownie
 - Scenariusz odcinka „Sylwester bez alkoholu” (plany/Sylwester-bez-alkoholu-scenariusz.txt) + wersja do słuchawki. Po nagraniu zostaje tylko: miniatura, opis z rozdziałami, przypięty komentarz, artykuł, rolki.
 - Seria powitalna Brevo (5 maili, dzień 0/2/5/9/14) dla osób z poradnika – działa. Cotygodniowego newslettera NIE ma (osobna rzecz, tylko jeśli Marek zechce).
