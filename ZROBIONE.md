@@ -309,3 +309,10 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - Brakuje tylko weryfikacji telefonu kodem z WhatsAppa. Kod wpisuje Marek sam (karta na telefonie nie działa, potrzebny laptop).
 - Marek zrobi to za kilka dni: Brave → grupa kart „Plan rozwoju biznesu” → karta „Firmy | ChatGPT” → „Wyślij kod ponownie”. Jeśli sesja wygaśnie, wypełnić profil od nowa na chatgpt.com/business-hub.
 - Meta tag business-profile-verification zostaje na stronie głównej do końca weryfikacji.
+
+## 25.12.2026, 21:54 – Google Drive podłączony
+- Konto mareksrodzinski@gmail.com. Folder „KTO TY JESTEŚ” (1nC4P91OzYGSvpdcmF2GlCIHNdb3N6zVx) z podfolderami:
+  - „Odcinki do obróbki” (1q0duX1ox6yXY0PsJ-iZ-Yuozn65yOIaI) – Marek wrzuca tu nagrania z telefonu/laptopa, ja biorę do Descripta.
+  - „Grafiki i PDF” (11TZQmReWM28GLgJ6HBzlO83w-CfREz5m).
+  - „Gotowe do publikacji” (1K5wcOCmzMOIzQCelziozcG_ZQ8g7FouW) – rzeczy do akceptacji przed publikacją.
+- Foldery prywatne, nic nie udostępnione. Innych plików na Dysku nie ruszam.
