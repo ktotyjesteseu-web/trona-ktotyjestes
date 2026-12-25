@@ -296,3 +296,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - IG 26.12 (toast) i 1.01 (nowy rok): podmienione na JPG przez connector Buffer. posty_social.json też wskazuje teraz .jpg. Zasada: na Instagram tylko JPG.
 - 11:44: za zgodą Marka świąteczny post IG opublikowany z opóźnieniem (JPG): https://www.instagram.com/p/DhXlzVcDV64/
 - 11:58: przejrzane oficjalne skille Anthropic (github anthropics/skills). Polecone Markowi do włączenia w claude.ai/customize/skills: canvas-design, doc-coauthoring (opcjonalnie theme-factory). Zaproponowany własny skill kto-ty-jestes-styl (kolory, czcionki, zasady grafik).
+- 16:13: Marek: w tej rozmowie tylko sprawy KTO TY JESTEŚ? – magisterka osobno. Kopia konspektu usunięta z obszaru roboczego.
