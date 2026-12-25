@@ -355,3 +355,4 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - EBOOK_PRZED=False, EBOOK_LINK=Naffy. Przyciski „Kupuję przewodnik – 49 zł” prowadzą do Naffy. „Już dostępny” zamiast daty premiery (strona produktu, baner na głównej). Schema: InStock.
 - Lista przedsprzedaży (Brevo #7) była PUSTA – mail premierowy niepotrzebny.
 - Opisy YouTube prowadzą na stronę produktu, bez zmian.
+- 00:45: grafika „Nie musisz czekać, aż sięgnie dna” (/home/claude/grafiki/dostepny.py → „Przewodnik juz dostepny.jpg”) + post FB/IG pokazane Markowi, propozycja 28.12 19:00. CZEKA NA „TAK”. Na FB 28.12 20:00 stoi pytanie o Sylwestra (Buffer 6b2b81190b13a9773e289aee) i FB ma limit 10/10 – trzeba je wycofać do szkicu (oraz usunąć z posty_social.json), jeśli Marek się zgodzi.
