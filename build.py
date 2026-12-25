@@ -188,6 +188,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{'<meta name="business-profile-verification" content="4ihT95tqCWK-TUH7RqiRwICRWihY21GGYpkMwqlSf4Q">' if path == "/" else ""}
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 {"<meta name=robots content=noindex>" if noindex else f'<link rel="canonical" href="{canonical}">'}
