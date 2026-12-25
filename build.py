@@ -753,6 +753,7 @@ priv = f"""<section><div class="wrap narrow article">
 <p>To, co mówisz podczas rozmów, zostaje między nami. Wyjątkiem jest bezpośrednie zagrożenie życia – wtedy wzywam pomoc.</p>
 <h2>Strona i pliki cookie</h2>
 <p>Strona nie używa plików cookie do śledzenia ani reklam. Czcionki są ładowane z tego serwera, bez Google Fonts. Przy wyświetlaniu miniatur odcinków Twoja przeglądarka łączy się z serwerami YouTube (Google). Kalendarz zapisów pochodzi z Cal.com, który może używać niezbędnych plików cookie, żeby rezerwacja działała.</p>
+<p>Strona ma własny, prosty licznik odwiedzin. Zapisuje wyłącznie zbiorcze liczby: którą podstronę otwarto i skąd nastąpiło wejście (na przykład z wyszukiwarki, YouTube albo Facebooka). Nie zapisuje adresu IP, nie używa plików cookie i nie tworzy identyfikatorów, więc nie da się z tych danych rozpoznać żadnej osoby. Dane są przechowywane na serwerze strony i nie są przekazywane nikomu.</p>
 <p><small>© 2026 Marek Środziński. Treść tej polityki prywatności jest chroniona prawem autorskim. Kopiowanie jej w całości lub w części bez mojej zgody jest zabronione.</small></p>
 </div></section>"""
 page("/polityka-prywatnosci/", "Polityka prywatności | KTO TY JESTEŚ?", "Polityka prywatności strony ktotyjestes.eu.", priv)
@@ -1232,6 +1233,19 @@ page("/pije-i-nie-chce-sie-leczyc/dziekuje/", "Dziękuję – jesteś na liście
 <div class="btns">{book("Umów bezpłatną rozmowę (15 min)")}<a class="btn btn-ghost" href="/dla-bliskich/">Pomoc dla bliskich</a></div>
 </div></section>""", noindex=True)
 
+
+page("/nie-licz-mnie/", "Wyłącz liczenie tego urządzenia", "Ustawienie dla właściciela strony.", """<section class="hero"><div class="wrap narrow">
+<h1>Liczenie wizyt na tym urządzeniu</h1>
+<p class="lead" id="nl-stan">Sprawdzam…</p>
+<div class="btns"><button class="btn" type="button" id="nl-wylacz">Nie licz tego urządzenia</button><button class="btn btn-ghost" type="button" id="nl-wlacz">Licz ponownie</button></div>
+<p>Ustawienie działa w tej przeglądarce na tym urządzeniu. Zrób to na każdym telefonie i komputerze, z którego wchodzisz na stronę.</p>
+</div></section>
+<script>
+(function(){var s=document.getElementById("nl-stan");function pokaz(){var w=false;try{w=localStorage.getItem("kt-nie-licz")==="1"}catch(e){}s.textContent=w?"To urządzenie NIE jest liczone w statystykach.":"To urządzenie jest liczone w statystykach.";}
+document.getElementById("nl-wylacz").onclick=function(){try{localStorage.setItem("kt-nie-licz","1")}catch(e){}pokaz()};
+document.getElementById("nl-wlacz").onclick=function(){try{localStorage.removeItem("kt-nie-licz")}catch(e){}pokaz()};pokaz();})();
+</script>""", noindex=True)
+
 # ---------------------------------------------------------------- PLIKI POMOCNICZE
 paths = ["/", "/alkohol/", "/benzodiazepiny/", "/depresja/", "/dda/", "/dla-bliskich/", "/grupa-wsparcia/", "/poradnik/", "/o-mnie/", "/jak-pracuje/", "/blog/"] + [f"/{p['slug']}/" for p in BLOG] + ((["/odcinki/"] + ODC_PATHS) if ODCINKI_PUBLICZNE else []) + ["/polityka-prywatnosci/"] + (["/licznik-trzezwosci/"] if LICZNIK_PUBLICZNY else []) + (["/czy-moje-picie-to-problem/"] if TEST_PUBLICZNY else []) + (["/pije-i-nie-chce-sie-leczyc/"] if EBOOK_PUBLICZNY else [])
 today = datetime.date.today().isoformat()
@@ -1241,5 +1255,5 @@ with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(f"  <url><loc>{DOMAIN}{p}</loc><lastmod>{today}</lastmod></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\nDisallow: /cache/\nSitemap: {DOMAIN}/sitemap.xml\n" + (f"Sitemap: {DOMAIN}/sitemap-wideo.xml\n" if ODCINKI_PUBLICZNE else ""))
+    f.write(f"User-agent: *\nAllow: /\nDisallow: /cache/\nDisallow: /nie-licz-mnie/\nSitemap: {DOMAIN}/sitemap.xml\n" + (f"Sitemap: {DOMAIN}/sitemap-wideo.xml\n" if ODCINKI_PUBLICZNE else ""))
 print("Gotowe:", len(paths), "stron")

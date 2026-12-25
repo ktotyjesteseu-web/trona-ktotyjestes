@@ -44,3 +44,22 @@
   });
 
 })();
+
+/* Licznik odwiedzin KTO TY JESTEŚ? – bez ciasteczek, bez adresu IP, bez identyfikatorów.
+   Wysyła tylko: adres strony, źródło wejścia (domena polecająca albo znacznik ?z=) i czy to początek wizyty.
+   Urządzenia Marka są wyłączone przez /nie-licz-mnie/ (znacznik w pamięci przeglądarki). */
+(function () {
+  try {
+    if (navigator.webdriver || localStorage.getItem("kt-nie-licz") === "1") return;
+    if (location.hostname !== "ktotyjestes.eu") return;
+    var ref = document.referrer || "", host = "";
+    try { host = ref ? new URL(ref).hostname : ""; } catch (e) {}
+    var z = new URLSearchParams(location.search).get("z") || "";
+    var nowa = host !== location.hostname ? "1" : "0";
+    var d = new FormData();
+    d.append("p", location.pathname.slice(0, 200)); d.append("h", host.slice(0, 100));
+    d.append("z", z.slice(0, 20)); d.append("n", nowa);
+    if (navigator.sendBeacon) navigator.sendBeacon("/licz.php", d);
+    else fetch("/licz.php", { method: "POST", body: d, keepalive: true });
+  } catch (e) {}
+})();

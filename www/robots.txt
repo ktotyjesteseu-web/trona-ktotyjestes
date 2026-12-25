@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /cache/
+Disallow: /nie-licz-mnie/
 Sitemap: https://ktotyjestes.eu/sitemap.xml
 Sitemap: https://ktotyjestes.eu/sitemap-wideo.xml

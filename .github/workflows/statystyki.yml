@@ -1,0 +1,32 @@
+name: Statystyki strony (licznik odwiedzin)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 6 * * 1'   # poniedziałki ok. 7:43
+concurrency: statystyki
+permissions:
+  contents: write
+jobs:
+  statystyki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz dane licznika z serwera
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          mkdir -p pobrane
+          lftp -u "$FTP_USERNAME" --env-password "sftp://$FTP_SERVER" -e "
+            set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30;
+            mget -O pobrane www/marek/cache/statystyki-*.json; bye" || echo "Brak plików statystyk (jeszcze nic nie zliczono)."
+      - name: Podsumowanie
+        run: python3 narzedzia/statystyki.py
+      - name: Zapisz
+        run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add statystyki/
+          git diff --cached --quiet || (git commit -m "Statystyki strony [skip ci]" && git pull --rebase -q && git push)
