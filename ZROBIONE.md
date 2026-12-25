@@ -293,3 +293,4 @@ Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wyg
 - 01:41: Marek: odbicie lustrzane pod okładką też usunięte – wróciła zwykła okładka z cieniem.
 - 01:50: YouTube: w 27 opisach filmów o alkoholu, DDA i współuzależnieniu (bez shortów) dodana linia „📘 Dla rodziny osoby pijącej – przewodnik… https://ktotyjestes.eu/pije-i-nie-chce-sie-leczyc/” NAD linią z bezpłatną rozmową (narzedzia/youtube_przewodnik.py, workflow youtube-przewodnik.yml). Przypięte komentarze bez zmian (zaproszenie na rozmowę). 2 filmy w teście A/B pominięte – uruchomić ponownie po teście.
 - 11:45: Buffer podłączony jako connector. Wykryto: IG post świąteczny 25.12 nie wyszedł (błąd mediów – IG przyjmuje tylko JPG). Dodane wersje .jpg grafik (święta, nowy rok, toast) do podmiany w postach IG 26.12 i 1.01.
+- IG 26.12 (toast) i 1.01 (nowy rok): podmienione na JPG przez connector Buffer. posty_social.json też wskazuje teraz .jpg. Zasada: na Instagram tylko JPG.
