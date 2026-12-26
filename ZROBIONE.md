@@ -389,3 +389,9 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - Oznaczenie AI: TYLKO rolka o przewodniku 3.01 – YouTube, TikTok, Instagram włączone; Facebook nie ma tego przełącznika w Bufferze, więc jest zdanie w opisie. Rolki z nagrań Marka – bez oznaczenia.
 - ZASADA TAGÓW YouTube: ok. 400 znaków, chwytliwe, pasujące do tematu filmu (nie jeden ogólny zestaw). CEL: więcej wyświetleń kanału, skupiamy się na tym mocno.
 - Uwaga vidIQ: po draft_update z tagami termin znika (scheduledFor null) – zawsze ustawić publishAt ponownie i sprawdzić przed publish.
+
+## 26.12.2026, 12:10 – Google Books: szkic gotowy, NIEOPUBLIKOWANY
+- Konto wydawcy na ktotyjestes.eu@gmail.com (autor wydający samodzielnie, „Marek Środziński”), regulamin zaakceptowany za zgodą Marka. Bez danych do wypłat. Panel: play.google.com/books/publish/u/1/a/16979443593183770258
+- Książka GGKEY:196EPXCL7DQ: SAM PODGLĄD (20%, kopiowanie 0%, bez pobierania), bez sprzedaży w Google Play. Opis, biogram, gatunki (Self-Help: Alcohol, Codependency), PDF i okładka wgrane. Link do zakupu: strona przewodnika z ?z=gbooks (licznik zna to źródło).
+- CZEKA na „tak” Marka → Katalog książek → książka → Opinia → „Opublikuj”. Potem Google sprawdza konto.
+

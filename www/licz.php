@@ -17,7 +17,7 @@ $n = ($_POST['n'] ?? '0') === '1';
 function zrodlo($h, $z) {
     $mapZ = ['yt' => 'YouTube', 'youtube' => 'YouTube', 'fb' => 'Facebook', 'facebook' => 'Facebook', 'ig' => 'Instagram',
              'instagram' => 'Instagram', 'tt' => 'TikTok', 'tiktok' => 'TikTok', 'mail' => 'E-mail', 'email' => 'E-mail',
-             'gbp' => 'Profil Google (mapy)', 'qr' => 'Kod QR'];
+             'gbp' => 'Profil Google (mapy)', 'qr' => 'Kod QR', 'naffy' => 'Naffy', 'gbooks' => 'Google Books'];
     if ($z !== '' && isset($mapZ[$z])) return $mapZ[$z];
     if ($h === '') return 'Bezpośrednio (wpisany adres, zakładka lub aplikacja)';
     $reguly = ['~(^|\.)google\.~' => 'Google', '~(^|\.)bing\.com$~' => 'Bing', '~duckduckgo~' => 'DuckDuckGo',
