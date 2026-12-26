@@ -33,15 +33,18 @@ for p in strony("playlists?part=snippet,status,contentDetails&mine=true&maxResul
     pl[p["id"]] = dict(tytul=p["snippet"]["title"], stan=p["status"]["privacyStatus"], ile=len(el), el=el)
 for pid, p in pl.items():
     print(f"PLAYLISTA {pid} | {p['tytul']} | {p['stan']} | filmów {p['ile']} | w tym Shortów {sum(v in shorty for _, v in p['el'])}")
-print("SHORTY:", len(shorty), "| krótkie poziome/niepewne:", {k: (v['tytul'], v['s'], v['w'], v['h']) for k, v in niepewne.items()})
 cel = [pid for pid, p in pl.items() if re.fullmatch(r"\W*shorts?y?\W*", p["tytul"], re.I)]
 print("CEL:", cel)
 w_celu = {v for pid in cel for _, v in pl[pid]["el"]}
+# Starsze filmy nie mają danych o wymiarach: jeśli krótki film jest już w playliście Shorts, to Short.
+shorty |= {k for k in niepewne if k in w_celu}
+reszta = {k: (v["tytul"], v["s"], v["stan"], [p["tytul"] for p in pl.values() if any(x == k for _, x in p["el"])]) for k, v in niepewne.items() if k not in shorty}
 dodac = sorted(shorty - w_celu, key=lambda k: info[k]["pub"])
 zdjac = [(i, v, pl[pid]["tytul"]) for pid, p in pl.items() if pid not in cel for i, v in p["el"] if v in shorty]
+print("SHORTY:", len(shorty)); [print("  ? NIEPEWNY", k, v) for k, v in reszta.items()]
 print("DO DODANIA", len(dodac)); [print("  +", k, info[k]["pub"], info[k]["stan"], info[k]["tytul"]) for k in dodac]
 print("DO ZDJĘCIA", len(zdjac)); [print("  -", v, "z:", n, "|", info[v]["tytul"]) for _, v, n in zdjac]
-print("DŁUGIE W CELU:", [(v, info.get(v, {}).get("tytul")) for v in w_celu if v not in shorty])
+print("DŁUGIE W PLAYLIŚCIE SHORTS:", [(v, info.get(v, {}).get("tytul")) for v in w_celu if v not in shorty])
 json.dump(dict(playlisty=pl, dodac=dodac, zdjac=zdjac), open("statystyki/shorty_playlisty.json", "w"), ensure_ascii=False, indent=1)
 tagi = json.load(open("shorty_tagi.json")) if os.path.exists("shorty_tagi.json") else {}
 for vid, lista in tagi.items():
