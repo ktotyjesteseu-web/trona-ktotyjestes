@@ -408,3 +408,9 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 ## 26.12.2026, 13:35 – strona przewodnika w Google, bazy książek
 - /pije-i-nie-chce-sie-leczyc/ JEST w indeksie Google (Search Console). Wysłana prośba o odświeżenie (teraz sprzedaż, nie przedsprzedaż).
 - Bazy książek: najpierw darmowy ISBN (e-isbn.pl, osoba fizyczna, pula 10, wniosek podpisuje Marek ręcznie lub Profilem Zaufanym, ok. 2 dni robocze; numer trzeba dopisać w PDF; egzemplarz obowiązkowy). Bez ISBN lubimyczytac.pl nie zatwierdza książek po 1990 r. Potem: baza e-ISBN, lubimyczytac.pl, Goodreads. Zaproponowane Markowi, czeka na decyzję. Uwaga na adres (może być widoczny).
+
+## 26.12.2026, 16:50 – analiza „gdzie jeszcze zarobić”
+- Dokument: https://claude.ai/artifact/1JJszhCQpViF2kAjHEHEdM (uzupełnia plan na 2027). Kolejność: 1) więcej płatnych spotkań z ruchu benzo, 2) płatny warsztat online dla rodzin 97 zł (nowy), 3) drugi przewodnik: benzodiazepiny, bez dawek (nowy), 4) spotkania dla firm, 5) program dla mężczyzn po grupie.
+- NIE proponować teraz: Spotify Partner Program (za mało słuchaczy), sponsorzy, prelekcje za pieniądze gmin (KCPU odradza), płatna społeczność, wersja angielska. Po obronie: TwójPsycholog, ZnanyLekarz. Po ISBN: Empik, Google Play.
+- Konkurencja dla grupy: darmowa grupa online Trzeźwość+ (od października 2026).
+- Czeka na decyzję Marka: warsztat dla rodzin.
