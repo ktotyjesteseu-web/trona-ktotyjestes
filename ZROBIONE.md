@@ -1,23 +1,24 @@
 # KTO TY JESTEŚ? – co już zrobione (czytaj przed każdą nową pracą)
 
-Stan na 17 grudnia 2026, 0:10. NAJPIERW PRZECZYTAJ TEN PLIK – zastępuje czytanie całego czatu. Po każdej pracy dopisz zmiany. Uzupełniaj ten plik po każdej większej zmianie.
+Stan na 26 grudnia 2026, 12:00. NAJPIERW PRZECZYTAJ TEN PLIK – zastępuje czytanie całego czatu. Po każdej pracy dopisz zmiany. Uzupełniaj ten plik po każdej większej zmianie.
 Cel całości: więcej wyświetleń i więcej klientów dla Marka (zysk, nie wygoda).
 
 
-## CO JUŻ DZIAŁA – sprawdź tu, ZANIM cokolwiek zaproponujesz (stan 25.12.2026)
+## CO JUŻ DZIAŁA – sprawdź tu, ZANIM cokolwiek zaproponujesz (stan 26.12.2026)
 Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zrobione i za każdym razem nie zaczynać od nowa.” Przed każdą propozycją narzędzia, konektora lub funkcji sprawdź tę listę i resztę pliku.
 - Zapisy klientów: Cal.com, sami się zapisują (bezpłatna rozmowa 15 min, /jak-pracuje/#zapisy, pytanie „Skąd o mnie wiesz?”). NIE proponować Calendly ani innych kalendarzy.
-- Strona ktotyjestes.eu: własny build.py + GitHub Actions + OVH; blog, poradnik, grupa wsparcia, strona przewodnika z przedsprzedażą (premiera 29.12.2026).
+- Strona ktotyjestes.eu: własny build.py + GitHub Actions + OVH; blog, poradnik, grupa wsparcia, strona przewodnika (sprzedaż trwa).
 - Własny licznik wejść ze źródłami (licz.php, raport w poniedziałki, statystyki/podsumowanie.md). Search Console i IndexNow działają. NIE proponować Google Analytics.
 - Maile: Brevo (poradnik + seria powitalna 5 maili, lista przedsprzedaży przewodnika).
 - Social: Buffer (FB, IG, TikTok), rolki robię sam (Whisper + ffmpeg).
-- YouTube: opisy, komentarze, miniatury, ekrany końcowe, playlisty, automaty; vidIQ podłączony.
+- YouTube: opisy, komentarze, miniatury, ekrany końcowe, playlisty, automaty. vidIQ połączony z kanałem: wgrywa Shorty z terminem (3 na dobę) i daje statystyki.
 - Podcast: Spotify z naszego RSS (62 odcinki).
-- Wizytówka Google: założona, produkty dodane.
+- Wizytówka Google: zweryfikowana, usługi, produkty, zdjęcia, godziny, wpisy z terminem. Życzenia na 1.01 zaplanowane.
 - ChatGPT Business Hub: profil wypełniony, czeka na kod od Marka.
 - Fundacja STADO (stado.team) – osobny projekt.
-- Ebook „przewodnik dla rodziny”: PDF, okładka premium, render 3D, sprzedaż przez Naffy (link po założeniu konta).
-- Konektory podłączone: GitHub, Brevo, Buffer, Gmail, Kalendarz Google, Google Drive (folder „KTO TY JESTEŚ”), Descript, vidIQ, PubMed, Claude in Chrome (Brave), laptop (Pobrane, Wideo\VHS; Wideo\Claude – prywatne, nie ruszać).
+- Ebook „przewodnik dla rodziny”: PDF, okładka premium, render 3D, SPRZEDAŻ DZIAŁA od 26.12 (Naffy + Stripe, BLIK i karty, 49 zł): https://www.naffy.io/kto-ty-jestes/pije-i-nie-chce-sie-leczyc. Post 28.12 i rolka 3.01 zaplanowane.
+- Głos Marka do rolek: ElevenLabs, „Marek klon głosu AI” (rolki z tym głosem ZAWSZE z oznaczeniem AI).
+- Konektory podłączone: GitHub, Brevo, Buffer, Gmail, Kalendarz Google, Google Drive (folder „KTO TY JESTEŚ”), Descript, vidIQ, ElevenLabs, PubMed, Claude in Chrome (Brave), laptop (Pobrane, Wideo\VHS; Wideo\Claude – prywatne, nie ruszać).
 - Skille: kto-ty-jestes-marka, -styl, -publikacja, bezpieczne-odpowiedzi, odcinek-w-tresci, canvas-design, doc-coauthoring, theme-factory.
 - Jedyny sensowny brakujący konektor: Windsor.ai for Social Media (statystyki FB/IG/TikTok/wizytówki w jednym miejscu) – zaproponowany 25.12, decyzja Marka.
 
@@ -124,17 +125,34 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Do zrobienia: rolki 5–7 z -q_V_2Gs8Mk (plik w Pobranych Marka, nazwa nieznana – lista folderu ucina się na 2000 plików alfabetycznie). Dawniej: rolki 5–10 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”) i 0YNHFV71H8E („Samodzielny detoks”, bez fragmentów o suplementach i dawkach). Pliki pobrane 15.12 do Pobranych (nazwy jak tytuły filmów). Proponowane terminy od 2.01.2027 (styczeń = szczyt wyszukiwań o odstawieniu alkoholu).
 - Pliki mp4 i opisy: `rolki/Opisy-*.txt`.
 
-## Najbliższe kroki – CO I KIEDY (ustalone 17.12)
+## PLAN – CO DALEJ (26.12.2026, propozycja dla Marka)
+CEL: więcej wyświetleń kanału, z nich klienci i sprzedaż przewodnika.
 
-1. 17.12 (czw) lub 19.12 (sob) – Marek nagrywa „Sylwester bez alkoholu”. Dzień po wrzuceniu na YouTube: miniatura, tytuł, opis z rozdziałami, przypięty komentarz, 2–3 rolki, post FB, odcinek do podcastu. Wszystko do akceptacji. Cel publikacji: do 27–28.12.
-2. ZROBIONE 17.12: Search Console (konto u/1) – /depresja/ już w indeksie; prośby o indeksowanie /dda/, /dla-bliskich/, /grupa-wsparcia/. Razem 6 stron w indeksie, 7 kliknięć.
-3. 18–20.12 – rolki 5–7 z -q_V_2Gs8Mk („Odstawić alkohol – i co dalej?”), do akceptacji, terminy od 11.01.2027.
-4. 23.12 (śr) 8:37 – artykuł o odcinku sylwestrowym (zadanie automatyczne). 23.12 21:07 – sprawdzenie Apple i Amazon (czy przeszły na nowy RSS).
-5. WIZYTÓWKA GOOGLE – w weryfikacji (17.12). Po weryfikacji: opis bez zakazanych słów, kategoria, link do /jak-pracuje/#zapisy, zdjęcia, godziny; adres UKRYTY (obszar działania: Szczecin + online). Potem Bing Places (import z Google) – robię w przeglądarce, Marek tylko zatwierdza kod/logowanie.
-6. Sesja z Markiem przy komputerze (backlinki): Podcast Index (CAPTCHA), Listen Notes, pkt.pl, Panorama Firm.
-7. 1.01 i 15.01 – komentarze YouTube (automat, odpowiedzi do akceptacji). 14.01.2027 – przegląd: testy A/B, CTR, Search Console, zapisy z Cal.com.
-8. Brakujące 4 odcinki podcastu (kBG78TKmBzw, AsCLTkM6bQg, R3vpCivqu_I, F0Sbr1xoqYs) – kiedyś, gdy Marek da pliki lub zgodę na mniejsze wersje.
-9. Po stronie Marka: skasowanie folderu C:\Users\marek\Videos\Claude (~13 GB, przerobione), JDG, superwizja, OC, kontrakt z klientem, cennik, sieć lekarzy w Szczecinie, ZnanyLekarz po obronie.
+Liczby (vidIQ, 24.11–23.12): 15,6 tys. wyświetleń (+14%), 820 godz. (+5%), +43 subskrypcje. Widzowie: 88% mężczyźni, 89% w wieku 35–54.
+- BENZO to najmocniejszy temat: „Co pomaga rzucić benzodiazepiny” 7,7 tys. (27× norma, 161 subskrypcji), „Tapering” 5,4 tys. (22×), Short o benzo 4,1 tys. (najlepszy). „benzodiazepiny” to hasło nr 1 w wyszukiwarce. Pierwsza klientka online też stąd.
+- Słaby punkt: początek. Po 10% filmu (2–3 min) zostaje ok. połowa widzów. „Samotny Wilk”: średnio obejrzane 15%.
+- Słaby punkt: rzadkie nagrania. Między 5.10 a 20.12 zero nowych długich filmów.
+- Shorty: przy sylwestrowym (22.12) ludzie odpadają po ok. 10 s. Ważne pierwsze 2 sekundy.
+
+Kolejność:
+1. ODCINEK BENZO 1 „Relanium, Xanax, Clonazepam…” (plan serii 5 odcinków GOTOWY: plany/Klipy-i-seria-benzo.txt). Ja: scenariusz z mocnym początkiem. Marek nagrywa do 3.01. Publikacja ok. 7.01.
+2. ODCINEK DLA RODZIN pod sprzedaż przewodnika (temat: bliski pije i nie chce pomocy). Nagranie ok. 10.01, publikacja ok. 17–21.01.
+3. ROLKI i SHORTY z benzo (J4l-YFJLg5Y, dN1UvUwC-Po, xZNmkZQ0JbM), terminy od 17.01, bez dawek i suplementów. Potem rolki 5–7 (-q_V_2Gs8Mk).
+4. RYTM: jeden długi odcinek co 2 tygodnie, z każdego 3–4 rolki (FB, IG, TikTok, YouTube).
+5. Tytuły i miniatury starszych mocnych filmów – dopiero po wynikach testów A/B.
+
+Terminy już ustawione:
+- 27.12 rano: Shorty 5, 8, 11.01 (vidIQ). 28.12 rano: Short 14.01.
+- 29.12: przypinanie komentarzy. 30.12: artykuł do akceptacji. 1.01: odpowiedzi na komentarze do akceptacji.
+- 14.01: przegląd wyników (A/B, CTR, Search Console, zapisy, sprzedaż, licznik). Po 16.01: linia o przewodniku w 2 filmach z testu A/B.
+
+Czeka na Marka:
+- Tagi w 3 starszych Shortach (27, 29, 30.12: eCbYvOXtKzw, so84qyHxIgs, hMEwCGAtDfE) – podmiana zaproponowana 26.12.
+- ChatGPT Business Hub: kod z telefonu przy laptopie.
+- Prawdziwy zakup próbny BLIK-iem na Naffy.
+- Szkic Realbudu w ElevenLabs – przywrócić?
+
+Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 brakujące odcinki podcastu (kBG78TKmBzw, AsCLTkM6bQg, R3vpCivqu_I, F0Sbr1xoqYs).
 
 ## Podcast (16.12.2026)
 - Stary podcast z Anchora (konto marek.sroda@gmail.com) przepadł przy przejściu na logowanie Spotify w 2024. Link spoti.fi/3KwwUnQ w starych opisach YouTube prowadzi donikąd – do podmiany.
@@ -360,14 +378,12 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 ## 26.12.2026 – rolka o przewodniku i głos Marka
 - Post o przewodniku ZATWIERDZONY i zaplanowany: 28.12 19:00, Facebook i Instagram. Pytanie sylwestrowe jest w szkicach Buffera.
 - ElevenLabs działa jako konektor. Głos do KTO TY JESTEŚ?: „Marek klon głosu AI”, voice_id E6qGUJKvN1Ao2SiRh5mA.
-- Rolka o przewodniku (29 s, głos Marka) GOTOWA i pokazana Markowi. NIE jest zaplanowana, czeka na jego „tak”. Propozycja: niedziela 3.01.2027 19:00, FB, IG, TikTok.
 - W edytorze ElevenLabs na stronie został podmieniony szkic Realbudu (reklama komina, głos „Robert POPRAWNY”). Do przywrócenia.
 - 26.12 9:20: Życzenia 1.01 na Facebooku i rolka-detoks-8-fb-v2 (2.01) sprawdzone w Bufferze: zaplanowane. Wizytówka Google: wpis noworoczny z grafiką ZAPLANOWANY na 1.01.2027 10:00 (status „Oczekuje”, Google sprawdza). Nie robić ponownie.
 - 26.12 10:00: Licznik odwiedzin sprawdzony: działa. Wejścia na /nie-licz-mnie/ i strony testowe wykluczone (licz.php i podsumowanie). Pierwsze dane po odjęciu: 2 wizyty, 3 odsłony (1 z Facebooka).
-- 26.12 10:05: Rolka o przewodniku ZAPLANOWANA na 3.01.2027 19:00: FB, IG, TikTok (Buffer). YouTube Short – jeszcze NIE.
-- YouTube Shorts: sposób docelowy = vidIQ (wgrywa pełną jakość z terminem; vidiq_video_upload → draft → publish). Czeka, aż Marek połączy kanał (link wysłany 26.12). NIE wgrywać przez własne API YouTube (niezweryfikowana aplikacja – film zostałby zablokowany jako prywatny). Awaryjnie: Studio w Brave, 720p do 3,8 MB.
-- Shorty już ustawione: 27, 29, 30.12. BRAKUJE: swieta-13 (31.12 12:00), detoks-8 (2.01), przewodnik-1 (3.01), detoks-9 (5.01), detoks-10 (8.01), pierwszy-rok-3 (11.01), pierwszy-rok-4 (14.01), wszystkie poza pierwszą 19:00. Tytuły i opisy najpierw pokazać Markowi.
-- 26.12 10:40: vidIQ POŁĄCZONE z kanałem YouTube (może publikować). Szkice 7 Shortów w vidIQ gotowe, NIE zaplanowane – czekają na „tak” Marka (postId): 31.12 12:00 96c6aa36-3f24-438d-82e1-cf036bd177fa; 2.01 19b5968b-72f3-4b06-8a22-0ac7fac9c06b; 3.01 fc116f23-c7ca-4f7b-a644-f9bee2b2477c; 5.01 39640e36-bec6-43c8-b7c1-f0362a926ff7; 8.01 e0a86ff7-653d-4112-ab06-43825a0e95d1; 11.01 beddb874-0a41-41d7-8f93-d0ca28bbd7d8; 14.01 f20b7fa2-310a-48e6-9caa-5e2e56683a64. Pytanie do Marka: oznaczenie AI (sklonowany głos) przy 3.01.
+- 26.12 10:05: Rolka o przewodniku ZAPLANOWANA na 3.01.2027 19:00: FB, IG, TikTok (Buffer). YouTube Short: zaplanowany (VVfX8FEwLKM).
+- YouTube Shorts: wgrywać przez vidIQ (vidiq_video_upload → draft → publish). NIE przez własne API YouTube (niezweryfikowana aplikacja – film zostałby zablokowany jako prywatny).
+- Szkice czekające na wgranie: 5.01 39640e36-bec6-43c8-b7c1-f0362a926ff7; 8.01 e0a86ff7-653d-4112-ab06-43825a0e95d1; 11.01 beddb874-0a41-41d7-8f93-d0ca28bbd7d8; 14.01 f20b7fa2-310a-48e6-9caa-5e2e56683a64.
 - 26.12 10:55: Marek ZATWIERDZIŁ 7 Shortów. vidIQ (plan darmowy) pozwala na 3 wgrania na dobę. Wysłane 26.12: 31.12 12:00, 2.01, 3.01 (19:00). 27.12 rano: 5, 8, 11.01. 28.12 rano: 14.01 (przypomnienia ustawione).
 - Oznaczenie AI: TYLKO rolka o przewodniku 3.01 – YouTube, TikTok, Instagram włączone; Facebook nie ma tego przełącznika w Bufferze, więc jest zdanie w opisie. Rolki z nagrań Marka – bez oznaczenia.
 - ZASADA TAGÓW YouTube: ok. 400 znaków, chwytliwe, pasujące do tematu filmu (nie jeden ogólny zestaw). CEL: więcej wyświetleń kanału, skupiamy się na tym mocno.
