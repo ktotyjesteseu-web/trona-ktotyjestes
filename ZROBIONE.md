@@ -78,7 +78,7 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Karty z linkiem na 5 filmach.
 - Reklamy w trakcie wyłączone w relaksacjach (przed i po zostają).
 - Wszystkie długie filmy: opis z linkiem do rozmowy na górze, 112/116 123 na dole, przypięty komentarz z zaproszeniem. Stan w `yt_linki.json`.
-- Testy A/B tytułów: -q_V_2Gs8Mk i T5L1AtYrNKc (opisy i komentarze dla nich po 16.01.2027).
+- Testy A/B tytułów: -q_V_2Gs8Mk i T5L1AtYrNKc (trwają maks. 2 tygodnie, koniec ok. 28.12.2026 1:00; 26.12 jeszcze bez liczb; potem opisy, komentarze i linia o przewodniku dla nich).
 - Odcinek z Kramarzem (Easyway): usunięty link do Easyway i produkty z Zakupów. Współpraca (kanał Easyway jako współtwórca) zostaje – przychód i wyświetlenia są Marka. Marek sam negocjuje z Easyway afiliację (kod rabatowy, lista sprzedaży, ewentualnie stała opłata).
 - Baner nowy (styl strony, wschód słońca), opis kanału nowy, pierwszy link = zapisy.
 - Strona główna kanału: zwiastun „Pierwszy rok bez alkoholu”, Tematy (8 playlist), Popularne, Jak przestać pić, Benzodiazepiny, Filmy, Posty, Współpraca.
@@ -144,7 +144,8 @@ Kolejność:
 Terminy już ustawione:
 - 27.12 rano: Shorty 5, 8, 11.01 (vidIQ). 28.12 rano: Short 14.01.
 - 29.12: przypinanie komentarzy. 30.12: artykuł do akceptacji. 1.01: odpowiedzi na komentarze do akceptacji.
-- 14.01: przegląd wyników (A/B, CTR, Search Console, zapisy, sprzedaż, licznik). Po 16.01: linia o przewodniku w 2 filmach z testu A/B.
+- 28.12 10:05: wyniki testów A/B tytułów (koniec testów ok. 28.12 1:00), potem linia o przewodniku w tych 2 filmach.
+- 14.01: przegląd wyników (CTR, Search Console, zapisy, sprzedaż, licznik).
 
 Czeka na Marka:
 - Tagi w 3 starszych Shortach (27, 29, 30.12: eCbYvOXtKzw, so84qyHxIgs, hMEwCGAtDfE) – podmiana zaproponowana 26.12.
