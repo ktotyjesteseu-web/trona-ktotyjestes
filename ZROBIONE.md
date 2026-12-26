@@ -364,3 +364,6 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - W edytorze ElevenLabs na stronie został podmieniony szkic Realbudu (reklama komina, głos „Robert POPRAWNY”). Do przywrócenia.
 - 26.12 9:20: Życzenia 1.01 na Facebooku i rolka-detoks-8-fb-v2 (2.01) sprawdzone w Bufferze: zaplanowane. Wizytówka Google: wpis noworoczny z grafiką ZAPLANOWANY na 1.01.2027 10:00 (status „Oczekuje”, Google sprawdza). Nie robić ponownie.
 - 26.12 10:00: Licznik odwiedzin sprawdzony: działa. Wejścia na /nie-licz-mnie/ i strony testowe wykluczone (licz.php i podsumowanie). Pierwsze dane po odjęciu: 2 wizyty, 3 odsłony (1 z Facebooka).
+- 26.12 10:05: Rolka o przewodniku ZAPLANOWANA na 3.01.2027 19:00: FB, IG, TikTok (Buffer). YouTube Short – jeszcze NIE.
+- YouTube Shorts: sposób docelowy = vidIQ (wgrywa pełną jakość z terminem; vidiq_video_upload → draft → publish). Czeka, aż Marek połączy kanał (link wysłany 26.12). NIE wgrywać przez własne API YouTube (niezweryfikowana aplikacja – film zostałby zablokowany jako prywatny). Awaryjnie: Studio w Brave, 720p do 3,8 MB.
+- Shorty już ustawione: 27, 29, 30.12. BRAKUJE: swieta-13 (31.12 12:00), detoks-8 (2.01), przewodnik-1 (3.01), detoks-9 (5.01), detoks-10 (8.01), pierwszy-rok-3 (11.01), pierwszy-rok-4 (14.01), wszystkie poza pierwszą 19:00. Tytuły i opisy najpierw pokazać Markowi.
