@@ -417,3 +417,16 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - SCENARIUSZ BENZO 1 gotowy, czeka na akceptację Marka: „Xanax miał być na 4 tygodnie. Bierzesz już 4 lata?” https://claude.ai/artifact/SDZJyrnLKW4ZNYEuKgRakk (zastępuje roboczy tytuł z planu serii). Tagi: plany/benzo-1-tagi.txt. Nagranie do 3.01, publikacja ok. 7.01.
 - 26.12 16:50: Marek zaakceptował temat i kierunek (tytuł, początek). Dodane: liczby (7,4 mln recept w 2024, ponad 20 tys. dziennie, 60% kupujących po 60. r.ż.), prośba o subskrypcję po pięciu znakach, wsparcie Patronite przed zakończeniem. NIE używać zdania „benzo na 2. miejscu wśród przepisywanych leków” (brak danych; tramadol 7,77 mln był wyżej).
 - STAŁE dla scenariuszy: konkretne liczby ze źródłem + krótka informacja o wspieraniu kanału (nigdy na początku, nigdy obok 112/116 123).
+
+## 26.12.2026, wieczór – dodatkowe źródło dochodu POZA marką (wynik badania)
+- Prośba Marka: jedno realne źródło dochodu. Doprecyzował 18:54: „chcę coś całkowicie innego poza tym co robię”. Nie łączyć z KTO TY JESTEŚ?.
+- ZWYCIĘZCA (propozycja, czeka na decyzję Marka): książka wspomnień rodziców i dziadków. 3 rozmowy telefoniczne po godzinie, druk 1 egzemplarza. Cena 890 zł (pierwsze 3), potem 1290 zł, zadatek 300 zł.
+- Dowód: otwarte zlecenie na Useme 1600 zł, 8 ofert (https://useme.com/pl/jobs/przeprowadzenie-wywiadow-biograficznych-i-spisanie-prywatnej-kroniki-lomianki-k,149012/). Ryzyko: tania konkurencja AI (99–599 zł), rynek niepotwierdzony na dużą skalę.
+- Dokument (oferta, wiadomości, 12 pytań, test 4–17.01, 20 miejsc w Szczecinie, obliczenia): https://claude.ai/artifact/Kracv7fXBAspjpxNrK9o9r. Próbka PDF ze zmyśloną bohaterką wysłana w czacie.
+- Szacunek po 3 miesiącach: ostrożnie 1920 zł, realnie 5340 zł, przed podatkiem.
+- Próg: do 17.01 jeden zadatek i 5 rozmów z zainteresowanymi. Bez wpłaty do 25.01 – koniec.
+- PLAN B: proste strony dla małych firm.
+- ODRZUCONE, nie proponować ponownie bez nowych dowodów: testy dostępności stron (brak dowodu, że mały klient płaci), arkusze Excel (226 ofert na zlecenie), automatyzacje Make (159 ofert, wsparcie w godzinach etatu), głosowy asystent AI, transkrypcje i napisy, audiobooki, karty pracy/szablony/prompty, szkolenia z rolek AI, rolki AI i montaż podcastów (za blisko etatu, tłok), teksty dla gabinetów psychologicznych (dobry popyt, ale Marek chce czegoś całkiem innego), opieka nad wizytówkami Google.
+- Prawo: oferta mailem lub telefonem bez zgody jest ryzykowna także wobec firm (art. 398 Prawa komunikacji elektronicznej). Kontakt osobisty, list papierowy, odpowiedzi na opublikowane zlecenia.
+- Przypomnienie: Marek sprawdza w umowie o pracę zakaz konkurencji i zasady dodatkowej pracy.
+- Nic nie wysłano, nie opublikowano i nie kupiono.
