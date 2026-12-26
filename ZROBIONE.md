@@ -413,4 +413,5 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - Dokument: https://claude.ai/artifact/1JJszhCQpViF2kAjHEHEdM (uzupełnia plan na 2027). Kolejność: 1) więcej płatnych spotkań z ruchu benzo, 2) płatny warsztat online dla rodzin 97 zł (nowy), 3) drugi przewodnik: benzodiazepiny, bez dawek (nowy), 4) spotkania dla firm, 5) program dla mężczyzn po grupie.
 - NIE proponować teraz: Spotify Partner Program (za mało słuchaczy), sponsorzy, prelekcje za pieniądze gmin (KCPU odradza), płatna społeczność, wersja angielska. Po obronie: TwójPsycholog, ZnanyLekarz. Po ISBN: Empik, Google Play.
 - Konkurencja dla grupy: darmowa grupa online Trzeźwość+ (od października 2026).
-- Czeka na decyzję Marka: warsztat dla rodzin.
+- DECYZJA MARKA 26.12: warsztat odłożony. Najpierw chwytliwe odcinki, które dają ruch i zapisy na bezpłatną rozmowę.
+- SCENARIUSZ BENZO 1 gotowy, czeka na akceptację Marka: „Xanax miał być na 4 tygodnie. Bierzesz już 4 lata?” https://claude.ai/artifact/SDZJyrnLKW4ZNYEuKgRakk (zastępuje roboczy tytuł z planu serii). Tagi: plany/benzo-1-tagi.txt. Nagranie do 3.01, publikacja ok. 7.01.
