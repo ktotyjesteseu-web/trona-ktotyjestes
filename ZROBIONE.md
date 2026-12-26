@@ -356,3 +356,9 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Lista przedsprzedaży (Brevo #7) była PUSTA – mail premierowy niepotrzebny.
 - Opisy YouTube prowadzą na stronę produktu, bez zmian.
 - 00:45: grafika „Nie musisz czekać, aż sięgnie dna” (/home/claude/grafiki/dostepny.py → „Przewodnik juz dostepny.jpg”) + post FB/IG pokazane Markowi, propozycja 28.12 19:00. CZEKA NA „TAK”. Na FB 28.12 20:00 stoi pytanie o Sylwestra (Buffer 6b2b81190b13a9773e289aee) i FB ma limit 10/10 – trzeba je wycofać do szkicu (oraz usunąć z posty_social.json), jeśli Marek się zgodzi.
+
+## 26.12.2026 – rolka o przewodniku i głos Marka
+- Post o przewodniku ZATWIERDZONY i zaplanowany: 28.12 19:00, Facebook i Instagram. Pytanie sylwestrowe jest w szkicach Buffera.
+- ElevenLabs działa jako konektor. Głos do KTO TY JESTEŚ?: „Marek klon głosu AI”, voice_id E6qGUJKvN1Ao2SiRh5mA.
+- Rolka o przewodniku (29 s, głos Marka) GOTOWA i pokazana Markowi. NIE jest zaplanowana, czeka na jego „tak”. Propozycja: niedziela 3.01.2027 19:00, FB, IG, TikTok.
+- W edytorze ElevenLabs na stronie został podmieniony szkic Realbudu (reklama komina, głos „Robert POPRAWNY”). Do przywrócenia.
