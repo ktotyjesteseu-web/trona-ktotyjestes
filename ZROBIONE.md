@@ -100,7 +100,10 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 ## Automaty (GitHub Actions w tym repozytorium)
 
 - `wdrozenie.yml` – strona na OVH (push i codziennie rano).
-- `youtube-opisy.yml` – opisy i komentarze pod nowymi długimi filmami (pomija Shorty i filmy z testem A/B), codziennie po 9:05.
+- BEZ CODZIENNYCH AUTOMATÓW (Marek 26.12.2026). Wyłączone harmonogramy: youtube-opisy.yml, transkrypcje.yml, wdrozenie.yml. Uruchamiane ręcznie (workflow_dispatch) lub przy zmianach.
+- LISTA PRZY KAŻDYM NOWYM ODCINKU (robię od razu): 1) tytuł, opis z rozdziałami, własne tagi ok. 400 znaków, playlisty; 2) youtube-opisy.yml (zaproszenie + komentarz) i przypięcie komentarza w Brave; 3) transkrypcje.yml; 4) wdrozenie.yml (odcinek na stronie); 5) podcast; 6) rolki na FB, IG, TikTok i YouTube Short z własnymi tagami + youtube-shorty.yml dry=0 (playlista Shorts). Najpierw wszystko pokazać Markowi.
+- Buffer.yml zostaje z harmonogramem TYLKO do wejścia rolek 8, 11 i 14.01 (darmowy plan: max 10 postów na kanał), potem wyłączyć (3.01).
+- `youtube-opisy.yml` (ręcznie) – opisy i komentarze pod nowymi długimi filmami (pomija Shorty i filmy z testem A/B), codziennie po 9:05.
 - `transkrypcje.yml` – transkrypcje odcinków (tekst bez czasów; 14.12 błąd to wyczerpany limit API, działa).
 - `rolki.yml` – cięcie rolek na serwerze GitHub z pliku na Dysku (zapas; teraz tnę lokalnie).
 - `youtube-komentarze.yml` – pobieranie komentarzy bez odpowiedzi i wysyłanie zaakceptowanych odpowiedzi.

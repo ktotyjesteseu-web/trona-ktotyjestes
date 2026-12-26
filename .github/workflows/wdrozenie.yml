@@ -3,8 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17 5 * * *'   # codziennie ok. 6:17 – odświeża odcinki w kodzie strony
 concurrency: wdrozenie
 permissions:
   contents: write

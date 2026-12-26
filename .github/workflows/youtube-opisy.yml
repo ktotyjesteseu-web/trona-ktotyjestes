@@ -5,8 +5,6 @@ on:
       dry:
         description: "Tylko podgląd (1) czy zmiany (0)"
         default: "0"
-  schedule:
-    - cron: '5 8 * * *'   # codziennie ok. 9:05 – zaraz po odnowieniu dziennego limitu API
 concurrency: youtube-api
 permissions:
   contents: write

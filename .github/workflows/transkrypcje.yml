@@ -5,8 +5,6 @@ on:
       pierwsze:
         description: "ID filmów do pobrania w pierwszej kolejności (po przecinku)"
         default: ""
-  schedule:
-    - cron: '25 8 * * *'   # codziennie ok. 9:25 – po odnowieniu limitu API, po opisach filmów
 concurrency: youtube-api
 permissions:
   contents: write
