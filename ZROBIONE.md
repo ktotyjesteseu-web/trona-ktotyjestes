@@ -393,5 +393,6 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 ## 26.12.2026, 12:10 – Google Books: szkic gotowy, NIEOPUBLIKOWANY
 - Konto wydawcy na ktotyjestes.eu@gmail.com (autor wydający samodzielnie, „Marek Środziński”), regulamin zaakceptowany za zgodą Marka. Bez danych do wypłat. Panel: play.google.com/books/publish/u/1/a/16979443593183770258
 - Książka GGKEY:196EPXCL7DQ: SAM PODGLĄD (20%, kopiowanie 0%, bez pobierania), bez sprzedaży w Google Play. Opis, biogram, gatunki (Self-Help: Alcohol, Codependency), PDF i okładka wgrane. Link do zakupu: strona przewodnika z ?z=gbooks (licznik zna to źródło).
+- 26.12 12:15: na prośbę Marka w opisie w Google Books zamiast numerów alarmowych jest jego telefon (456 759 584, bezpłatna rozmowa 15 min).
 - CZEKA na „tak” Marka → Katalog książek → książka → Opinia → „Opublikuj”. Potem Google sprawdza konto.
 
