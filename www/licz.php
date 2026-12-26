@@ -8,6 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit; }
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
 if ($ua === '' || preg_match('/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|python|wget|monitor/i', $ua)) { http_response_code(204); exit; }
 $p = substr(preg_replace('~[^a-z0-9/._-]~i', '', $_POST['p'] ?? '/'), 0, 200) ?: '/';
+// Strony techniczne (wyłączanie urządzeń Marka, testy) nie są wizytami.
+if (preg_match('~^/(nie-licz-mnie|test-sprawdzenie)~', $p)) { http_response_code(204); exit; }
 $h = strtolower(substr(preg_replace('~[^a-z0-9.-]~i', '', $_POST['h'] ?? ''), 0, 100));
 $z = strtolower(substr(preg_replace('~[^a-z0-9_-]~i', '', $_POST['z'] ?? ''), 0, 20));
 $n = ($_POST['n'] ?? '0') === '1';

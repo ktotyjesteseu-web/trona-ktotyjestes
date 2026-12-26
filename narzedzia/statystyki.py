@@ -7,6 +7,14 @@ for f in sorted(glob.glob("pobrane/statystyki-*.json")):
     d = json.load(open(f, encoding="utf-8"))
     json.dump(d, open("statystyki/" + os.path.basename(f).replace("statystyki-", ""), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     wszystko.update(d)
+# Strony techniczne (wyłączanie urządzeń Marka, testy) nie są wizytami: odejmij je od wyniku.
+TECH, BEZ = ("/nie-licz-mnie", "/test-sprawdzenie"), "Bezpośrednio (wpisany adres, zakładka lub aplikacja)"
+for v in wszystko.values():
+    o, w = v.get("odslony", {}), v.get("wejscia", {})
+    ile = sum(o.pop(k) for k in [k for k in o if k.startswith(TECH)])
+    if ile and BEZ in w:
+        w[BEZ] -= ile
+        if w[BEZ] <= 0: del w[BEZ]
 dzis = datetime.date.today()
 def okres(dni):
     od = (dzis - datetime.timedelta(days=dni)).isoformat()
