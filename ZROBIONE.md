@@ -415,3 +415,5 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - Konkurencja dla grupy: darmowa grupa online Trzeźwość+ (od października 2026).
 - DECYZJA MARKA 26.12: warsztat odłożony. Najpierw chwytliwe odcinki, które dają ruch i zapisy na bezpłatną rozmowę.
 - SCENARIUSZ BENZO 1 gotowy, czeka na akceptację Marka: „Xanax miał być na 4 tygodnie. Bierzesz już 4 lata?” https://claude.ai/artifact/SDZJyrnLKW4ZNYEuKgRakk (zastępuje roboczy tytuł z planu serii). Tagi: plany/benzo-1-tagi.txt. Nagranie do 3.01, publikacja ok. 7.01.
+- 26.12 16:50: Marek zaakceptował temat i kierunek (tytuł, początek). Dodane: liczby (7,4 mln recept w 2024, ponad 20 tys. dziennie, 60% kupujących po 60. r.ż.), prośba o subskrypcję po pięciu znakach, wsparcie Patronite przed zakończeniem. NIE używać zdania „benzo na 2. miejscu wśród przepisywanych leków” (brak danych; tramadol 7,77 mln był wyżej).
+- STAŁE dla scenariuszy: konkretne liczby ze źródłem + krótka informacja o wspieraniu kanału (nigdy na początku, nigdy obok 112/116 123).
