@@ -430,3 +430,4 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - Prawo: oferta mailem lub telefonem bez zgody jest ryzykowna także wobec firm (art. 398 Prawa komunikacji elektronicznej). Kontakt osobisty, list papierowy, odpowiedzi na opublikowane zlecenia.
 - Przypomnienie: Marek sprawdza w umowie o pracę zakaz konkurencji i zasady dodatkowej pracy.
 - Nic nie wysłano, nie opublikowano i nie kupiono.
+- 26.12 19:04: Marek chce wrócić do pomysłów powiązanych z tym, co robi. Teksty o psychologii dla gabinetów i agencji ZNÓW W GRZE (cofnięte odrzucenie), propozycja nr 1 w tej grupie. Książka wspomnień: bez decyzji. Zlecenie: https://useme.com/pl/jobs/copywriter-z-doswiadczeniem-w-tematyce-psychologii-i-psychoterapii-teksty-seo-st,148995/ (8 tekstów mies., start w styczniu, 65 ofert). Nic nie wysłano.
