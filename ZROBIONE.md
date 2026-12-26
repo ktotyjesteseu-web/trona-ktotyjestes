@@ -404,3 +404,7 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 ## 26.12.2026, 12:45 – Shorty: tagi i playlista
 - Tagi w Shortach 27, 29 i 30.12 podmienione na dopasowane do tematu (shorty_tagi.json).
 - 10 brakujących Shortów dodanych do playlisty „Shorts” (narzedzia/youtube_shorty.py). W innych playlistach Shortów nie było.
+
+## 26.12.2026, 13:35 – strona przewodnika w Google, bazy książek
+- /pije-i-nie-chce-sie-leczyc/ JEST w indeksie Google (Search Console). Wysłana prośba o odświeżenie (teraz sprzedaż, nie przedsprzedaż).
+- Bazy książek: najpierw darmowy ISBN (e-isbn.pl, osoba fizyczna, pula 10, wniosek podpisuje Marek ręcznie lub Profilem Zaufanym, ok. 2 dni robocze; numer trzeba dopisać w PDF; egzemplarz obowiązkowy). Bez ISBN lubimyczytac.pl nie zatwierdza książek po 1990 r. Potem: baza e-ISBN, lubimyczytac.pl, Goodreads. Zaproponowane Markowi, czeka na decyzję. Uwaga na adres (może być widoczny).
