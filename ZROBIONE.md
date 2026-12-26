@@ -362,3 +362,4 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - ElevenLabs działa jako konektor. Głos do KTO TY JESTEŚ?: „Marek klon głosu AI”, voice_id E6qGUJKvN1Ao2SiRh5mA.
 - Rolka o przewodniku (29 s, głos Marka) GOTOWA i pokazana Markowi. NIE jest zaplanowana, czeka na jego „tak”. Propozycja: niedziela 3.01.2027 19:00, FB, IG, TikTok.
 - W edytorze ElevenLabs na stronie został podmieniony szkic Realbudu (reklama komina, głos „Robert POPRAWNY”). Do przywrócenia.
+- 26.12 9:20: Życzenia 1.01 na Facebooku i rolka-detoks-8-fb-v2 (2.01) sprawdzone w Bufferze: zaplanowane. Wizytówka Google: wpis noworoczny z grafiką ZAPLANOWANY na 1.01.2027 10:00 (status „Oczekuje”, Google sprawdza). Nie robić ponownie.
