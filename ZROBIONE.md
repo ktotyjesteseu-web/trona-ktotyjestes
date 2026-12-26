@@ -43,7 +43,7 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Bez dawek leków. Benzodiazepiny tylko z psychiatrą. Zawsze 112 i 116 123.
 - Nic nie publikować (artykuły, posty, maile) bez wyraźnej zgody Marka.
 - KAŻDA rolka idzie ZAWSZE także na YouTube jako Short, tego samego dnia i o tej samej godzinie co FB, IG i TikTok (decyzja Marka 26.12.2026). Istniejących Shortów nie zmieniać. Shortów nigdy nie dawać do podcastu.
-- Wszystkie Shorty na YouTube TYLKO w playliście „Shorts” (PLP8G-KWnPecFj2vAfBMrZSaxvnubrev_N), w żadnej innej (Marek 26.12.2026). Pilnuje tego automat youtube-shorty.yml (codziennie ok. 9:40).
+- Wszystkie Shorty na YouTube TYLKO w playliście „Shorts” (PLP8G-KWnPecFj2vAfBMrZSaxvnubrev_N), w żadnej innej (Marek 26.12.2026). BEZ codziennego automatu (Marek 26.12): przy każdym wgraniu Shorta od razu ustawiam jego własne tagi i dodaję go do playlisty (ręcznie uruchamiane youtube-shorty.yml, dry=0). Po wgraniach 27.12 i 28.12 też to zrobić.
 - TAGI: za każdym razem osobno dla konkretnego filmu lub odcinka, ok. 400 znaków. NIGDY ten sam ogólny zestaw (Marek 26.12.2026).
 - Tytuł filmu „Samodzielny detoks” zostaje bez zmian.
 - Patronite nic nie daje – nie promować go.
