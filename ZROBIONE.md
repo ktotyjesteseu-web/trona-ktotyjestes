@@ -17,6 +17,7 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - ChatGPT Business Hub: profil wypełniony, czeka na kod od Marka.
 - Fundacja STADO (stado.team) – osobny projekt.
 - Ebook „przewodnik dla rodziny”: PDF, okładka premium, render 3D, SPRZEDAŻ DZIAŁA od 26.12 (Naffy + Stripe, BLIK i karty, 49 zł): https://www.naffy.io/kto-ty-jestes/pije-i-nie-chce-sie-leczyc. Post 28.12 i rolka 3.01 zaplanowane.
+- Google Books: podgląd przewodnika (20%) dodany 26.12, bez sprzedaży w Google. Nie proponować ponownie.
 - Głos Marka do rolek: ElevenLabs, „Marek klon głosu AI” (rolki z tym głosem ZAWSZE z oznaczeniem AI).
 - Konektory podłączone: GitHub, Brevo, Buffer, Gmail, Kalendarz Google, Google Drive (folder „KTO TY JESTEŚ”), Descript, vidIQ, ElevenLabs, PubMed, Claude in Chrome (Brave), laptop (Pobrane, Wideo\VHS; Wideo\Claude – prywatne, nie ruszać).
 - Skille: kto-ty-jestes-marka, -styl, -publikacja, bezpieczne-odpowiedzi, odcinek-w-tresci, canvas-design, doc-coauthoring, theme-factory.
@@ -390,9 +391,9 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - ZASADA TAGÓW YouTube: ok. 400 znaków, chwytliwe, pasujące do tematu filmu (nie jeden ogólny zestaw). CEL: więcej wyświetleń kanału, skupiamy się na tym mocno.
 - Uwaga vidIQ: po draft_update z tagami termin znika (scheduledFor null) – zawsze ustawić publishAt ponownie i sprawdzić przed publish.
 
-## 26.12.2026, 12:10 – Google Books: szkic gotowy, NIEOPUBLIKOWANY
+## 26.12.2026, 12:10 – Google Books: OPUBLIKOWANY, czeka na sprawdzenie konta przez Google
 - Konto wydawcy na ktotyjestes.eu@gmail.com (autor wydający samodzielnie, „Marek Środziński”), regulamin zaakceptowany za zgodą Marka. Bez danych do wypłat. Panel: play.google.com/books/publish/u/1/a/16979443593183770258
 - Książka GGKEY:196EPXCL7DQ: SAM PODGLĄD (20%, kopiowanie 0%, bez pobierania), bez sprzedaży w Google Play. Opis, biogram, gatunki (Self-Help: Alcohol, Codependency), PDF i okładka wgrane. Link do zakupu: strona przewodnika z ?z=gbooks (licznik zna to źródło).
 - 26.12 12:15: na prośbę Marka w opisie w Google Books zamiast numerów alarmowych jest jego telefon (456 759 584, bezpłatna rozmowa 15 min).
-- CZEKA na „tak” Marka → Katalog książek → książka → Opinia → „Opublikuj”. Potem Google sprawdza konto.
+- 26.12 12:13: za zgodą Marka („No to wrzucaj”) kliknięte „Opublikuj”. Stan: „Konto oczekuje na sprawdzenie”. Kontrola 29.12 9:40.
 
