@@ -1,66 +1,65 @@
-"""Shorty na YouTube: (1) tagi z tagi_shorty.json {id: [tagi]}, (2) wszystkie Shorty tylko w playliście „Shorts”.
-DRY=1 – tylko raport. Short = do 3 min i obraz pionowy lub kwadratowy (fileDetails)."""
-import json, os, sys
+"""Shorty na YouTube: tagi dla konkretnych filmów (shorty_tagi.json) i JEDNA playlista „Shorts”
+(decyzja Marka 26.12.2026: wszystkie Shorty tylko w playliście Shorts). DRY=1 = tylko podgląd.
+Zapisuje raport w statystyki/shorty_playlisty.json."""
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from youtube_opisy import req, access_token, API, Limit, czas_s
+import youtube_opisy as y
 DRY = os.environ.get("DRY", "1") == "1"
-t = access_token()
-
-def strony(url):
-    tok, out = "", []
+API = y.API
+t = y.access_token()
+def strony(sciezka):
+    tok = ""
     while True:
-        r = req(API + url + (f"&pageToken={tok}" if tok else ""), token=t)
-        out += r.get("items", []); tok = r.get("nextPageToken")
-        if not tok: return out
-
-up = req(API + "channels?part=contentDetails&mine=true", token=t)["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-ids = [i["contentDetails"]["videoId"] for i in strony(f"playlistItems?part=contentDetails&maxResults=50&playlistId={up}")]
-shorty = {}
+        d = y.req(API + sciezka + ("&pageToken=" + tok if tok else ""), token=t)
+        yield from d.get("items", [])
+        tok = d.get("nextPageToken")
+        if not tok: return
+kan = y.req(API + "channels?part=contentDetails&mine=true", token=t)["items"][0]
+upl = kan["contentDetails"]["relatedPlaylists"]["uploads"]
+ids = [i["contentDetails"]["videoId"] for i in strony(f"playlistItems?part=contentDetails&maxResults=50&playlistId={upl}")]
+info = {}
 for k in range(0, len(ids), 50):
-    for v in req(API + "videos?part=snippet,contentDetails,status,fileDetails&id=" + ",".join(ids[k:k+50]), token=t)["items"]:
-        if not 0 < czas_s(v["contentDetails"]["duration"]) <= 183: continue
+    for v in y.req(API + "videos?part=snippet,contentDetails,status,fileDetails&id=" + ",".join(ids[k:k+50]), token=t)["items"]:
         vs = (v.get("fileDetails", {}).get("videoStreams") or [{}])[0]
         w, h = vs.get("widthPixels", 0), vs.get("heightPixels", 0)
         if vs.get("rotation") in ("clockwise", "counterClockwise"): w, h = h, w
-        if w and h and w > h: print("krótki poziomy (pomijam):", v["id"], v["snippet"]["title"][:60]); continue
-        if not w: print("brak wymiarów (traktuję jako Short):", v["id"], v["snippet"]["title"][:60])
-        shorty[v["id"]] = v
-print("Filmów:", len(ids), "Shortów:", len(shorty))
-listy = strony("playlists?part=snippet,status,contentDetails&mine=true&maxResults=50")
-cel = [p for p in listy if p["snippet"]["title"].strip().lower() in ("shorts", "shorty", "short")]
-w_celu, zbedne = set(), []
-for p in listy:
-    it = strony(f"playlistItems?part=snippet,contentDetails&maxResults=50&playlistId={p['id']}")
-    sh = [i for i in it if i["contentDetails"]["videoId"] in shorty]
-    print(f"- {p['snippet']['title']} [{p['status']['privacyStatus']}] {p['id']}: filmów {len(it)}, Shortów {len(sh)}")
-    if cel and p["id"] == cel[0]["id"]: w_celu = {i["contentDetails"]["videoId"] for i in sh}
-    else: zbedne += [(p["snippet"]["title"], i) for i in sh]
-print("Playlista Shorts:", cel[0]["id"] if cel else "BRAK", "| brakuje w niej:", len(set(shorty) - w_celu), "| do usunięcia z innych:", len(zbedne))
-tagi = json.load(open("tagi_shorty.json", encoding="utf-8")) if os.path.exists("tagi_shorty.json") else {}
-try:
-    for vid, nowe in tagi.items():
-        v = shorty.get(vid)
-        if not v: print("nie ma Shorta", vid); continue
-        s = v["snippet"]
-        if sorted(s.get("tags", [])) == sorted(nowe): continue
-        print("Tagi:", vid, s["title"][:50], len(",".join(nowe)), "znaków")
-        if DRY and os.environ.get("TYLKO_TAGI") != "1": continue
-        body = {"id": vid, "snippet": {k: s[k] for k in ("title", "description", "categoryId", "defaultLanguage", "defaultAudioLanguage") if s.get(k)}}
-        body["snippet"]["tags"] = nowe
-        req(API + "videos?part=snippet", json.dumps(body).encode(), t, "PUT")
-    if not DRY:
-        if cel: pid = cel[0]["id"]
-        else:
-            pid = req(API + "playlists?part=snippet,status", json.dumps({"snippet": {"title": "Shorts", "defaultLanguage": "pl",
-                "description": "Krótkie filmy podcastu KTO TY JESTEŚ? o uzależnieniach, trzeźwości, depresji i DDA."},
-                "status": {"privacyStatus": "public"}}).encode(), t)["id"]; print("Utworzono playlistę Shorts", pid)
-        for vid in ids:
-            if vid in shorty and vid not in w_celu and shorty[vid]["status"].get("privacyStatus") != "unlisted":
-                req(API + "playlistItems?part=snippet", json.dumps({"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).encode(), t); print("+ Shorts", vid)
-        if os.environ.get("USUN") == "1":
-            import urllib.request
-            for nazwa, i in zbedne:
-                r = urllib.request.Request(API + "playlistItems?id=" + i["id"], method="DELETE", headers={"Authorization": "Bearer " + t})
-                urllib.request.urlopen(r, timeout=60).read(); print("- z", nazwa, i["contentDetails"]["videoId"])
-except Limit as e:
-    print("Limit API – dokończę po 9:00.", e)
+        info[v["id"]] = dict(tytul=v["snippet"]["title"], s=y.czas_s(v["contentDetails"]["duration"]), w=w, h=h,
+                             stan=v["status"]["privacyStatus"], pub=v["snippet"]["publishedAt"][:10])
+shorty = {k for k, v in info.items() if 0 < v["s"] <= 180 and v["h"] >= v["w"] > 0}
+niepewne = {k: v for k, v in info.items() if 0 < v["s"] <= 180 and k not in shorty}
+pl = {}
+for p in strony("playlists?part=snippet,status,contentDetails&mine=true&maxResults=50"):
+    el = [(i["id"], i["contentDetails"]["videoId"]) for i in strony(f"playlistItems?part=contentDetails&maxResults=50&playlistId={p['id']}")]
+    pl[p["id"]] = dict(tytul=p["snippet"]["title"], stan=p["status"]["privacyStatus"], ile=len(el), el=el)
+for pid, p in pl.items():
+    print(f"PLAYLISTA {pid} | {p['tytul']} | {p['stan']} | filmów {p['ile']} | w tym Shortów {sum(v in shorty for _, v in p['el'])}")
+print("SHORTY:", len(shorty), "| krótkie poziome/niepewne:", {k: (v['tytul'], v['s'], v['w'], v['h']) for k, v in niepewne.items()})
+cel = [pid for pid, p in pl.items() if re.fullmatch(r"\W*shorts?y?\W*", p["tytul"], re.I)]
+print("CEL:", cel)
+w_celu = {v for pid in cel for _, v in pl[pid]["el"]}
+dodac = sorted(shorty - w_celu, key=lambda k: info[k]["pub"])
+zdjac = [(i, v, pl[pid]["tytul"]) for pid, p in pl.items() if pid not in cel for i, v in p["el"] if v in shorty]
+print("DO DODANIA", len(dodac)); [print("  +", k, info[k]["pub"], info[k]["stan"], info[k]["tytul"]) for k in dodac]
+print("DO ZDJĘCIA", len(zdjac)); [print("  -", v, "z:", n, "|", info[v]["tytul"]) for _, v, n in zdjac]
+print("DŁUGIE W CELU:", [(v, info.get(v, {}).get("tytul")) for v in w_celu if v not in shorty])
+json.dump(dict(playlisty=pl, dodac=dodac, zdjac=zdjac), open("statystyki/shorty_playlisty.json", "w"), ensure_ascii=False, indent=1)
+tagi = json.load(open("shorty_tagi.json")) if os.path.exists("shorty_tagi.json") else {}
+for vid, lista in tagi.items():
+    v = y.req(API + "videos?part=snippet,status&id=" + vid, token=t)["items"][0]
+    sn = v["snippet"]
+    if sorted(sn.get("tags", [])) == sorted(lista): print("TAGI bez zmian", vid); continue
+    print("TAGI", vid, sn["title"], "->", len(",".join(lista)), "znaków | termin", v["status"].get("publishAt"))
+    if DRY: continue
+    nowe = {k: sn[k] for k in ("title", "description", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+    nowe["tags"] = lista
+    y.req(API + "videos?part=snippet", json.dumps({"id": vid, "snippet": nowe}).encode(), t, "PUT")
+if not DRY and len(cel) == 1:
+    ok = 0
+    try:
+        for k in dodac:
+            y.req(API + "playlistItems?part=snippet", json.dumps({"snippet": {"playlistId": cel[0], "resourceId": {"kind": "youtube#video", "videoId": k}}}).encode(), t, "POST"); ok += 1
+        for i, v, n in zdjac:
+            y.req(API + "playlistItems?id=" + i, None, t, "DELETE"); ok += 1
+    except y.Limit as e:
+        print("LIMIT – reszta przy następnym uruchomieniu", e)
+    print("ZROBIONE operacji:", ok)

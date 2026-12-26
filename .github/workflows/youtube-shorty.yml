@@ -1,21 +1,29 @@
-name: YouTube – Shorty (tagi i playlista)
+name: YouTube – Shorty (tagi i playlista Shorts)
 on:
   workflow_dispatch:
     inputs:
-      dry: {description: "1 = tylko raport", default: "1"}
-      tylko_tagi: {description: "1 = zapisz tagi mimo raportu", default: "0"}
-      usun: {description: "1 = usuń Shorty z innych playlist", default: "0"}
+      dry:
+        description: "Tylko podgląd (1) czy zmiany (0)"
+        default: "1"
 concurrency: youtube-api
+permissions:
+  contents: write
 jobs:
   shorty:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - env:
+      - name: Shorty – tagi i playlista
+        env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           DRY: ${{ github.event.inputs.dry }}
-          TYLKO_TAGI: ${{ github.event.inputs.tylko_tagi }}
-          USUN: ${{ github.event.inputs.usun }}
         run: python3 narzedzia/youtube_shorty.py
+      - name: Zapisz stan
+        if: always()
+        run: |
+          git config user.name "Automat KTO TY JESTEŚ?"
+          git config user.email "kontakt@ktotyjestes.eu"
+          git add statystyki/shorty_playlisty.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "YouTube – Shorty [skip ci]" && git pull --rebase -q && git push)
