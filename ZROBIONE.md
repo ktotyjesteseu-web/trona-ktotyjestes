@@ -40,7 +40,7 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Słownictwo: bez „doradztwo”, „porada”, „doradca”, „konsultacja” (VAT). Używać: spotkanie, rozmowa, psychoedukacja, wsparcie. Bez „terapia”, „leczenie”, „pacjent”, „psychoterapeuta”.
 - Bez dawek leków. Benzodiazepiny tylko z psychiatrą. Zawsze 112 i 116 123.
 - Nic nie publikować (artykuły, posty, maile) bez wyraźnej zgody Marka.
-- Shortów na YouTube domyślnie NIE ruszać.
+- KAŻDA rolka idzie ZAWSZE także na YouTube jako Short, tego samego dnia i o tej samej godzinie co FB, IG i TikTok (decyzja Marka 26.12.2026). Istniejących Shortów nie zmieniać. Shortów nigdy nie dawać do podcastu.
 - Tytuł filmu „Samodzielny detoks” zostaje bez zmian.
 - Patronite nic nie daje – nie promować go.
 - Adres gabinetu nie jest publiczny (zbór się jeszcze nie zgodził).
