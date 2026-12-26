@@ -43,6 +43,8 @@ Zasada od Marka (25.12): „Masz natychmiast zrobić listę tego co już jest zr
 - Bez dawek leków. Benzodiazepiny tylko z psychiatrą. Zawsze 112 i 116 123.
 - Nic nie publikować (artykuły, posty, maile) bez wyraźnej zgody Marka.
 - KAŻDA rolka idzie ZAWSZE także na YouTube jako Short, tego samego dnia i o tej samej godzinie co FB, IG i TikTok (decyzja Marka 26.12.2026). Istniejących Shortów nie zmieniać. Shortów nigdy nie dawać do podcastu.
+- Wszystkie Shorty na YouTube TYLKO w playliście „Shorts” (PLP8G-KWnPecFj2vAfBMrZSaxvnubrev_N), w żadnej innej (Marek 26.12.2026). Pilnuje tego automat youtube-shorty.yml (codziennie ok. 9:40).
+- TAGI: za każdym razem osobno dla konkretnego filmu lub odcinka, ok. 400 znaków. NIGDY ten sam ogólny zestaw (Marek 26.12.2026).
 - Tytuł filmu „Samodzielny detoks” zostaje bez zmian.
 - Patronite nic nie daje – nie promować go.
 - Adres gabinetu nie jest publiczny (zbór się jeszcze nie zgodził).
@@ -149,7 +151,6 @@ Terminy już ustawione:
 - 14.01: przegląd wyników (CTR, Search Console, zapisy, sprzedaż, licznik).
 
 Czeka na Marka:
-- Tagi w 3 starszych Shortach (27, 29, 30.12: eCbYvOXtKzw, so84qyHxIgs, hMEwCGAtDfE) – podmiana zaproponowana 26.12.
 - ChatGPT Business Hub: kod z telefonu przy laptopie.
 - Prawdziwy zakup próbny BLIK-iem na Naffy.
 - Szkic Realbudu w ElevenLabs – przywrócić?
@@ -397,3 +398,6 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - 26.12 12:15: na prośbę Marka w opisie w Google Books zamiast numerów alarmowych jest jego telefon (456 759 584, bezpłatna rozmowa 15 min).
 - 26.12 12:13: za zgodą Marka („No to wrzucaj”) kliknięte „Opublikuj”. Stan: „Konto oczekuje na sprawdzenie”. Kontrola 29.12 9:40.
 
+## 26.12.2026, 12:45 – Shorty: tagi i playlista
+- Tagi w Shortach 27, 29 i 30.12 podmienione na dopasowane do tematu (shorty_tagi.json).
+- 10 brakujących Shortów dodanych do playlisty „Shorts” (narzedzia/youtube_shorty.py). W innych playlistach Shortów nie było.

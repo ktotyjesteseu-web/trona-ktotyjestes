@@ -37,7 +37,7 @@ cel = [pid for pid, p in pl.items() if re.fullmatch(r"\W*shorts?y?\W*", p["tytul
 print("CEL:", cel)
 w_celu = {v for pid in cel for _, v in pl[pid]["el"]}
 # Starsze filmy nie mają danych o wymiarach: jeśli krótki film jest już w playliście Shorts, to Short.
-shorty |= {k for k in niepewne if k in w_celu}
+shorty |= {k for k in niepewne if k in w_celu} | {k for k in ('SL8aky5AmRc', '5GHCBNmiRw0', 'LtBVkLe7NYk') if k in niepewne}
 reszta = {k: (v["tytul"], v["s"], v["stan"], [p["tytul"] for p in pl.values() if any(x == k for _, x in p["el"])]) for k, v in niepewne.items() if k not in shorty}
 dodac = sorted(shorty - w_celu, key=lambda k: info[k]["pub"])
 zdjac = [(i, v, pl[pid]["tytul"]) for pid, p in pl.items() if pid not in cel for i, v in p["el"] if v in shorty]

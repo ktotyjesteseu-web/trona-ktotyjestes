@@ -5,6 +5,8 @@ on:
       dry:
         description: "Tylko podgląd (1) czy zmiany (0)"
         default: "1"
+  schedule:
+    - cron: '40 8 * * *'   # codziennie ok. 9:40 – nowe Shorty trafiają do playlisty Shorts
 concurrency: youtube-api
 permissions:
   contents: write
@@ -18,7 +20,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          DRY: ${{ github.event.inputs.dry }}
+          DRY: ${{ github.event.inputs.dry || '0' }}
         run: python3 narzedzia/youtube_shorty.py
       - name: Zapisz stan
         if: always()
