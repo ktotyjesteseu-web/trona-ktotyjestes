@@ -439,3 +439,8 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - 11 krótkich rolek (13–21 s, bez planszy końcowej, wycięte pauzy) GOTOWE, CZEKAJĄ NA AKCEPTACJĘ: rolki/rolki_tiktok.json (daty 28.12–16.01, wypełniają dni bez rolki na TikToku), skrypt narzedzia/rolki/rolki_tiktok.py, pliki /home/claude/tt/01–11 i Dysk Google: KTO TY JESTEŚ / Rolki TikTok – styczeń 2027 (1maIg4TipL4Bl0KVtNLKoa_ZfXFWUoWUU). Po akceptacji: Buffer TikTok (max 10 zaplanowanych naraz!) + vidIQ Shorty (max 3 dziennie).
 - Pliki wymieniać przez Dysk Google (folder KTO TY JESTEŚ), nie przez laptop.
 - NIE działało 26.12: pobieranie z YouTube Studio (OZt46PonfQw dorosłe dzieci 29 tys. na TikToku, -GBQC_PhWtM depresja 7,4 tys.). Z tych dwóch zrobić następną serię. Klipy „Nikt nie chciał…”, „Dla alkoholika…” z Pobranych to gość, nie Marek – nie używać.
+
+## 26.12.2026, 23:05 – licznik: wykluczenie przeglądarek Claude'a
+- Przeglądarka wbudowana w aplikację Claude BYŁA liczona – wyłączona (/nie-licz-mnie/). Brave na laptopie był już wyłączony. Automaty w chmurze pomija webdriver.
+- Jedno wejście na stronę książki z 26.12 (między 0:00 a 9:52, najpewniej sprawdzanie po starcie sprzedaży) odjęte w narzedzia/statystyki.py (lista WLASNE). Wejścia na książkę do 26.12 wieczorem: 0.
+- ZASADA: przed otwarciem ktotyjestes.eu w nowej przeglądarce najpierw /nie-licz-mnie/. Reklama TikTok: link https://ktotyjestes.eu/pije-i-nie-chce-sie-leczyc/?z=tiktok.

@@ -15,6 +15,14 @@ for v in wszystko.values():
     if ile and BEZ in w:
         w[BEZ] -= ile
         if w[BEZ] <= 0: del w[BEZ]
+# Wejścia sprawdzające Claude'a, które licznik policzył, zanim jego przeglądarka została wyłączona: (dzień, strona, ile).
+WLASNE = [("2026-12-26", "/pije-i-nie-chce-sie-leczyc/", 1)]
+for dzien, strona, ile in WLASNE:
+    v = wszystko.get(dzien, {}); o, w = v.get("odslony", {}), v.get("wejscia", {})
+    for d, k in ((o, strona), (w, BEZ)):
+        if k in d:
+            d[k] -= ile
+            if d[k] <= 0: del d[k]
 dzis = datetime.date.today()
 def okres(dni):
     od = (dzis - datetime.timedelta(days=dni)).isoformat()
@@ -23,7 +31,7 @@ def okres(dni):
         if dzien >= od:
             w.update(v.get("wejscia", {})); o.update(v.get("odslony", {}))
     return w, o
-lin = [f"# Statystyki strony ktotyjestes.eu", f"Stan na {dzis.isoformat()}. Bez wejść Marka i automatów.", ""]
+lin = [f"# Statystyki strony ktotyjestes.eu", f"Stan na {dzis.isoformat()}. Bez wejść Marka, Claude'a i automatów.", ""]
 for dni, nazwa in ((7, "Ostatnie 7 dni"), (30, "Ostatnie 30 dni")):
     w, o = okres(dni)
     lin += [f"## {nazwa}", f"Wejścia (wizyty): {sum(w.values())} · odsłony stron: {sum(o.values())}", "", "Skąd przyszli:"]
