@@ -12,11 +12,12 @@
  },
  "2026-12-26": {
   "wejscia": {
-   "Bezpośrednio (wpisany adres, zakładka lub aplikacja)": 3
+   "Bezpośrednio (wpisany adres, zakładka lub aplikacja)": 4
   },
   "odslony": {
    "/nie-licz-mnie/": 2,
-   "/pije-i-nie-chce-sie-leczyc/": 1
+   "/pije-i-nie-chce-sie-leczyc/": 1,
+   "/": 1
   }
  }
 }
