@@ -28,9 +28,9 @@ class Twarz:
 TOP=466
 _y=np.arange(H); _m=np.clip((_y-TOP)/120,0,1)**.8*(1-np.clip((_y-1240)/420,0,1)**.9*.92); _m[_y>=TOP+1348]=0
 MASKA=(255*_m).astype(np.uint8)[:,None,None].repeat(W,1).repeat(3,2)
-def twarz(T,i,z,cy=1000,dx=0):
+def twarz(T,i,z,cy=1000,dx=0,dy=0):
     """Marek pod pasem na tytul; gora i dol wtapiaja sie w ciemne tlo; plynne zblizenie"""
-    im=T.get(i); oy=TOP*z+cy*(1-z); M=np.float32([[z,0,W/2*(1-z)+dx],[0,z,oy]])
+    im=T.get(i); oy=TOP*z+cy*(1-z)+dy; M=np.float32([[z,0,W/2*(1-z)+dx],[0,z,oy]])
     im=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
     return cv2.add(cv2.multiply(im,MASKA,scale=1/255),cv2.multiply(cv2.add(BASE,WARM),255-MASKA,scale=1/255))
 def pudelko(c,l,y,sz,p,col=GL):
@@ -86,7 +86,7 @@ def dzwiek(nm,dur,efekty,m0=0.,mv=.10):
     o=np.tanh(o*1.02)*.97; (o*32767).clip(-32768,32767).astype("<i2").tofile(f"{nm}.pcm")
 def render(nm,frame,dur,czesci=2):
     N=int(dur*FPS); q=[(k*N//czesci,(k+1)*N//czesci) for k in range(czesci)]
-    P=[subprocess.Popen([sys.executable,sys.argv[0],'czesc',str(k),*map(str,q[k])]) for k in range(czesci)]
+    P=[subprocess.Popen([sys.executable,sys.argv[0],*([nm] if nm!='halt' else []),'czesc',str(k),*map(str,q[k])]) for k in range(czesci)]
     assert all(p.wait()==0 for p in P)
     open(f'{nm}.txt','w').write("".join(f"file '{nm}-{k}.mp4'\n" for k in range(czesci)))
     subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-i',f'{nm}.txt','-f','s16le','-ar',str(SR),'-ac','2','-i',f'{nm}.pcm','-map','0:v','-map','1:a','-c:v','libx264','-preset','medium','-crf','21','-maxrate','4500k','-bufsize','9000k','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest',f'{nm}-v2.mp4'],check=True)
