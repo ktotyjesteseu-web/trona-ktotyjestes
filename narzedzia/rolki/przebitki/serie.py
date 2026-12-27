@@ -13,7 +13,11 @@ REEL={
 'chcesz':(18.07,["NIE CHODZI O TO,","CZY WYPIJESZ"],[(0,F),(1.88,wybor),(3.0,magnes),(5.75,F),(10.42,ogrom),(14.46,F)],["TRUDNO CI?","NAPISZ JEDNO SŁOWO"]),
 'wstac':(15.48,["POTKNĄŁEŚ SIĘ?","OBEJRZYJ DO KOŃCA"],[(0,F),(.9,wstaje(1.55,2.9)),(4.34,razem([0,6.1,6.8,7.9,8.6])),(10.18,F),(11.6,slonce(3))],["NIE JESTEŚ SAM.","NIE JESTEŚ SAMA."]),
 }
-END,HOOK,SEG,KON=REEL[NMX]; DUR=END+2.1
+import dlugie, plansza as PL
+LONG=NMX in dlugie.D
+if LONG:
+    _f,_z,_t,HOOK,_seg,PLK=dlugie.D[NMX]; K[NMX]=(NMX,_f,_z,HOOK,_t); silnik.KADR.update(dlugie.CR)
+else: END,HOOK,SEG,KON=REEL[NMX]; DUR=END+2.1; PLK=None
 if not os.path.exists(f'{NMX}-czysty.mov'): tnij(NMX)
 def slowa():
     p=f'{NMX}-slowa.json'
@@ -38,13 +42,25 @@ def slowa():
         else: i+=1
     print(NMX,'slowa',ok,'/',len(C)); json.dump([C,T],open(p,'w'),ensure_ascii=False); return [C,T]
 import json
-C,TT=slowa(); CAP=[]; g=[]
+C,TT=slowa()
+if LONG:
+    _N=[silnik._n['norm'](x) for x in C]
+    def tm(fr,od=0):
+        q=[silnik._n['norm'](x) for x in fr.split()]
+        for i in range(od,len(_N)-len(q)+1):
+            if _N[i:i+len(q)]==q: return max(TT[i]-.04,0)
+        raise ValueError(fr)
+    END=int(cv2.VideoCapture(f'{NMX}-czysty.mov').get(7))/FPS; DUR=END+3.0
+    SEG=[]; 
+    for fr,sc in _seg:
+        t0=0 if fr==0 else tm(fr); assert not SEG or t0>SEG[-1][0]+.3,(fr,t0,SEG[-1][0]); SEG.append((t0,F if sc==F else sc(tm)))
+CAP=[]; g=[]
 for i,w in enumerate(C):
     g.append(i); kon=re.search(r"[.,?!:]$",w); nx=len(" ".join(C[k] for k in g+[i+1])) if i+1<len(C) else 99
     if kon or len(g)==3 or nx>19:
         q=[re.sub(r"[.,:„”]","",C[k]).upper() for k in g]; CAP.append((TT[g[0]]-.03 if CAP else 0,[(a,TT[k] if CAP or k else 0) for a,k in zip(q,g)],max(q,key=len))); g=[]
 CAP.append((END,[],""))
-SWK=K[NMX][1]==SW; T=Twarz(NMX); ST=[s for s,_ in SEG]+[END]; CUTS=ST[1:]
+SWK=K[NMX][1] in (SW,dlugie.DE); T=Twarz(NMX); ST=[s for s,_ in SEG]+[END]; CUTS=ST[1:]
 def hak(c,L,y=300,col=(TXT,GL)):
     for i,l in enumerate(L): font(c,"Anton",112); s=min(112,112*960/tw(c,l,1)); tx(c,l,W/2,y+i*128,s,col[i])
 def koncowka(t,u):
@@ -55,6 +71,7 @@ def koncowka(t,u):
     f.add(d,30,.4); return f.im
 def frame(i):
     t=i/FPS; TW=False
+    if t>=END and LONG: return PL.plansza(PLK,t-END,i)
     if t>=END: im=koncowka(t,t-END)
     else:
         k=max(j for j in range(len(SEG)) if ST[j]<=t+1e-6); u=t-ST[k]; d=ST[k+1]-ST[k]
@@ -68,7 +85,7 @@ def arkusz():
     B=[]
     for k in range(len(SEG)): 
         d=ST[k+1]-ST[k]; B+=[ST[k]+d*.5] if SEG[k][1]==F else [ST[k]+d*.35,ST[k]+d*.88]
-    L=[cv2.resize(frame(int(a*FPS)),(270,480),interpolation=cv2.INTER_AREA) for a in B+[END+1.5]]; return cv2.hconcat(L)
+    L=[cv2.resize(frame(int(a*FPS)),(270,480),interpolation=cv2.INTER_AREA) for a in B+[END+1.5]]; return (lambda Q: cv2.vconcat([cv2.hconcat((Q[k:k+14]+[Q[0]*0]*14)[:14]) for k in range(0,len(Q),14)]))(L)
 if __name__=='__main__':
     if sys.argv[1]=='still': cv2.imwrite(f'ark-{NMX}.jpg',arkusz())
     elif sys.argv[1]=='czesc': czesc(NMX,frame,*map(int,sys.argv[2:5]))

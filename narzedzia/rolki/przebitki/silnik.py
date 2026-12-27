@@ -6,10 +6,11 @@ from rolka import Fr,fig,sit,font,text,tw,ss,eo,cl,lerp,GL,GOLD,TXT,MUT,AMB,BASE
 RED=(1.0,.36,.28); FL=1235
 src=open('/home/claude/trona-ktotyjestes/narzedzia/rolki/rolki_tiktok.py').read()
 _n={}; exec(src.split("from faster_whisper")[0],_n); K={k[0]:k for k in _n['K']}; SW=_n['SW']; seg=_n['seg']
+KADR={}
 def tnij(nm):
     """czysty montaz bez napisow (te same ciecia co wersja 1): wideo pelny kadr 9:16, dzwiek wav"""
     _,f,Rg,_,_=K[nm]; segs=[s for a,b in Rg for s in seg(f,a,b)]
-    crop="864:1080:508:0" if f!=SW else "576:720:477:0"
+    crop=KADR.get(f) or ("864:1080:508:0" if f!=SW else "576:720:477:0")
     inp=[];fc="";n=len(segs)
     for i,(a,b) in enumerate(segs):
         inp+=["-ss",f"{a:.3f}","-t",f"{b-a:.3f}","-i",f]
@@ -78,7 +79,7 @@ def pyk(v,f=1300): t=np.arange(int(.09*SR))/SR; return (np.sin(2*np.pi*f*t)+.4*n
 def dzwiek(nm,dur,efekty,m0=0.,mv=.10):
     rd=lambda *a: np.frombuffer(subprocess.check_output(["ffmpeg","-v","error",*a,"-ac","2","-ar",str(SR),"-f","f32le","-"]),np.float32).reshape(-1,2).astype(float)
     n=int(dur*SR); g=rd("-i",f"{nm}-czysty.mov"); o=np.zeros((n,2)); m=min(n,len(g)); o[:m]+=g[:m]
-    mu=rd("-ss",str(m0),"-t",str(dur+.1),"-i","/home/claude/rolka-przewodnik/m.mp3")[:n]; mu/=np.sqrt((mu**2).mean())+1e-9
+    mu=rd("-stream_loop","-1","-ss",str(m0),"-t",str(dur+.1),"-i","/home/claude/rolka-przewodnik/m.mp3")[:n]; mu/=np.sqrt((mu**2).mean())+1e-9
     env=np.ones(len(mu)); k=int(.7*SR); env[-k:]*=np.linspace(1,0,k); env[:2400]*=np.linspace(0,1,2400)
     o[:len(mu)]+=mu*(10**(-31/20))*(mv/.10)*env[:,None]
     for t,s in efekty:
