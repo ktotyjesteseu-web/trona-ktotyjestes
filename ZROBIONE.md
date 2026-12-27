@@ -453,3 +453,7 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - Artykuł na środę 30.12: „Metoda HALT – 4 rzeczy, które budzą głód alkoholu”, plany/artykul-halt.md + .json (slug metoda-halt). Podgląd: https://claude.ai/artifact/NyS2nudTzvFFdt2XAsj7rn. Po zgodzie: do blog_posts.json, build.py, push, indexnow, wpis w wizytówce Google. Przypomnienie 30.12 8:37 = ten artykuł, nie pisać drugiego.
 - DECYZJA MARKA 27.12 1:47: post o artykule HALT na Facebooku 31.12 o 8:00 (wyjątek: dwie publikacje tego dnia), rolka świąteczna (swieta-13) przesunięta z 12:00 na 16:00. ZROBIONE: rolka na FB, IG, TikTok (Buffer) i YouTube (8126xnks1cc) na 16:00.
 - DO ZROBIENIA 30.12 8:37 (po przypomnieniu, artykuł jest zatwierdzony – NIE pisać nowego): 1) opublikować /metoda-halt/ (plany/artykul-halt.md), 2) dodać post FB 31.12 8:00 z linkiem (tekst na końcu dokumentu; Facebook ma limit 10 postów – najpierw sprawdzić wolne miejsce, w razie braku przesunąć najdalszą rolkę), 3) wpis w wizytówce Google.
+
+## 27.12.2026, 9:25 – Shorty 5, 8 i 11.01 zaplanowane na YouTube
+- 5.01 19:00 2jePaJHqFA4, 8.01 19:00 DKXnYkQolVY, 11.01 19:00 uhzerMWczsI. Tagi i terminy sprawdzone na YouTube, bez oznaczenia AI, dodane do playlisty „Shorts”.
+- UWAGA: szkice znów miały scheduledFor null – termin trzeba było ustawić przed publikacją. Tak samo zrobić przy Shorcie 14.01 (28.12 rano, f20b7fa2-310a-48e6-9caa-5e2e56683a64). Po wysłaniu vidIQ pokazuje null; prawdziwy termin sprawdzać w vidiq_user_videos (scheduledPublishAt).
