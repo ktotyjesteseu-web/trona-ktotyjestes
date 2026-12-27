@@ -471,3 +471,18 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - 27.12 wieczór: Marek ZAAKCEPTOWAŁ styl z przebitkami („Jutro idzie ta wersja i następne też rób takie”). HALT 28.12 podmieniony w Bufferze i w szkicu vidIQ (bbec98b2…, godzina 19:00 ustawiona ponownie). Od teraz KAŻDA rolka z filmu ma być w tym stylu.
 - Pozostałe 10 rolek przerobione (serie.py + sceny.py), wysłane Markowi do obejrzenia, CZEKAJĄ NA „TAK”. Do tego czasu tt-04…tt-11 w posty_social.json są wstrzymane (kanaly [], czeka_na_zgode). Po zgodzie: wgrać *-v2.mp4 do www/rolki, przywrócić kanaly, podmienić w Bufferze 3.01 (6b30e75b7b4f623d925f2bf7) i 4.01 (6b30e75cd030968943747144), podmienić wideo w 10 szkicach vidIQ (po zmianie wideo ZAWSZE ustawić publishAt od nowa).
 - Uwaga: stara wersja tt-04-rodzina (6.01) weszła do Buffera: 6b315c6665381f754b515183 – też podmienić. Bez zgody Marka na nowe wersje NIE wgrywać na YouTube starych plików z szkiców (1.01, 4–16.01).
+
+## 27.12.2026, 21:45 – WSZYSTKIE rolki w nowym stylu (polecenie Marka: „Na każdej platformie mają być zmienione na nową wersję… pamiętaj o planszy końcowej”)
+- Zasada na stałe: każda rolka z filmu = przebitki (narzedzia/rolki/przebitki) + plansza końcowa z logo (plansza.py, ta z wcześniejszych rolek).
+- Buffer (FB, IG, TikTok): podmienione wszystkie zaplanowane rolki 28.12–8.01. Rolki 11 i 14.01 oraz tt-05…tt-11 dośle buffer.yml z nowych plików (www/rolki/*-n.mp4, tt-*-v3.mp4). Rolka o przewodniku (3.01) bez zmian.
+- vidIQ ma 5 kredytów do 25.01: NIE używać vidiq_user_videos ani vidiq_update_video. Zamiast tego workflow youtube-terminy.yml (bez parametru = lista terminów i tagów; `-f "inputs[zdejmij]=id"` = zdejmuje termin, film zostaje prywatny).
+
+### KOLEJKA YOUTUBE – PRZEBITKI (zatwierdzone przez Marka 27.12; limit 3 dziennie; ZASTĘPUJE treść starszych przypomnień)
+Kolejność w każdej partii: draft_get (termin nie może być null) → publish → status → youtube-terminy.yml (sprawdź nowy) → DOPIERO WTEDY zdejmij termin starego filmu → youtube-shorty.yml dry=0.
+- 28.12 rano: (1) 28.12 bbec98b2-4014-4341-8dab-98ca7a08f4f6; (2) 29.12 62737871-eab0-4d0b-b46a-4e444b49a433, stary so84qyHxIgs; (3) 30.12 363d577e-9fed-4976-8297-55c6d43a9e75, stary hMEwCGAtDfE
+- 29.12 rano: 31.12 16:00 3d6e60a2-ad05-45ae-be58-f023e5753a98, stary 8126xnks1cc; 1.01 368c9b80-ef48-4c42-9ac3-2bcf010759a2; 2.01 6be442de-a17a-4c73-bda8-9cd0f7983f9d, stary XvHpiBkq_Io
+- 30.12 rano: 4.01 92eb2dbf-eef0-4d87-b1c2-f437a8f9107d; 5.01 bd176b5b-4dec-4168-93de-992e314d3513, stary 2jePaJHqFA4; 6.01 36aea695-1990-4e22-8882-7b99b3b8e810
+- 31.12 rano: 7.01 f184429b-9d41-4878-bd81-591ae0108b03; 8.01 3d1d6e38-cbda-46a5-9319-90c111b12293, stary DKXnYkQolVY; 9.01 aed25b5d-4b2d-4c71-8097-1ecec8027ea2
+- 1.01 rano: 10.01 5e22b4de-9851-49b9-a5a2-cb1a690055aa; 11.01 3d4d4daa-cd5c-43c6-af5c-63e824c1ce50, stary uhzerMWczsI; 12.01 0e9036c1-d42a-44ac-93ff-abdcfdc3e06d
+- 2.01 rano: 13.01 0b51322b-6f87-4aa4-a6b3-145a56434acc; 14.01 f20b7fa2-310a-48e6-9caa-5e2e56683a64 (NIE wgrywać wcześniej, choć przypomnienie z 28.12 9:12 tak mówi); 15.01 8b920b1b-ae7c-44ec-95b8-f47a19dba342
+- 3.01 rano: 16.01 249c5a7a-22b4-49d7-bb2e-7b5858cd051d
