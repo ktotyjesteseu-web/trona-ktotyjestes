@@ -444,3 +444,6 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - Przeglądarka wbudowana w aplikację Claude BYŁA liczona – wyłączona (/nie-licz-mnie/). Brave na laptopie był już wyłączony. Automaty w chmurze pomija webdriver.
 - Jedno wejście na stronę książki z 26.12 (między 0:00 a 9:52, najpewniej sprawdzanie po starcie sprzedaży) odjęte w narzedzia/statystyki.py (lista WLASNE). Wejścia na książkę do 26.12 wieczorem: 0.
 - ZASADA: przed otwarciem ktotyjestes.eu w nowej przeglądarce najpierw /nie-licz-mnie/. Reklama TikTok: link https://ktotyjestes.eu/pije-i-nie-chce-sie-leczyc/?z=tiktok.
+
+## 27.12.2026, 1:40 – Search Console
+- 28 dni (do 25.12): 7 kliknięć, 153 wyświetlenia. Ostatnie 7 dni: 5 kliknięć, 108 wyświetleń, śr. pozycja 18,9. 25.12 rekord: 30 wyświetleń, pozycja 8,7. Indeks: 84 strony, 3 czekają (dane z 21.12). Zapytania z wyświetleniami: „metoda halt”, „halt”, „toksyczny dorosły syn”, „sposoby radzenia sobie z głodem alkoholowym”, „dorosłe dzieci alkoholików terapia”.
