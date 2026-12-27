@@ -457,3 +457,10 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 ## 27.12.2026, 9:25 – Shorty 5, 8 i 11.01 zaplanowane na YouTube
 - 5.01 19:00 2jePaJHqFA4, 8.01 19:00 DKXnYkQolVY, 11.01 19:00 uhzerMWczsI. Tagi i terminy sprawdzone na YouTube, bez oznaczenia AI, dodane do playlisty „Shorts”.
 - UWAGA: szkice znów miały scheduledFor null – termin trzeba było ustawić przed publikacją. Tak samo zrobić przy Shorcie 14.01 (28.12 rano, f20b7fa2-310a-48e6-9caa-5e2e56683a64). Po wysłaniu vidIQ pokazuje null; prawdziwy termin sprawdzać w vidiq_user_videos (scheduledPublishAt).
+
+## 27.12.2026, 11:30 – 11 krótkich rolek (zgoda Marka „Możesz”, 27.12)
+- TikTok, zawsze 19:00: HALT 28.12, potknięcie 3.01, postanowienie 4.01 są w Bufferze. Reszta (6, 7, 9, 10, 12, 13, 15, 16.01) czeka w posty_social.json; buffer.yml dosyła, gdy zwolni się miejsce (limit 10). posty_social.json jest posortowany według dat. Pliki: www/rolki/tt-*.mp4.
+- YouTube Shorty: gotowe szkice w vidIQ, jeszcze NIE zaplanowane (limit 3 na dobę). postId: 28.12 bbec98b2-4014-4341-8dab-98ca7a08f4f6; 1.01 (potknięcie; 3.01 zajęte przez przewodnik) 368c9b80-ef48-4c42-9ac3-2bcf010759a2; 4.01 92eb2dbf-eef0-4d87-b1c2-f437a8f9107d; 6.01 36aea695-1990-4e22-8882-7b99b3b8e810; 7.01 f184429b-9d41-4878-bd81-591ae0108b03; 9.01 aed25b5d-4b2d-4c71-8097-1ecec8027ea2; 10.01 5e22b4de-9851-49b9-a5a2-cb1a690055aa; 12.01 0e9036c1-d42a-44ac-93ff-abdcfdc3e06d; 13.01 0b51322b-6f87-4aa4-a6b3-145a56434acc; 15.01 8b920b1b-ae7c-44ec-95b8-f47a19dba342; 16.01 249c5a7a-22b4-49d7-bb2e-7b5858cd051d.
+- Kolejność wgrywania: 28.12 rano 28.12 + 1.01 + stary Short 14.01; 29.12: 4, 6, 7.01; 30.12: 9, 10, 12.01; 31.12: 13, 15, 16.01. Przypomnienia ustawione.
+- Wyłączenie harmonogramu buffer.yml przesunięte na 7.01 (sprawdzić też tt-*).
+- Search Console (dane do 25.12): 7 dni 5 kliknięć, 108 wyświetleń, średnia pozycja 18,9; 25.12 rekord 30 wyświetleń, pozycja 8,7. Strona przewodnika: 0 wejść w liczniku.
