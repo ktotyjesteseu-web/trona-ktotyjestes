@@ -447,3 +447,8 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 
 ## 27.12.2026, 1:40 – Search Console
 - 28 dni (do 25.12): 7 kliknięć, 153 wyświetlenia. Ostatnie 7 dni: 5 kliknięć, 108 wyświetleń, śr. pozycja 18,9. 25.12 rekord: 30 wyświetleń, pozycja 8,7. Indeks: 84 strony, 3 czekają (dane z 21.12). Zapytania z wyświetleniami: „metoda halt”, „halt”, „toksyczny dorosły syn”, „sposoby radzenia sobie z głodem alkoholowym”, „dorosłe dzieci alkoholików terapia”.
+
+## 27.12.2026, 1:55 – artykuł HALT (CZEKA NA AKCEPTACJĘ) i 3 strony zgłoszone do Google
+- Google: ręcznie zgłoszone do indeksu: /odcinki/haj-bez-recepty/, /odcinki/jak-przestac-zyc-przeszloscia/, /odcinki/wole-pic-niz-zyc/ (nowe strony z 18.12, Google jeszcze ich nie odwiedził; błędów brak).
+- Artykuł na środę 30.12: „Metoda HALT – 4 rzeczy, które budzą głód alkoholu”, plany/artykul-halt.md + .json (slug metoda-halt). Podgląd: https://claude.ai/artifact/NyS2nudTzvFFdt2XAsj7rn. Po zgodzie: do blog_posts.json, build.py, push, indexnow, wpis w wizytówce Google. Przypomnienie 30.12 8:37 = ten artykuł, nie pisać drugiego.
+- Post FB z linkiem: pierwszy wolny dzień na Facebooku to 6.01 (27.12–5.01 zajęte, limit 10/10).
