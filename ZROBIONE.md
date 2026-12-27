@@ -464,3 +464,7 @@ Później: Podcast Index, Listen Notes, pkt.pl, Panorama Firm; Bing Places; 4 br
 - Kolejność wgrywania: 28.12 rano 28.12 + 1.01 + stary Short 14.01; 29.12: 4, 6, 7.01; 30.12: 9, 10, 12.01; 31.12: 13, 15, 16.01. Przypomnienia ustawione.
 - Wyłączenie harmonogramu buffer.yml przesunięte na 7.01 (sprawdzić też tt-*).
 - Search Console (dane do 25.12): 7 dni 5 kliknięć, 108 wyświetleń, średnia pozycja 18,9; 25.12 rekord 30 wyświetleń, pozycja 8,7. Strona przewodnika: 0 wejść w liczniku.
+
+## 27.12.2026, 19:45 – rolki z przebitkami (życzenie Marka)
+- Marek: rolki wycięte z filmów są nudne, dodać przebitki i ruchome grafiki w stylu rolki o ebooku. Próbka HALT (28.12) zrobiona, CZEKA NA ZGODĘ. Stara wersja nadal stoi w Bufferze (6b30e75ee1a66c0620b37fc8) i w szkicu vidIQ.
+- Kod: narzedzia/rolki/przebitki/ (silnik.py = wspólny silnik, halt.py = sceny; rolka.py i warianty.py = postacie i butelki). Robocze: /home/claude/tt/v2. `python3 halt.py still 1 2 3` = kadry, `python3 halt.py render` = film, ok. 2 min.
