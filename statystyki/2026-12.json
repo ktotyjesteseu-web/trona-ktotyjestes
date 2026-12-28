@@ -19,5 +19,23 @@
    "/pije-i-nie-chce-sie-leczyc/": 1,
    "/": 1
   }
+ },
+ "2026-12-27": {
+  "wejscia": {
+   "Google": 2
+  },
+  "odslony": {
+   "/": 2
+  }
+ },
+ "2026-12-28": {
+  "wejscia": {
+   "Facebook": 1,
+   "Google": 3
+  },
+  "odslony": {
+   "/": 1,
+   "/poradnik/": 3
+  }
  }
 }

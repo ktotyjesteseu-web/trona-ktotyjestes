@@ -1,22 +1,26 @@
 # Statystyki strony ktotyjestes.eu
-Stan na 2026-12-27. Bez wejść Marka, Claude'a i automatów.
+Stan na 2026-12-28. Bez wejść Marka, Claude'a i automatów.
 
 ## Ostatnie 7 dni
-Wejścia (wizyty): 2 · odsłony stron: 3
+Wejścia (wizyty): 8 · odsłony stron: 9
 
 Skąd przyszli:
-- Facebook: 1
+- Google: 5
+- Facebook: 2
 - Bezpośrednio (wpisany adres, zakładka lub aplikacja): 1
 
 Najczęściej otwierane strony:
-- /: 3
+- /: 6
+- /poradnik/: 3
 
 ## Ostatnie 30 dni
-Wejścia (wizyty): 2 · odsłony stron: 3
+Wejścia (wizyty): 8 · odsłony stron: 9
 
 Skąd przyszli:
-- Facebook: 1
+- Google: 5
+- Facebook: 2
 - Bezpośrednio (wpisany adres, zakładka lub aplikacja): 1
 
 Najczęściej otwierane strony:
-- /: 3
+- /: 6
+- /poradnik/: 3
