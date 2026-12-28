@@ -5,6 +5,9 @@ on:
       zdejmij:
         description: "id filmów do zdjęcia z terminu (zostają prywatne); puste = tylko lista"
         default: ""
+      godzina:
+        description: "np. 15:00 – wszystkie zaplanowane na tę godzinę"
+        default: ""
 concurrency: youtube-api
 jobs:
   terminy:
@@ -15,5 +18,6 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GODZINA: ${{ github.event.inputs.godzina }}
           ZDEJMIJ: ${{ github.event.inputs.zdejmij }}
         run: python3 narzedzia/youtube_terminy.py

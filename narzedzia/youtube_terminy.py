@@ -14,5 +14,17 @@ for v in czytaj():
         if s["privacyStatus"]!="private" or not s.get("publishAt"): print("POMIJAM",v["id"],s["privacyStatus"],s.get("publishAt")); continue
         n={k:s[k] for k in ("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia") if k in s}; n["privacyStatus"]="private"
         y.req(API+"videos?part=status",json.dumps({"id":v["id"],"status":n}).encode(),t,"PUT"); print("ZDJĘTY TERMIN",v["id"],v["snippet"]["title"])
+g=os.environ.get("GODZINA","").strip()   # np. 15:00 – przestawia WSZYSTKIE zaplanowane filmy na tę godzinę (czas polski), dzień bez zmian
+if g:
+    import datetime, zoneinfo
+    Z=zoneinfo.ZoneInfo("Europe/Warsaw"); h,m=map(int,g.split(":"))
+    for v in czytaj():
+        s=v["status"]
+        if s["privacyStatus"]!="private" or not s.get("publishAt") or v["id"] in zd: continue
+        a=datetime.datetime.fromisoformat(s["publishAt"].replace("Z","+00:00")).astimezone(Z); b=a.replace(hour=h,minute=m,second=0)
+        if a==b or b<datetime.datetime.now(Z)+datetime.timedelta(minutes=15): continue
+        n={k:s[k] for k in ("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia") if k in s}
+        n.update(privacyStatus="private",publishAt=b.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        y.req(API+"videos?part=status",json.dumps({"id":v["id"],"status":n}).encode(),t,"PUT"); print("ZMIANA GODZINY",v["id"],b)
 for v in sorted(czytaj(),key=lambda v:v["status"].get("publishAt") or ""):
     if v["status"].get("publishAt"): print("PLAN",v["status"]["publishAt"],v["id"],v["contentDetails"]["duration"],len(",".join(v["snippet"].get("tags",[]))),"zn. tagów |",v["snippet"]["title"])
