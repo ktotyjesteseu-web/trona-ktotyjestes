@@ -486,3 +486,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - 1.01 rano: 10.01 5e22b4de-9851-49b9-a5a2-cb1a690055aa; 11.01 3d4d4daa-cd5c-43c6-af5c-63e824c1ce50, stary uhzerMWczsI; 12.01 0e9036c1-d42a-44ac-93ff-abdcfdc3e06d
 - 2.01 rano: 13.01 0b51322b-6f87-4aa4-a6b3-145a56434acc; 14.01 f20b7fa2-310a-48e6-9caa-5e2e56683a64 (NIE wgrywać wcześniej, choć przypomnienie z 28.12 9:12 tak mówi); 15.01 8b920b1b-ae7c-44ec-95b8-f47a19dba342
 - 3.01 rano: 16.01 249c5a7a-22b4-49d7-bb2e-7b5858cd051d
+- 28.12 9:20: partia 1 WYKONANA. Nowe Shorty: 28.12 bE51RbkF7OA, 29.12 2PqK5iMSYeg, 30.12 vsCHoXbhzIk (terminy i tagi sprawdzone). Stare so84qyHxIgs i hMEwCGAtDfE zdjęte z terminu, prywatne. UWAGA: szkice vidIQ gubią termin przez noc – przed publish ZAWSZE draft_update z publishAt (nowa rewizja). Przypomnienie z 9:16 jest już wykonane.
