@@ -487,3 +487,5 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - 2.01 rano: 13.01 0b51322b-6f87-4aa4-a6b3-145a56434acc; 14.01 f20b7fa2-310a-48e6-9caa-5e2e56683a64 (NIE wgrywać wcześniej, choć przypomnienie z 28.12 9:12 tak mówi); 15.01 8b920b1b-ae7c-44ec-95b8-f47a19dba342
 - 3.01 rano: 16.01 249c5a7a-22b4-49d7-bb2e-7b5858cd051d
 - 28.12 9:20: partia 1 WYKONANA. Nowe Shorty: 28.12 bE51RbkF7OA, 29.12 2PqK5iMSYeg, 30.12 vsCHoXbhzIk (terminy i tagi sprawdzone). Stare so84qyHxIgs i hMEwCGAtDfE zdjęte z terminu, prywatne. UWAGA: szkice vidIQ gubią termin przez noc – przed publish ZAWSZE draft_update z publishAt (nowa rewizja). Przypomnienie z 9:16 jest już wykonane.
+- 28.12 9:35: DECYZJA MARKA: wszystkie rolki na wszystkich platformach o 15:00 (nie 19:00), także 31.12. Przestawione: Buffer, posty_social.json, YouTube (youtube-terminy.yml ma parametr godzina=15:00). KOLEJKA YOUTUBE: przy każdej partii ustawiać publishAt na 15:00 danego dnia.
+- 28.12: testy A/B tytułów (-q_V_2Gs8Mk, T5L1AtYrNKc) zakończone BEZ zwycięzcy („Za mało wyświetleń”). Zostały oryginalne tytuły. Linia o przewodniku dodana do opisów obu. Przypomnienie z 28.12 10:05 już wykonane.
