@@ -1,0 +1,23 @@
+name: YouTube – stan filmu, playlisty, publikacja (ręcznie)
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "ID filmu", required: true}
+      publiczny: {description: "1 = opublikuj", default: ""}
+      playlisty: {description: "początki nazw rozdzielone |", default: ""}
+      czekaj: {description: "ile razy po 20 s czekać na przetworzenie", default: "0"}
+concurrency: youtube-api
+jobs:
+  stan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ID: ${{ github.event.inputs.id }}
+          PUBLICZNY: ${{ github.event.inputs.publiczny }}
+          PLAYLISTY: ${{ github.event.inputs.playlisty }}
+          CZEKAJ: ${{ github.event.inputs.czekaj }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 narzedzia/youtube_status.py
