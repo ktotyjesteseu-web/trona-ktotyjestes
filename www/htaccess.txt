@@ -12,6 +12,9 @@ RewriteCond %{SERVER_PORT} ^80$
 RewriteRule ^ https://ktotyjestes.eu%{REQUEST_URI} [L,R=301]
 # Katalog roboczy formularza niedostępny z zewnątrz
 RewriteRule ^cache/ - [F,L]
+# Zapisy: niektore aplikacje (np. YouTube) psuja znak # w linku i wychodzi /jak-pracuje/%23zapisy
+RewriteRule ^jak-pracuje/?(\x23|%|2|3|5)*zapisy/?$ https://ktotyjestes.eu/jak-pracuje/#zapisy [L,NE,R=302]
+RewriteRule ^zapisy/?$ https://ktotyjestes.eu/jak-pracuje/#zapisy [L,NE,R=302]
 # Stare adresy z WordPressa
 RewriteRule ^sample-page/kontakt/?$ https://ktotyjestes.eu/jak-pracuje/ [L,R=301]
 RewriteRule ^kontakt/?$ https://ktotyjestes.eu/jak-pracuje/ [L,R=301]
