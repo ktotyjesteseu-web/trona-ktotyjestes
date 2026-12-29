@@ -30,12 +30,35 @@
  },
  "2026-12-28": {
   "wejscia": {
-   "Facebook": 1,
-   "Google": 3
+   "Facebook": 10,
+   "Google": 3,
+   "YouTube": 3
   },
   "odslony": {
-   "/": 1,
-   "/poradnik/": 3
+   "/": 5,
+   "/poradnik/": 3,
+   "/pije-i-nie-chce-sie-leczyc/": 8,
+   "/benzodiazepiny/": 1,
+   "/benzodiazepiny-historia-przeznaczenie-i-problem-nadmiernego-przepisywania-w-polsce/": 1
+  }
+ },
+ "2026-12-29": {
+  "wejscia": {
+   "YouTube": 4,
+   "Bezpośrednio (wpisany adres, zakładka lub aplikacja)": 1,
+   "Google": 1,
+   "Facebook": 2
+  },
+  "odslony": {
+   "/": 5,
+   "/dda/": 2,
+   "/poradnik/": 2,
+   "/alkohol/": 1,
+   "/benzodiazepiny/": 2,
+   "/jak-pracuje/": 2,
+   "/o-mnie/": 2,
+   "/jak-pracuje/23zapisy": 2,
+   "/pije-i-nie-chce-sie-leczyc/": 1
   }
  }
 }
