@@ -520,3 +520,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
   - 2.01: 17.01 3d4d4daa-cd5c-43c6-af5c-63e824c1ce50; 18.01 8b920b1b-ae7c-44ec-95b8-f47a19dba342; 19.01 f20b7fa2-310a-48e6-9caa-5e2e56683a64
   - 3.01: 20.01 249c5a7a-22b4-49d7-bb2e-7b5858cd051d
   - Stare wersje 2jePaJHqFA4, DKXnYkQolVY, uhzerMWczsI zdjęte z terminu 29.12 (prywatne, nic nie skasowane).
+- 29.12 22:10: BENZO 2 – trzy pomysły dla Marka: plany/benzo-2-pomysly.md (polecany: „Kiedy to minie? Życie po…”). Czeka na wybór. youtube-komentarze.yml ma tryb=wszystkie i filmy=ID (sam odczyt do logu).
