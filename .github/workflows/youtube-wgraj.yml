@@ -1,0 +1,21 @@
+name: YouTube – wgranie filmu (ręcznie)
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "adres pliku mp4", required: true}
+      dane: {description: "plik json z tytułem, opisem, tagami, miniaturą", required: true}
+concurrency: youtube-api
+jobs:
+  wgraj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          URL: ${{ github.event.inputs.url }}
+          DANE: ${{ github.event.inputs.dane }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          curl -sSfL -o film.mp4 "$URL"; ls -l film.mp4
+          python3 narzedzia/youtube_wgraj.py
