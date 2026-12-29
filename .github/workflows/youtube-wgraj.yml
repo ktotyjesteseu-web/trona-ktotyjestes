@@ -4,6 +4,8 @@ on:
     inputs:
       url: {description: "adres pliku mp4", required: true}
       dane: {description: "plik json z tytułem, opisem, tagami, miniaturą", required: true}
+      id: {description: "id rolki, gdy plik json jest listą", default: ""}
+      termin: {description: "1 = zaplanuj na datę z pola kiedy", default: "0"}
 concurrency: youtube-api
 jobs:
   wgraj:
@@ -13,6 +15,8 @@ jobs:
       - env:
           URL: ${{ github.event.inputs.url }}
           DANE: ${{ github.event.inputs.dane }}
+          ID: ${{ github.event.inputs.id }}
+          TERMIN: ${{ github.event.inputs.termin }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

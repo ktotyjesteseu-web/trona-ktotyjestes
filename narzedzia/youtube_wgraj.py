@@ -3,7 +3,11 @@ import json, os, sys, time, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(__file__))
 import youtube_opisy as y
 API=y.API; t=y.access_token(); f="film.mp4"; n=os.path.getsize(f); d=json.load(open(os.environ["DANE"]))
-b={"snippet":{"title":d["tytul"],"description":open(d["opis"]).read(),"tags":open(d["tagi"]).read().strip().split(","),"categoryId":"27","defaultLanguage":"pl","defaultAudioLanguage":"pl"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":False,"embeddable":True}}
+if isinstance(d,list): d=[x for x in d if x["id"]==os.environ["ID"]][0]   # lista rolek: wybierz po id
+opis=d["opis_yt"] if "opis_yt" in d else open(d["opis"]).read(); tagi=(d["tagi"] if "," in d["tagi"] else open(d["tagi"]).read()).strip().split(",")
+b={"snippet":{"title":d["tytul"],"description":opis,"tags":tagi,"categoryId":"27","defaultLanguage":"pl","defaultAudioLanguage":"pl"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":False,"embeddable":True}}
+if os.environ.get("TERMIN")=="1":   # publikacja w terminie z pola "kiedy"
+    import datetime; b["status"]["publishAt"]=datetime.datetime.fromisoformat(d["kiedy"]).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 r=urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(b).encode(),{"Authorization":"Bearer "+t,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":str(n),"X-Upload-Content-Type":"video/mp4"})
 try: u=urllib.request.urlopen(r).headers["Location"]
 except urllib.error.HTTPError as e: print("BLAD START",e.code,e.read().decode()[:600]); sys.exit(1)
