@@ -1,0 +1,19 @@
+name: YouTube – jeden komentarz (ręcznie)
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "ID filmu", required: true}
+      plik: {description: "plik z treścią", required: true}
+concurrency: youtube-api
+jobs:
+  komentarz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ID: ${{ github.event.inputs.id }}
+          PLIK: ${{ github.event.inputs.plik }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 narzedzia/youtube_komentarz.py
