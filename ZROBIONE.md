@@ -510,3 +510,13 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - 29.12 21:40: BENZO – 4 ROLKI W NOWYM STYLU zrobione i wysłane Markowi w czacie, CZEKAJĄ NA JEGO „TAK”. Skrypt narzedzia/odcinek/rolki.py, teksty, tytuły i tagi: plany/benzo-rolki.json. Pliki filmów: /home/claude/benzo/x1–x4-v2.mp4.
   - PROPOZYCJA terminów (wszystkie platformy, 15:00): 5.01 wózek, 7.01 morze, 9.01 szyba, 11.01 broszura. Pomiędzy zostają krótkie rolki na TikToku i YouTube. Reszta kolejki się przesuwa: 6.01 tt-04, 8.01 tt-05, 10.01 tt-06, 12.01 tt-07, 13.01 detoks-9, 14.01 tt-08, 15.01 detoks-10, 16.01 tt-09, 17.01 pierwszy-rok-3, 18.01 tt-10, 19.01 pierwszy-rok-4, 20.01 tt-11.
   - UWAGA DLA PARTII YOUTUBE 30.12: dopóki Marek nie odpowie, wgrać tylko 4.01 (92eb2dbf). Szkiców na 5.01 i dalej NIE publikować ze starymi terminami.
+- 29.12 21:55: ROLKI BENZO ZATWIERDZONE („Świetne. Ustawiaj na wszystkie platformy”) I USTAWIONE, 15:00: 5.01 wózek (YT x-szqq4wXRo), 7.01 morze (YT 1uXo_1kcN-U), 9.01 szyba (YT yZ841l5xpDI), 11.01 broszura (YT WB6YN05FqBc). YouTube: wszystkie 4 zaplanowane przez API (youtube-wgraj.yml ma teraz id= i termin=1; bez limitu vidIQ).
+  - Buffer: 5.01 na 3 kanałach, 7.01 FB+IG, 9.01 IG. Reszta (7.01 TikTok, 9.01 FB+TikTok, 11.01 wszystkie) czeka na wolne miejsce (limit 10 na kanał); buffer.yml dosyła codziennie 8:23. SPRAWDZIĆ 3.01, że są wszystkie.
+  - Harmonogram buffer.yml usunąć dopiero 12.01 (nie 7.01), gdy wszystko do 20.01 będzie w Bufferze.
+- AKTUALNA KOLEJKA YOUTUBE (ZASTĘPUJE WSZYSTKIE WCZEŚNIEJSZE I TREŚĆ PRZYPOMNIEŃ; szkice vidIQ, publishAt ustawić na NOWĄ datę 15:00, potem publish i status; max 3 dziennie):
+  - 30.12: 4.01 92eb2dbf-eef0-4d87-b1c2-f437a8f9107d; 6.01 36aea695-1990-4e22-8882-7b99b3b8e810; 8.01 f184429b-9d41-4878-bd81-591ae0108b03
+  - 31.12: 10.01 aed25b5d-4b2d-4c71-8097-1ecec8027ea2; 12.01 5e22b4de-9851-49b9-a5a2-cb1a690055aa; 13.01 bd176b5b-4dec-4168-93de-992e314d3513
+  - 1.01: 14.01 0e9036c1-d42a-44ac-93ff-abdcfdc3e06d; 15.01 3d1d6e38-cbda-46a5-9319-90c111b12293; 16.01 0b51322b-6f87-4aa4-a6b3-145a56434acc
+  - 2.01: 17.01 3d4d4daa-cd5c-43c6-af5c-63e824c1ce50; 18.01 8b920b1b-ae7c-44ec-95b8-f47a19dba342; 19.01 f20b7fa2-310a-48e6-9caa-5e2e56683a64
+  - 3.01: 20.01 249c5a7a-22b4-49d7-bb2e-7b5858cd051d
+  - Stare wersje 2jePaJHqFA4, DKXnYkQolVY, uhzerMWczsI zdjęte z terminu 29.12 (prywatne, nic nie skasowane).
