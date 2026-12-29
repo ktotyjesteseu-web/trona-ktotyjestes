@@ -507,3 +507,6 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - NIEAKTUALNE przypomnienia: 30.12 9:03 („Odcinek Xanax na YouTube” – NIE wgrywać drugi raz!) i 4.01 18:07 (test A/B już działa). Szkic vidIQ 5ecb8086-… NIE publikować.
 - KOLEJKA YOUTUBE wraca do pierwotnych partii: 30.12: 4, 5, 6.01 | 31.12: 7, 8, 9.01 | 1.01: 10, 11, 12.01 | 2.01: 13, 14, 15.01 | 3.01: 16.01. Wszystkie 15:00.
 - NOWE NARZĘDZIA: youtube-wgraj.yml (wgrywa duży film prosto przez API, bez limitu vidIQ; film z API da się ustawić jako publiczny), youtube-status.yml (stan, playlisty, publikacja), youtube-komentarz.yml.
+- 29.12 21:40: BENZO – 4 ROLKI W NOWYM STYLU zrobione i wysłane Markowi w czacie, CZEKAJĄ NA JEGO „TAK”. Skrypt narzedzia/odcinek/rolki.py, teksty, tytuły i tagi: plany/benzo-rolki.json. Pliki filmów: /home/claude/benzo/x1–x4-v2.mp4.
+  - PROPOZYCJA terminów (wszystkie platformy, 15:00): 5.01 wózek, 7.01 morze, 9.01 szyba, 11.01 broszura. Pomiędzy zostają krótkie rolki na TikToku i YouTube. Reszta kolejki się przesuwa: 6.01 tt-04, 8.01 tt-05, 10.01 tt-06, 12.01 tt-07, 13.01 detoks-9, 14.01 tt-08, 15.01 detoks-10, 16.01 tt-09, 17.01 pierwszy-rok-3, 18.01 tt-10, 19.01 pierwszy-rok-4, 20.01 tt-11.
+  - UWAGA DLA PARTII YOUTUBE 30.12: dopóki Marek nie odpowie, wgrać tylko 4.01 (92eb2dbf). Szkiców na 5.01 i dalej NIE publikować ze starymi terminami.
