@@ -15,7 +15,7 @@ if pl:
         k=[x for x in M if x.lower().startswith(p.lower())]
         if not k: print("BRAK PLAYLISTY",p,"|",list(M)); continue
         if y.req(API+f"playlistItems?part=id&playlistId={M[k[0]]}&videoId={i}",token=t)["items"]: print("JUZ JEST",k[0]); continue
-        y.req(API+"playlistItems?part=snippet",json.dumps({"snippet":{"playlistId":M[k[0]],"position":0,"resourceId":{"kind":"youtube#video","videoId":i}}}).encode() ,t); print("PLAYLISTA",k[0])
+        y.req(API+"playlistItems?part=snippet",json.dumps({"snippet":{"playlistId":M[k[0]],"resourceId":{"kind":"youtube#video","videoId":i}}}).encode() ,t); print("PLAYLISTA",k[0])
 if os.environ.get("PUBLICZNY")=="1":
     s=v["status"]; n={k:s[k] for k in ("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia") if k in s}; n["privacyStatus"]="public"
     y.req(API+"videos?part=status",json.dumps({"id":i,"status":n}).encode(),t,"PUT"); time.sleep(6); v=g()
