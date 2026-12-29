@@ -1,0 +1,43 @@
+from plan import *
+import subprocess,wave
+SR=48000
+def rd(f,af=None): return np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f,*(["-af",af] if af else []),"-ac","2","-ar",str(SR),"-f","f32le","-"]),np.float32).reshape(-1,2).astype(np.float64)
+v=rd('a48.wav',"highpass=f=65,acompressor=threshold=-24dB:ratio=2.2:attack=12:release=180:makeup=1")
+N=int(DUR*SR); o=np.zeros((N,2)); fd=int(.006*SR); ram=np.linspace(0,1,fd)[:,None]
+for a,b,q,_ in SEG:
+    x=v[int(a*SR):int(b*SR)].copy(); x[:fd]*=ram; x[-fd:]*=ram[::-1]; i=round(q*SR); o[i:i+len(x)]+=x[:N-i]
+wav=(o*32767).clip(-32768,32767).astype('<i2').tobytes(); W_=wave.open('glos.wav','wb'); W_.setnchannels(2);W_.setsampwidth(2);W_.setframerate(SR);W_.writeframes(wav);W_.close()
+j=subprocess.run(["ffmpeg","-hide_banner","-i","glos.wav","-af","loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr; j=json.loads(j[j.rindex('{'):]); G=10**((-14.6-float(j['input_i']))/20); print(j['input_i'],'wzm',round(20*np.log10(G),1)); o*=G
+# podklad: miekki pad (wlasna synteza)
+def pad(d,ak,seed=1):
+    n=int(d*SR); t=np.arange(n)/SR; y=np.zeros((n,2)); L=8.
+    for k in range(int(d/L)+2):
+        c=ak[k%len(ak)]; e=np.clip(1-np.abs(t-k*L)/L,0,1); e=np.sin(e*np.pi/2)**2; ix=np.nonzero(e)[0]
+        if not len(ix): continue
+        s=slice(ix[0],ix[-1]+1); tt=t[s]
+        for f in c:
+            for h,am in ((1,1),(2,.32),(3,.10)):
+                for ch,dt in ((0,.9985),(1,1.0015)): y[s,ch]+=np.sin(2*np.pi*f*h*dt*tt+f*h+ch)*am*e[s]/len(c)*(180/f)**.4*(1+.15*np.sin(2*np.pi*.13*tt+f))
+    return y/np.abs(y).max()
+AK=[(73.4,110,146.8,174.6,220),(58.3,116.5,146.8,174.6,233.1),(87.3,130.8,174.6,220,261.6),(65.4,130.8,164.8,196,261.6)]
+def podk(a,b,db,fi=2.,fo=3.):
+    a=max(a,0);b=min(b,DUR); y=pad(b-a,AK); n=len(y); e=np.ones(n); f1,f2=int(fi*SR),int(fo*SR); e[:f1]=np.linspace(0,1,f1)**1.5; e[-f2:]*=np.linspace(1,0,f2)**1.5; i=int(a*SR); y=(y*e[:,None])[:N-i]; o[i:i+len(y)]+=y*10**(db/20)
+podk(0,TI+INTRO+6,-27,.5,5); podk(m(666)-3,m(675.3)+4,-25); podk(m(834)-6,DUR,-26,5,4)
+for x in S:
+    if x[0]=='s' and x[3]!='oddech' and x[1]>30: podk(x[1]-.8,min(x[2]+.8,DUR),-31,1.,1.)
+def dod(x,t,g=1.): i=int(t*SR); x=x[:N-i]; o[i:i+len(x)]+=x*g
+dod(rd('../sylwester/intro_a.wav'),TI,4); dod(rd('../sylwester/outro_a.wav'),KONIEC,4)
+def szum(d,f0,f1):
+    n=int(d*SR); x=np.random.default_rng(1).standard_normal(n); k=np.linspace(f0,f1,n); y=np.zeros(n); lp=bp=0.; a=2*np.sin(np.pi*np.minimum(k,9000)/SR)
+    for i in range(n): lp+=a[i]*bp; hp=x[i]-lp-.7*bp; bp+=a[i]*hp; y[i]=bp
+    y=y/np.abs(y).max()*np.sin(np.linspace(0,np.pi,n))**1.5; return np.stack([y,y],1)
+sz=szum(.55,350,2600); t=np.arange(int(.10*SR))/SR; pk=np.sin(2*np.pi*880*t)*np.exp(-t*55); pk=np.stack([pk,pk],1)
+for x in S:
+    if x[0]=='s': dod(sz,max(x[1]-.28,0),.055)
+    else: dod(sz,max(x[1]-.1,0),.028)
+    if x[0]=='p':
+        for l in x[3][1:]: dod(pk,x[1]+l[0],.022)
+    if x[0]=='k': dod(pk,x[1]+(x[2]-x[1])*.45,.09); dod(pk,x[1]+(x[2]-x[1])*.7,.09)
+o.astype('<f4').tofile('mix.f32')
+subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","2","-i","mix.f32","-af","alimiter=limit=0.84:attack=3:release=60:level=false","-c:a","pcm_s16le","mix.wav"],check=True)
+print(subprocess.run("ffmpeg -hide_banner -i mix.wav -af loudnorm=print_format=summary -f null - 2>&1 | grep Input",shell=True,capture_output=True,text=True).stdout)
