@@ -531,3 +531,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
   - DO USTALENIA z Markiem: we wtorki Short o 15:00 i odcinek o 18:00 to dwie publikacje jednego dnia na YouTube (zapytany 29.12).
 - 30.12 0:40: DECYZJA MARKA: ŻADNYCH postów z pytaniami na Facebooku (brak reakcji). Nie proponować ich ani w pakietach tygodniowych, ani przy artykułach. Na Facebooku tylko rolki, odcinki i artykuły.
 - RYTM: wtorek 18:00 odcinek; środa 15:00 pierwsza rolka z odcinka z linkiem do całości; potem kolejne na zmianę z kolejką. Bez zapowiedzi w poniedziałek. Wtorkowe rolki już ustawione (5, 12, 19.01) zostają o 15:00, nowych na wtorki nie dodawać.
+- 30.12: z posta FB o artykule HALT (31.12) usunięte zdanie z prośbą o odpowiedź.
