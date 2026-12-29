@@ -277,6 +277,15 @@
   "tekst": "Toast o północy, a ty nie pijesz? Miej w ręku swój kieliszek – z czymś bezalkoholowym albo z wodą. Toast to nie alkohol. Toast to życzenia. I ten moment trwa tylko kilka minut.\n\nCały odcinek „Sylwester bez alkoholu” na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sylwester #toast #trzeźwość #bezalkoholu #sylwesterbezalkoholu #KTOTYJESTEŚ"
  },
  {
+  "id": "tt-01-halt",
+  "kiedy": "2026-12-28T15:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/tt-01-halt-v3.mp4",
+  "tekst": "Głodny, zły, samotny, zmęczony. Zanim uznasz, że chcesz się napić, sprawdź te cztery rzeczy.\n\nKtóra z nich łapie Cię najczęściej? Napisz.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#uzależnienie #alkohol #trzeźwość #głódalkoholowy #zdrowiepsychiczne"
+ },
+ {
   "id": "przewodnik-dostepny-fb",
   "kiedy": "2026-12-28T19:00:00+01:00",
   "kanaly": [
@@ -293,15 +302,6 @@
   ],
   "obraz": "https://ktotyjestes.eu/grafiki/przewodnik-dostepny.jpg",
   "tekst": "„Musi sięgnąć dna.” Może słyszysz to od lat, a w domu nic się nie zmienia.\n\nNie zmusisz bliskiej osoby do trzeźwości. Ale możesz przestać czekać i zacząć od tego, co zależy od Ciebie.\n\nNapisałem o tym przewodnik: „Pije i nie chce się leczyć. Co może zrobić rodzina”. W środku:\n– gotowe rozmowy, zdanie po zdaniu,\n– granice, których da się dotrzymać,\n– gminna komisja i sąd, krok po kroku,\n– bezpieczeństwo Twoje i dzieci,\n– plan na 14 dni.\n\n68 stron, PDF, 49 zł. Zobacz, co jest w środku. Link w bio.\n\nJeśli w domu jest niebezpiecznie, dzwoń pod 112. Niebieska Linia: 800 120 002.\n\n#współuzależnienie #alkoholwrodzinie #DDA #alkoholizm #KTOTYJESTEŚ"
- },
- {
-  "id": "tt-01-halt",
-  "kiedy": "2026-12-28T15:00:00+01:00",
-  "kanaly": [
-   "tiktok"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/tt-01-halt-v3.mp4",
-  "tekst": "Głodny, zły, samotny, zmęczony. Zanim uznasz, że chcesz się napić, sprawdź te cztery rzeczy.\n\nKtóra z nich łapie Cię najczęściej? Napisz.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#uzależnienie #alkohol #trzeźwość #głódalkoholowy #zdrowiepsychiczne"
  },
  {
   "id": "rolka-sylwester-16-fb",
@@ -396,16 +396,6 @@
   "tekst": "Dobrego Nowego Roku!\n\nJeśli dziś postanawiasz coś zmienić w swoim piciu, nie musisz od razu planować całego roku. Zacznij od dzisiejszego dnia.\n\nDarmowy poradnik „Pierwsze 30 dni bez alkoholu” znajdziesz na ktotyjestes.eu/poradnik (na Instagramie link w bio).\n\nJeśli codziennie piłeś dużo, nie odstawiaj alkoholu nagle bez lekarza. W kryzysie dzwoń pod 116 123.\n\n#NowyRok #bezalkoholu #trzeźwość #KTOTYJESTEŚ"
  },
  {
-  "id": "rolka-detoks-8-fb",
-  "kiedy": "2027-01-02T19:00:00+01:00",
-  "kanaly": [
-   "facebook"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/detoks-8.mp4",
-  "tekst": "Padaczka alkoholowa, majaczenie, halucynacje po odstawieniu? Wtedy domowy detoks nie jest dla Ciebie. Odstawiaj alkohol pod opieką lekarzy. Przy drgawkach dzwoń pod 112.\n\nCały odcinek „Samodzielny detoks” na YouTube:\nhttps://youtu.be/0YNHFV71H8E\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#detoks #odstawieniealkoholu #zespółabstynencyjny #trzeźwość #alkoholizm #KTOTYJESTEŚ",
-  "usun": true
- },
- {
   "id": "rolka-detoks-8-in",
   "kiedy": "2027-01-02T15:00:00+01:00",
   "kanaly": [
@@ -431,6 +421,16 @@
   ],
   "wideo": "https://ktotyjestes.eu/rolki/detoks-8-n.mp4",
   "tekst": "Padaczka alkoholowa, majaczenie, halucynacje po odstawieniu? Wtedy domowy detoks nie jest dla Ciebie. Odstawiaj alkohol pod opieką lekarzy. Przy drgawkach dzwoń pod 112.\n\nCały odcinek „Samodzielny detoks” na YouTube:\nhttps://youtu.be/0YNHFV71H8E\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#detoks #odstawieniealkoholu #zespółabstynencyjny #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-detoks-8-fb",
+  "kiedy": "2027-01-02T19:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/detoks-8.mp4",
+  "tekst": "Padaczka alkoholowa, majaczenie, halucynacje po odstawieniu? Wtedy domowy detoks nie jest dla Ciebie. Odstawiaj alkohol pod opieką lekarzy. Przy drgawkach dzwoń pod 112.\n\nCały odcinek „Samodzielny detoks” na YouTube:\nhttps://youtu.be/0YNHFV71H8E\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#detoks #odstawieniealkoholu #zespółabstynencyjny #trzeźwość #alkoholizm #KTOTYJESTEŚ",
+  "usun": true
  },
  {
   "id": "rolka-przewodnik-1-fb",
@@ -469,15 +469,6 @@
   "tekst": "Jedno potknięcie to nie koniec drogi. Najgroźniejsza jest myśl: „i tak już wszystko zepsułem”.\n\nJeśli ktoś ma drgawki albo majaczy po odstawieniu alkoholu, dzwoń pod 112.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#alkoholizm #nawrót #trzeźwość #uzależnienie #niepiję"
  },
  {
-  "id": "2027-01-04-grupa-wsparcia",
-  "kiedy": "2027-01-04T17:00:00+01:00",
-  "kanaly": [
-   "facebook"
-  ],
-  "link": "https://ktotyjestes.eu/grupa-wsparcia/",
-  "tekst": "Nowy rok to dobry moment, żeby nie zostawać z trzeźwością samemu.\n\nOd 3 lutego ruszam z grupą wsparcia online dla mężczyzn w pierwszym roku trzeźwości. Środy 18:00–19:30, 8 spotkań. Małe grono, bez oceniania, z konkretną wiedzą o tym, co dzieje się w głowie po odstawieniu alkoholu.\n\nSzczegóły i zapisy:\nhttps://ktotyjestes.eu/grupa-wsparcia/\n\n#grupawsparcia #trzeźwość #bezalkoholu #mężczyźni #KTOTYJESTEŚ"
- },
- {
   "id": "tt-03-postanowienie",
   "kiedy": "2027-01-04T15:00:00+01:00",
   "kanaly": [
@@ -487,31 +478,40 @@
   "tekst": "Ile dni ma Twoje postanowienie noworoczne? Tak zrobisz z niego plan.\n\nJeśli pijesz codziennie, nie odstawiaj alkoholu nagle bez lekarza. W zagrożeniu dzwoń pod 112.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#postanowienianoworoczne #suchystyczeń #niepiję #alkohol #trzeźwość"
  },
  {
-  "id": "rolka-detoks-9-fb",
+  "id": "2027-01-04-grupa-wsparcia",
+  "kiedy": "2027-01-04T17:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "link": "https://ktotyjestes.eu/grupa-wsparcia/",
+  "tekst": "Nowy rok to dobry moment, żeby nie zostawać z trzeźwością samemu.\n\nOd 3 lutego ruszam z grupą wsparcia online dla mężczyzn w pierwszym roku trzeźwości. Środy 18:00–19:30, 8 spotkań. Małe grono, bez oceniania, z konkretną wiedzą o tym, co dzieje się w głowie po odstawieniu alkoholu.\n\nSzczegóły i zapisy:\nhttps://ktotyjestes.eu/grupa-wsparcia/\n\n#grupawsparcia #trzeźwość #bezalkoholu #mężczyźni #KTOTYJESTEŚ"
+ },
+ {
+  "id": "benzo-r1-wozek-fa",
   "kiedy": "2027-01-05T15:00:00+01:00",
   "kanaly": [
    "facebook"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/detoks-9-n.mp4",
-  "tekst": "Detoks to odtrucie organizmu. Terapia to praca nad tym, dlaczego piłeś. Jedno bez drugiego zwykle nie wystarcza. Detoks to dopiero pierwszy krok.\n\nCały odcinek „Samodzielny detoks” na YouTube:\nhttps://youtu.be/0YNHFV71H8E\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#detoks #terapiauzależnień #trzeźwość #bezalkoholu #alkoholizm #KTOTYJESTEŚ"
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r1-wozek.mp4",
+  "tekst": "Zwykły spacer z dziećmi. A ja musiałem pamiętać, żeby iść i żeby oddychać. Tak wyglądało moje odstawianie benzodiazepin.\n\nTo nie było wariowanie. Układ nerwowy uczył się pracować bez tabletki.\n\nMiałeś podobnie? Napisz.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube:\nhttps://youtu.be/83MkmobFCEA\n\nBezpłatna rozmowa: https://ktotyjestes.eu\n\n#benzodiazepiny #xanax #odstawienie #lęk #układnerwowy"
  },
  {
-  "id": "rolka-detoks-9-in",
+  "id": "benzo-r1-wozek-in",
   "kiedy": "2027-01-05T15:00:00+01:00",
   "kanaly": [
    "instagram"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/detoks-9-n.mp4",
-  "tekst": "Detoks to odtrucie organizmu. Terapia to praca nad tym, dlaczego piłeś. Jedno bez drugiego zwykle nie wystarcza. Detoks to dopiero pierwszy krok.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#detoks #terapiauzależnień #trzeźwość #bezalkoholu #alkoholizm #KTOTYJESTEŚ"
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r1-wozek.mp4",
+  "tekst": "Zwykły spacer z dziećmi. A ja musiałem pamiętać, żeby iść i żeby oddychać. Tak wyglądało moje odstawianie benzodiazepin.\n\nTo nie było wariowanie. Układ nerwowy uczył się pracować bez tabletki.\n\nMiałeś podobnie? Napisz.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#benzodiazepiny #xanax #odstawienie #lęk #układnerwowy"
  },
  {
-  "id": "rolka-detoks-9-ti",
+  "id": "benzo-r1-wozek-ti",
   "kiedy": "2027-01-05T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/detoks-9-n.mp4",
-  "tekst": "Detoks to odtrucie organizmu. Terapia to praca nad tym, dlaczego piłeś. Jedno bez drugiego zwykle nie wystarcza. Detoks to dopiero pierwszy krok.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#detoks #terapiauzależnień #trzeźwość #bezalkoholu #alkoholizm #KTOTYJESTEŚ"
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r1-wozek.mp4",
+  "tekst": "Zwykły spacer z dziećmi. A ja musiałem pamiętać, żeby iść i żeby oddychać. Tak wyglądało moje odstawianie benzodiazepin.\n\nTo nie było wariowanie. Układ nerwowy uczył się pracować bez tabletki.\n\nMiałeś podobnie? Napisz.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\n\n#benzodiazepiny #xanax #odstawienie #lęk #układnerwowy"
  },
  {
   "id": "tt-04-rodzina",
@@ -523,8 +523,35 @@
   "tekst": "Nie pijesz od miesięcy, a w domu dalej słyszysz: „ty zawsze zawalałeś”. Znasz to?\n\nPodeślij komuś, kto powinien to usłyszeć.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#rodzina #relacje #uzależnienie #trzeźwość #psychologia"
  },
  {
-  "id": "tt-05-kontrola",
+  "id": "benzo-r2-morze-fa",
   "kiedy": "2027-01-07T15:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r2-morze.mp4",
+  "tekst": "Trzy dobre dni, potem jeden zły. I myśl: „wróciłem na początek”.\n\nNie wróciłeś. Zdrowienie po benzodiazepinach to nie schody. To morze. Fala przychodzi i odchodzi.\n\nA potem trafia się okno. Znasz to uczucie?\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube:\nhttps://youtu.be/83MkmobFCEA\n\nBezpłatna rozmowa: https://ktotyjestes.eu\n\n#benzodiazepiny #zdrowienie #odstawienie #lęk #zdrowiepsychiczne"
+ },
+ {
+  "id": "benzo-r2-morze-in",
+  "kiedy": "2027-01-07T15:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r2-morze.mp4",
+  "tekst": "Trzy dobre dni, potem jeden zły. I myśl: „wróciłem na początek”.\n\nNie wróciłeś. Zdrowienie po benzodiazepinach to nie schody. To morze. Fala przychodzi i odchodzi.\n\nA potem trafia się okno. Znasz to uczucie?\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#benzodiazepiny #zdrowienie #odstawienie #lęk #zdrowiepsychiczne"
+ },
+ {
+  "id": "benzo-r2-morze-ti",
+  "kiedy": "2027-01-07T15:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r2-morze.mp4",
+  "tekst": "Trzy dobre dni, potem jeden zły. I myśl: „wróciłem na początek”.\n\nNie wróciłeś. Zdrowienie po benzodiazepinach to nie schody. To morze. Fala przychodzi i odchodzi.\n\nA potem trafia się okno. Znasz to uczucie?\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\n\n#benzodiazepiny #zdrowienie #odstawienie #lęk #zdrowiepsychiczne"
+ },
+ {
+  "id": "tt-05-kontrola",
+  "kiedy": "2027-01-08T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
@@ -532,35 +559,35 @@
   "tekst": "„Jedno piwo to nie problem”. „Nie jestem jak inni”. Te myśli przychodzą często tuż przed pierwszym kieliszkiem.\n\nKtórą znasz najlepiej?\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#alkohol #uzależnienie #alkoholizm #trzeźwość #psychologia"
  },
  {
-  "id": "rolka-detoks-10-fb",
-  "kiedy": "2027-01-08T15:00:00+01:00",
+  "id": "benzo-r3-szyba-fa",
+  "kiedy": "2027-01-09T15:00:00+01:00",
   "kanaly": [
    "facebook"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/detoks-10-n.mp4",
-  "tekst": "Pierwsze dni bez alkoholu potrafią być ciężkie: pocenie, lęk, osłabienie, bezsenność. Daj sobie czas. To mija. Naprawdę mija.\n\nCały odcinek „Samodzielny detoks” na YouTube:\nhttps://youtu.be/0YNHFV71H8E\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#odstawieniealkoholu #pierwszedni #trzeźwość #bezalkoholu #wsparcie #KTOTYJESTEŚ"
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r3-szyba.mp4",
+  "tekst": "Tabletka nie wyłącza samego lęku. Ścisza wszystko. Radość też.\n\nDzieci myślą, że tata albo mama jest zły. A tata czy mama jest po prostu za szybą.\n\nTa szyba może pęknąć. Wyślij to komuś, kto żyje obok kogoś takiego.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube:\nhttps://youtu.be/83MkmobFCEA\n\nBezpłatna rozmowa: https://ktotyjestes.eu\n\n#benzodiazepiny #rodzina #emocje #uzależnienie #xanax"
  },
  {
-  "id": "rolka-detoks-10-in",
-  "kiedy": "2027-01-08T15:00:00+01:00",
+  "id": "benzo-r3-szyba-in",
+  "kiedy": "2027-01-09T15:00:00+01:00",
   "kanaly": [
    "instagram"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/detoks-10-n.mp4",
-  "tekst": "Pierwsze dni bez alkoholu potrafią być ciężkie: pocenie, lęk, osłabienie, bezsenność. Daj sobie czas. To mija. Naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#odstawieniealkoholu #pierwszedni #trzeźwość #bezalkoholu #wsparcie #KTOTYJESTEŚ"
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r3-szyba.mp4",
+  "tekst": "Tabletka nie wyłącza samego lęku. Ścisza wszystko. Radość też.\n\nDzieci myślą, że tata albo mama jest zły. A tata czy mama jest po prostu za szybą.\n\nTa szyba może pęknąć. Wyślij to komuś, kto żyje obok kogoś takiego.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#benzodiazepiny #rodzina #emocje #uzależnienie #xanax"
  },
  {
-  "id": "rolka-detoks-10-ti",
-  "kiedy": "2027-01-08T15:00:00+01:00",
+  "id": "benzo-r3-szyba-ti",
+  "kiedy": "2027-01-09T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/detoks-10-n.mp4",
-  "tekst": "Pierwsze dni bez alkoholu potrafią być ciężkie: pocenie, lęk, osłabienie, bezsenność. Daj sobie czas. To mija. Naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#odstawieniealkoholu #pierwszedni #trzeźwość #bezalkoholu #wsparcie #KTOTYJESTEŚ"
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r3-szyba.mp4",
+  "tekst": "Tabletka nie wyłącza samego lęku. Ścisza wszystko. Radość też.\n\nDzieci myślą, że tata albo mama jest zły. A tata czy mama jest po prostu za szybą.\n\nTa szyba może pęknąć. Wyślij to komuś, kto żyje obok kogoś takiego.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\n\n#benzodiazepiny #rodzina #emocje #uzależnienie #xanax"
  },
  {
   "id": "tt-06-wstyd",
-  "kiedy": "2027-01-09T15:00:00+01:00",
+  "kiedy": "2027-01-10T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
@@ -568,13 +595,31 @@
   "tekst": "„Jakbyś miał problem, to byś przestał pić”. To zdanie nie pomaga. Ono karmi wstyd, a wstyd karmi nałóg.\n\nCo mówisz zamiast tego?\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#uzależnienie #rodzina #wstyd #alkoholizm #wsparcie"
  },
  {
-  "id": "tt-07-zapozno",
-  "kiedy": "2027-01-10T15:00:00+01:00",
+  "id": "benzo-r4-broszura-fa",
+  "kiedy": "2027-01-11T15:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r4-broszura.mp4",
+  "tekst": "Kanada. Starsi ludzie, którzy od dawna brali leki uspokajające. Jedna grupa dostała pocztą zwykłą broszurę.\n\nPo pół roku przestało brać 27 osób na 100. Bez broszury: 5 na 100.\n\nWiedza zdejmuje strach. Co Ty chciałbyś wiedzieć? Napisz.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube:\nhttps://youtu.be/83MkmobFCEA\n\nBezpłatna rozmowa: https://ktotyjestes.eu\n\n#benzodiazepiny #badania #seniorzy #uzależnienie #zdrowie"
+ },
+ {
+  "id": "benzo-r4-broszura-in",
+  "kiedy": "2027-01-11T15:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r4-broszura.mp4",
+  "tekst": "Kanada. Starsi ludzie, którzy od dawna brali leki uspokajające. Jedna grupa dostała pocztą zwykłą broszurę.\n\nPo pół roku przestało brać 27 osób na 100. Bez broszury: 5 na 100.\n\nWiedza zdejmuje strach. Co Ty chciałbyś wiedzieć? Napisz.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#benzodiazepiny #badania #seniorzy #uzależnienie #zdrowie"
+ },
+ {
+  "id": "benzo-r4-broszura-ti",
+  "kiedy": "2027-01-11T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/tt-07-zapozno-v3.mp4",
-  "tekst": "„I tak nic z tego nie będzie”. Ta myśl to paliwo dla nałogu. Zawsze można zacząć od nowa.\n\nZapisz, jeśli dziś tego potrzebujesz.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#motywacja #zmiana #uzależnienie #trzeźwość #nadzieja"
+  "wideo": "https://ktotyjestes.eu/rolki/benzo-r4-broszura.mp4",
+  "tekst": "Kanada. Starsi ludzie, którzy od dawna brali leki uspokajające. Jedna grupa dostała pocztą zwykłą broszurę.\n\nPo pół roku przestało brać 27 osób na 100. Bez broszury: 5 na 100.\n\nWiedza zdejmuje strach. Co Ty chciałbyś wiedzieć? Napisz.\n\nNie odstawiaj tych leków sam. Zawsze z lekarzem. Drgawki: 112.\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\n\n#benzodiazepiny #badania #seniorzy #uzależnienie #zdrowie"
  },
  {
   "id": "rolka-pierwszy-rok-3-fb",
@@ -607,49 +652,49 @@
   "usun": true
  },
  {
-  "id": "rolka-pierwszy-rok-3-fb-v2",
-  "kiedy": "2027-01-11T15:00:00+01:00",
-  "kanaly": [
-   "facebook"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3-n.mp4",
-  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\nhttps://youtu.be/HJQ9u3gkfZI\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
- },
- {
-  "id": "rolka-pierwszy-rok-3-ig-v2",
-  "kiedy": "2027-01-11T15:00:00+01:00",
-  "kanaly": [
-   "instagram"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3-n.mp4",
-  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
- },
- {
-  "id": "rolka-pierwszy-rok-3-tt-v2",
-  "kiedy": "2027-01-11T15:00:00+01:00",
+  "id": "tt-07-zapozno",
+  "kiedy": "2027-01-12T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
-  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3-n.mp4",
-  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+  "wideo": "https://ktotyjestes.eu/rolki/tt-07-zapozno-v3.mp4",
+  "tekst": "„I tak nic z tego nie będzie”. Ta myśl to paliwo dla nałogu. Zawsze można zacząć od nowa.\n\nZapisz, jeśli dziś tego potrzebujesz.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#motywacja #zmiana #uzależnienie #trzeźwość #nadzieja"
+ },
+ {
+  "id": "rolka-detoks-9-fb",
+  "kiedy": "2027-01-13T15:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/detoks-9-n.mp4",
+  "tekst": "Detoks to odtrucie organizmu. Terapia to praca nad tym, dlaczego piłeś. Jedno bez drugiego zwykle nie wystarcza. Detoks to dopiero pierwszy krok.\n\nCały odcinek „Samodzielny detoks” na YouTube:\nhttps://youtu.be/0YNHFV71H8E\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#detoks #terapiauzależnień #trzeźwość #bezalkoholu #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-detoks-9-in",
+  "kiedy": "2027-01-13T15:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/detoks-9-n.mp4",
+  "tekst": "Detoks to odtrucie organizmu. Terapia to praca nad tym, dlaczego piłeś. Jedno bez drugiego zwykle nie wystarcza. Detoks to dopiero pierwszy krok.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#detoks #terapiauzależnień #trzeźwość #bezalkoholu #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-detoks-9-ti",
+  "kiedy": "2027-01-13T15:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/detoks-9-n.mp4",
+  "tekst": "Detoks to odtrucie organizmu. Terapia to praca nad tym, dlaczego piłeś. Jedno bez drugiego zwykle nie wystarcza. Detoks to dopiero pierwszy krok.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#detoks #terapiauzależnień #trzeźwość #bezalkoholu #alkoholizm #KTOTYJESTEŚ"
  },
  {
   "id": "tt-08-nuda",
-  "kiedy": "2027-01-12T15:00:00+01:00",
+  "kiedy": "2027-01-14T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
   "wideo": "https://ktotyjestes.eu/rolki/tt-08-nuda-v3.mp4",
   "tekst": "Nuda to jeden z największych zapalników nałogu. Co robisz, gdy wieczorem nic się nie dzieje?\n\nNapisz w komentarzu, komuś się przyda.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#nuda #uzależnienie #alkohol #nałóg #trzeźwość"
- },
- {
-  "id": "tt-09-samotnosc",
-  "kiedy": "2027-01-13T15:00:00+01:00",
-  "kanaly": [
-   "tiktok"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/tt-09-samotnosc-v3.mp4",
-  "tekst": "Można siedzieć wśród ludzi i czuć się samotnym. Kto to zna, ten wie.\n\nZnasz to uczucie?\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#samotność #uzależnienie #trzeźwość #alkohol #emocje"
  },
  {
   "id": "rolka-pierwszy-rok-4-fb",
@@ -682,8 +727,80 @@
   "usun": true
  },
  {
+  "id": "rolka-detoks-10-fb",
+  "kiedy": "2027-01-15T15:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/detoks-10-n.mp4",
+  "tekst": "Pierwsze dni bez alkoholu potrafią być ciężkie: pocenie, lęk, osłabienie, bezsenność. Daj sobie czas. To mija. Naprawdę mija.\n\nCały odcinek „Samodzielny detoks” na YouTube:\nhttps://youtu.be/0YNHFV71H8E\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#odstawieniealkoholu #pierwszedni #trzeźwość #bezalkoholu #wsparcie #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-detoks-10-in",
+  "kiedy": "2027-01-15T15:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/detoks-10-n.mp4",
+  "tekst": "Pierwsze dni bez alkoholu potrafią być ciężkie: pocenie, lęk, osłabienie, bezsenność. Daj sobie czas. To mija. Naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#odstawieniealkoholu #pierwszedni #trzeźwość #bezalkoholu #wsparcie #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-detoks-10-ti",
+  "kiedy": "2027-01-15T15:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/detoks-10-n.mp4",
+  "tekst": "Pierwsze dni bez alkoholu potrafią być ciężkie: pocenie, lęk, osłabienie, bezsenność. Daj sobie czas. To mija. Naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#odstawieniealkoholu #pierwszedni #trzeźwość #bezalkoholu #wsparcie #KTOTYJESTEŚ"
+ },
+ {
+  "id": "tt-09-samotnosc",
+  "kiedy": "2027-01-16T15:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/tt-09-samotnosc-v3.mp4",
+  "tekst": "Można siedzieć wśród ludzi i czuć się samotnym. Kto to zna, ten wie.\n\nZnasz to uczucie?\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#samotność #uzależnienie #trzeźwość #alkohol #emocje"
+ },
+ {
+  "id": "rolka-pierwszy-rok-3-fb-v2",
+  "kiedy": "2027-01-17T15:00:00+01:00",
+  "kanaly": [
+   "facebook"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3-n.mp4",
+  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ?\nhttps://youtu.be/HJQ9u3gkfZI\n\nBezpłatna 15-minutowa rozmowa: https://ktotyjestes.eu\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-3-ig-v2",
+  "kiedy": "2027-01-17T15:00:00+01:00",
+  "kanaly": [
+   "instagram"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3-n.mp4",
+  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "rolka-pierwszy-rok-3-tt-v2",
+  "kiedy": "2027-01-17T15:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/pierwszy-rok-3-n.mp4",
+  "tekst": "„Bez kieliszka nie zasnę.” Może i zaśniesz szybciej, ale sen po alkoholu nie regeneruje. Co się dzieje ze snem w pierwszym roku trzeźwości?\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#sen #bezsenność #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
+ },
+ {
+  "id": "tt-10-chcesz",
+  "kiedy": "2027-01-18T15:00:00+01:00",
+  "kanaly": [
+   "tiktok"
+  ],
+  "wideo": "https://ktotyjestes.eu/rolki/tt-10-chcesz-v3.mp4",
+  "tekst": "Chodzi o to, czy chcesz wypić. To dwie różne rzeczy.\n\nTrudno Ci? To nie znaczy, że jesteś słaby.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#niepiję #uzależnienie #alkohol #trzeźwość #zdrowiepsychiczne"
+ },
+ {
   "id": "rolka-pierwszy-rok-4-fb-v2",
-  "kiedy": "2027-01-14T15:00:00+01:00",
+  "kiedy": "2027-01-19T15:00:00+01:00",
   "kanaly": [
    "facebook"
   ],
@@ -692,7 +809,7 @@
  },
  {
   "id": "rolka-pierwszy-rok-4-ig-v2",
-  "kiedy": "2027-01-14T15:00:00+01:00",
+  "kiedy": "2027-01-19T15:00:00+01:00",
   "kanaly": [
    "instagram"
   ],
@@ -701,7 +818,7 @@
  },
  {
   "id": "rolka-pierwszy-rok-4-tt-v2",
-  "kiedy": "2027-01-14T15:00:00+01:00",
+  "kiedy": "2027-01-19T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
@@ -709,17 +826,8 @@
   "tekst": "Kiedy piłem, nie wiedziałem, jak bardzo alkohol zabiera mi koncentrację i pamięć. Ta mgła w głowie naprawdę mija.\n\nCały odcinek na YouTube: KTO TY JESTEŚ? Link w bio.\n\n#koncentracja #pamięć #bezalkoholu #trzeźwość #alkoholizm #KTOTYJESTEŚ"
  },
  {
-  "id": "tt-10-chcesz",
-  "kiedy": "2027-01-15T15:00:00+01:00",
-  "kanaly": [
-   "tiktok"
-  ],
-  "wideo": "https://ktotyjestes.eu/rolki/tt-10-chcesz-v3.mp4",
-  "tekst": "Chodzi o to, czy chcesz wypić. To dwie różne rzeczy.\n\nTrudno Ci? To nie znaczy, że jesteś słaby.\n\nBezpłatna rozmowa: ktotyjestes.eu\n\n#niepiję #uzależnienie #alkohol #trzeźwość #zdrowiepsychiczne"
- },
- {
   "id": "tt-11-wstac",
-  "kiedy": "2027-01-16T15:00:00+01:00",
+  "kiedy": "2027-01-20T15:00:00+01:00",
   "kanaly": [
    "tiktok"
   ],
