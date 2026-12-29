@@ -5,3 +5,6 @@ Schodził bardzo długo, z bardzo, bardzo małej dawki. Klonazepam ma długi cza
 Dokładnego czasu nie umie podać. Odstawił wiosną, a w sesji, po ok. 3 miesiącach, „mózg pracował zupełnie inaczej”: studia psychologiczne, bardzo dużo materiału, zapamiętywanie i skupienie na zupełnie innym poziomie. Także codzienność: rzadziej musiał ustawiać przypomnienia w telefonie. Jasność umysłu wracała dłużej: ok. pół roku mózg „uczył się na nowo”. Potem wysławiał się normalnie, jak przed lekami: mniej się zawieszał, szybciej znajdował słowa.
 ## 3. Pokusa powrotu
 Kusiło: „fajnie by było czuć ten stan nadal, bez konsekwencji”. Długo wytrzymywał. Raz się złamał, przy bardzo intensywnym stresie: jedna tabletka Xanaxu (NIE podawać dawki). Opamiętał się i więcej nie sięgnął. Przełomowe: „nawroty są częścią choroby”; przy alkoholu nawrotu nie miał, a tu tak. Co zatrzymało: pamięć, ile kosztowało schodzenie, zmarnowany czas, jakie objawy mogą wrócić, znowu branie, znowu myślenie, powrót do obsesji.
+## 4. Zwykła chwila z teraz
+„Najczęściej kiedy czytam komentarze i odnajduję w nich siebie z tamtego czasu”.
+„To jest przełomowe.”
