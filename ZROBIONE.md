@@ -521,3 +521,5 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
   - 3.01: 20.01 249c5a7a-22b4-49d7-bb2e-7b5858cd051d
   - Stare wersje 2jePaJHqFA4, DKXnYkQolVY, uhzerMWczsI zdjęte z terminu 29.12 (prywatne, nic nie skasowane).
 - 29.12 22:10: BENZO 2 – trzy pomysły dla Marka: plany/benzo-2-pomysly.md (polecany: „Kiedy to minie? Życie po…”). Czeka na wybór. youtube-komentarze.yml ma tryb=wszystkie i filmy=ID (sam odczyt do logu).
+- 29.12 22:25: BENZO 2 „Kiedy to minie? Życie po Xanaxie” – wybrany przez Marka. Tekst do czytania: plany/benzo-2-tekst.txt (ok. 2000 słów, ok. 14 min) + PDF 24 pt w czacie; linie z „#” to 4 miejsca na jego własną historię. Źródła liczb: Ashton (benzo.org.uk/pws04.htm), Rickels 1991 i 1999, Morin 2004, Vicens 2016 (DOI: 10.1176/ajp.148.6.757, 10.1097/00004714-199904000-00003, 10.1176/appi.ajp.161.2.332, 10.3399/bjgp16X683485) – dać w opisie filmu.
+- Odpowiedź na komentarz z lutego (wątek UgxLlez_vkilgRWEdot4AaABAg): plany/odpowiedz-diazepam.txt, CZEKA na „tak” Marka, potem odpowiedzi.json + youtube-komentarze.yml tryb=odpowiedz.
