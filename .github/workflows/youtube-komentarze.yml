@@ -5,6 +5,9 @@ on:
       tryb:
         description: "pobierz albo odpowiedz"
         default: "pobierz"
+      filmy:
+        description: "ID filmów po przecinku (puste = domyślne)"
+        default: ""
 concurrency: youtube-api
 permissions:
   contents: write
@@ -19,6 +22,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FILMY: ${{ github.event.inputs.filmy || 'xZNmkZQ0JbM,J4l-YFJLg5Y,dN1UvUwC-Po,9crGaUYsWm4,0YNHFV71H8E' }}
           TRYB: ${{ github.event.inputs.tryb }}
         run: python3 narzedzia/youtube_komentarze.py
       - name: Zapisz

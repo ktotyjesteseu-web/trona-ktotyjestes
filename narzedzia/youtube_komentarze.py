@@ -51,5 +51,18 @@ def odpowiedz(tok):
     finally:
         json.dump(wysl, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+def wszystkie(tok):
+    """wszystkie watki (bez autorow) do logu – do analizy pytan widzow"""
+    for v in FILMY:
+        print("### FILM", v); page = ""
+        while True:
+            d = req(f"{API}commentThreads?part=snippet&videoId={v}&maxResults=100&textFormat=plainText" + (f"&pageToken={page}" if page else ""), token=tok)
+            for t in d.get("items", []):
+                c = t["snippet"]["topLevelComment"]["snippet"]
+                print("KOM", c.get("publishedAt", "")[:10], "lajki", c.get("likeCount", 0), "odp", t["snippet"].get("totalReplyCount", 0), "MAREK" if c.get("authorChannelId", {}).get("value") == KANAL else "", "|", c.get("textDisplay", "").replace("\n", " "))
+            page = d.get("nextPageToken")
+            if not page: break
+
 tok = access_token()
+if TRYB == "wszystkie": wszystkie(tok); sys.exit()
 pobierz(tok) if TRYB == "pobierz" else odpowiedz(tok)
