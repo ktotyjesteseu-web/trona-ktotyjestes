@@ -500,3 +500,10 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - 29.12 19:30: Marek ZATWIERDZIŁ film benzo 1, miniaturę, tytuł A i termin 4.01.2027 18:00. Film w pełnej jakości i miniatura są już w vidIQ, szkic 5ecb8086-a56b-4fac-9039-e74da79988fb. Dziś limit vidIQ zużyty – publikacja do harmonogramu 30.12 po 9:00.
 - NOWA KOLEJKA YOUTUBE (zastępuje podział na partie wyżej, ID szkiców bez zmian, wszystkie Shorty 15:00): 30.12: FILM benzo, 4.01, 5.01 | 31.12: 6.01, 7.01, 8.01 | 1.01: 9.01, 10.01, 11.01 | 2.01: 12.01, 13.01, 14.01 | 3.01: 15.01, 16.01.
 - Po publikacji 4.01 18:07: test A/B 3 tytułów, przypięty komentarz.
+## 29.12.2026, 19:24 – ODCINEK BENZO 1 OPUBLIKOWANY (polecenie Marka: „Teraz ma wyjść”, „niech leci w świat jako publiczny”)
+- https://youtu.be/83MkmobFCEA – publiczny, HD, 402 zn. tagów, miniatura „MIAŁY BYĆ 4 TYGODNIE”, opis z rozdziałami, playlisty „KTO TY JESTEŚ?” i „Benzodiazepiny – jak bezpiecznie odstawić”, ekran końcowy 12:54–13:06 (J4l-YFJLg5Y + subskrypcja), zarabianie włączone (ocena: treści edukacyjne o narkotykach + wzmianka zapobiegawcza), komentarz z zaproszeniem przypięty.
+- TEST A/B tytułów trwa od 29.12 19:28: A „Odstawiasz benzodiazepiny i myślisz, że wariujesz? To ma nazwę”, B „Xanax miał być na 4 tygodnie. Bierzesz już 4 lata?”, C „Odstawienie benzodiazepin: Twój lęk czy objawy? 3 tropy”. Do ok. 12.01 nie zmieniać tytułu ani opisu przez API.
+- Posty 19:27: Facebook (link), Instagram, TikTok (grafika www/grafiki/post-xanax.jpg). Wyjątek od 1 publikacji dziennie na polecenie Marka.
+- NIEAKTUALNE przypomnienia: 30.12 9:03 („Odcinek Xanax na YouTube” – NIE wgrywać drugi raz!) i 4.01 18:07 (test A/B już działa). Szkic vidIQ 5ecb8086-… NIE publikować.
+- KOLEJKA YOUTUBE wraca do pierwotnych partii: 30.12: 4, 5, 6.01 | 31.12: 7, 8, 9.01 | 1.01: 10, 11, 12.01 | 2.01: 13, 14, 15.01 | 3.01: 16.01. Wszystkie 15:00.
+- NOWE NARZĘDZIA: youtube-wgraj.yml (wgrywa duży film prosto przez API, bez limitu vidIQ; film z API da się ustawić jako publiczny), youtube-status.yml (stan, playlisty, publikacja), youtube-komentarz.yml.
