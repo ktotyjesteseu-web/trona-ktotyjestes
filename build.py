@@ -1110,6 +1110,10 @@ EB_FAQ = ([("Jak działa przedsprzedaż?",
      "Nie zaczynaj rozmowy, gdy bliska osoba jest pijana albo na kacu, i nie zaczynaj od oskarżeń. W przewodniku znajdziesz pięć zasad dobrej rozmowy i gotowe zdania na najczęstsze odpowiedzi: „Nie przesadzaj”, „Piję przez ciebie”, „To ostatni raz”. Jeśli rozmowa nie wychodzi, są też kroki, które działają bez zgody osoby pijącej."),
     ("Czy przewodnik jest też dla mnie, jeśli pije syn, córka, ojciec albo partnerka?",
      "Tak. Piszę do każdej bliskiej osoby: żony, męża, matki, ojca, dorosłego dziecka i rodzeństwa. Mechanizmy są te same, niezależnie od tego, kto pije."),
+    ("Dorosły syn pije i mieszka ze mną. Co mogę zrobić?",
+     "Nie masz obowiązku płacić za jego picie ani tłumaczyć go przed innymi. Zacznij od jednej granicy, której dasz radę dotrzymać, na przykład: nie daję gotówki. Możesz pomagać inaczej: kupić jedzenie albo opłacić konkretny rachunek. W przewodniku są gotowe zdania na taką rozmowę i kroki, które możesz zrobić bez jego zgody."),
+    ("Dorosły syn po alkoholu jest agresywny. Co robić?",
+     "Najpierw Twoje bezpieczeństwo. Gdy boisz się o siebie, wyjdź i dzwoń pod 112. Niebieska Linia dla osób doznających przemocy domowej: 800 120 002, bezpłatnie. Przemoc ze strony dorosłego dziecka to też przemoc i możesz ją zgłosić. W przewodniku jest rozdział o planie bezpieczeństwa."),
     ("Skąd mam wiedzieć, czy to już uzależnienie?",
      "W rozdziale 3 jest prosta lista sygnałów, po których rozpoznasz, czy picie bliskiej osoby to już uzależnienie. Lista nie zastępuje diagnozy, ale pomaga przestać zgadywać i zdecydować, co dalej."),
     ("Czy przewodnik zastąpi pomoc specjalisty?",
@@ -1149,6 +1153,20 @@ eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla ro
 <li>Coraz częściej myślisz: „to przeze mnie”.</li>
 </ul>
 <p>Jeśli choć jedno zdanie brzmi znajomo, ten przewodnik jest dla Ciebie. To nie Twoja wina. Po prostu nikt Ci nie powiedział, jak się poruszać w tej sytuacji.</p>
+</div></section>
+
+<section id="dorosly-syn"><div class="wrap narrow">
+<h2>Gdy pije dorosły syn albo dorosła córka</h2>
+<p>Może trafiasz tu, bo w wyszukiwarkę wpisujesz: „toksyczny dorosły syn” albo „dorosły syn pije i mieszka z rodzicami”. Kochasz go, a jednocześnie masz dość. Pożycza pieniądze i nie oddaje. Obiecuje i nie dotrzymuje. Gdy odmawiasz, robi awanturę, a Tobie zostaje poczucie winy.</p>
+<p>Jeśli za tym zachowaniem stoi alkohol, w przewodniku znajdziesz:</p>
+<ul style="font-size:1.1rem;line-height:1.7">
+<li>historię Krystyny, do której po rozwodzie wrócił dorosły syn i która swoją dobrocią płaciła za jego picie,</li>
+<li>co zrobić, gdy syn alkoholik prosi o pieniądze, i jak pomagać inaczej niż gotówką,</li>
+<li>gotowe zdania na rozmowę z bliską osobą, która pije i nie chce się leczyć,</li>
+<li>jak postawić granice w domu i ich dotrzymać,</li>
+<li>co robić, gdy dorosły syn robi się po alkoholu agresywny.</li>
+</ul>
+<p>Możesz kochać swoje dziecko i nie zgadzać się na to, co robi.</p>
 </div></section>
 
 <section><div class="wrap narrow">
@@ -1216,7 +1234,7 @@ eb_body = f"""<section class="hero"><div class="wrap">{crumbs("Przewodnik dla ro
 </div></section>
 {CTA}"""
 page("/pije-i-nie-chce-sie-leczyc/", "Pije i nie chce się leczyć – co może zrobić rodzina | przewodnik",
-     "Mąż, żona, syn albo rodzic pije i nie chce się leczyć? Przewodnik krok po kroku: jak rozmawiać, stawiać granice, złożyć wniosek do komisji i chronić siebie.",
+     "Mąż, żona, dorosły syn albo córka pije i nie chce się leczyć? Przewodnik krok po kroku: jak rozmawiać, stawiać granice, nie płacić za picie i chronić siebie.",
      eb_body, [breadcrumb_schema("/pije-i-nie-chce-sie-leczyc/", "Przewodnik dla rodziny"), faq_schema(EB_FAQ),
      {"@context": "https://schema.org", "@type": "Book", "name": "Pije i nie chce się leczyć. Co może zrobić rodzina",
       "author": {"@type": "Person", "name": "Marek Środziński", "url": DOMAIN + "/o-mnie/"}, "inLanguage": "pl", "bookFormat": "https://schema.org/EBook",
