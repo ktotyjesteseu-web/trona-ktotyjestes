@@ -67,6 +67,6 @@ class Svet:
         S=k_[...,None]*KK_*s.k[0]+f_[...,None]*KF*s.k[1]+s.k[2]
         S=cv2.GaussianBlur(S,(0,0),1.6)
         # wygaszenie przepalen na skorze (czolo, nos)
-        Y=cv2.GaussianBlur(cv2.resize(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY),(W_,H_),interpolation=cv2.INTER_AREA),(0,0),3).astype(np.float32); sp=np.clip(165/np.maximum(Y,1),.55,1)**.45; hi=np.clip((Y-150)/80,0,1)*we; hi=hi[...,None]*np.array((-.22,-.085,.03),np.float32)
+        Y=cv2.GaussianBlur(cv2.resize(cv2.cvtColor(f,cv2.COLOR_BGR2GRAY),(W_,H_),interpolation=cv2.INTER_AREA),(0,0),3).astype(np.float32); sp=np.clip(165/np.maximum(Y,1),.55,1)**.22; hi=np.clip((Y-150)/80,0,1)*we; hi=hi[...,None]*np.array((-.15,-.115,.015),np.float32)
         s.N=N; return S*(1-(1-sp)*we)[...,None]*(1+hi)*.91
 if __name__=='__main__': pass
