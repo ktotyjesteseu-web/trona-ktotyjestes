@@ -3,7 +3,7 @@
   "PLSRy8acl-vIA": {
    "tytul": "Benzodiazepiny – jak bezpiecznie odstawić",
    "stan": "public",
-   "ile": 5,
+   "ile": 6,
    "el": [
     [
      "UExTUnk4YWNsLXZJQS41NkI0NEY2RDEwNTU3Q0M2",
@@ -24,6 +24,10 @@
     [
      "UExTUnk4YWNsLXZJQS4wOTA3OTZBNzVEMTUzOTMy",
      "83MkmobFCEA"
+    ],
+    [
+     "UExTUnk4YWNsLXZJQS4xMkVGQjNCMUM1N0RFNEUx",
+     "luA4wWa2dL0"
     ]
    ]
   },
@@ -280,8 +284,12 @@
   "PLP8G-KWnPecH2LDv4hqF7zg_oz69ywW3O": {
    "tytul": "KTO TY JESTEŚ?",
    "stan": "public",
-   "ile": 69,
+   "ile": 70,
    "el": [
+    [
+     "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy42RTNCOEMxREI3Q0VDMjU2",
+     "luA4wWa2dL0"
+    ],
     [
      "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy40MDNEMzA0QTBFRThFMzBE",
      "83MkmobFCEA"
@@ -730,7 +738,7 @@
   "PLP8G-KWnPecFj2vAfBMrZSaxvnubrev_N": {
    "tytul": "Shorts",
    "stan": "public",
-   "ile": 119,
+   "ile": 122,
    "el": [
     [
      "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi41NkI0NEY2RDEwNTU3Q0M2",
@@ -1207,6 +1215,18 @@
     [
      "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi41NUMwNTVERDNBRDc4REM0",
      "yZ841l5xpDI"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi5BRUVCN0E0MzEwQzAwNjMy",
+     "da7xQPkTgbg"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi5EODkyNDMzRkJBNkQ2NkMz",
+     "Zw2hi1F99w8"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi41MzJFNEYxODEyNzA0QUUx",
+     "dNFsoq0pg-Y"
     ]
    ]
   },
@@ -1338,9 +1358,10 @@
   }
  },
  "dodac": [
-  "da7xQPkTgbg",
-  "Zw2hi1F99w8",
-  "dNFsoq0pg-Y"
+  "HT1v6NCZ0NA",
+  "aEb6kAmq6Ug",
+  "ejwI7d4LZbY",
+  "LoHCcMykGEE"
  ],
  "zdjac": []
 }
