@@ -572,3 +572,9 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - Wizytówka Google: wpis o artykule HALT opublikowany z przyciskiem do artykułu.
 - FB: rolka wózek wyszła 30.12 15:02. Post HALT stoi w Bufferze na 31.12 8:00.
 - 4 rolki z filmu gotowe, pokazane Markowi, CZEKAJĄ NA ZGODĘ (propozycja 6–9.01, 15:00).
+
+## 30.12.2026 17:45 – 4 ROLKI Z „KIEDY TO MINIE?” ZATWIERDZONE I USTAWIONE (15:00, wszystkie kanały)
+- 6.01 „złamałem się” YT aEb6kAmq6Ug; 7.01 „piąty dzień” HT1v6NCZ0NA; 8.01 „pamięć” LoHCcMykGEE; 9.01 „sen” ejwI7d4LZbY. YouTube zaplanowane i w playliście Shorts. Teksty: plany/benzo2-rolki.json. Pliki: www/rolki/benzo2-r*.mp4.
+- Buffer: 6.01 TikTok, 7.01 FB+IG, 8.01 TikTok, 9.01 FB+IG+TikTok ustawione (podmienione wpisy). Czekają na wolne miejsce (dojdą same): 6.01 FB+IG, 7.01 TikTok, 8.01 FB+IG. SPRAWDZIĆ 3.01 i 5.01 rano.
+- PRZESUNIĘTE 15:00: „Czego życzę Ci” FB/IG/YT na 10.01; tt-04 na 21.01; tt-05 na 22.01; detoks-8 na 23.01; tt-06 na 24.01.
+- PARTIA YOUTUBE 31.12: szkic tt-06 (aed25b5d) ustawić na 24.01, NIE 10.01. Reszta partii bez zmian. Kolejka Buffera sięga teraz 24.01, harmonogram buffer.yml usunąć po 12.01, dopiero gdy wszystko jest w Bufferze.
