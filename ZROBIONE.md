@@ -546,3 +546,6 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 ## 30.12.2026 – nowy scenariusz „Kiedy to minie?”
 - Wersja 3 po analizie wykresów i źródeł: plany/benzo-2-tekst.txt (~11 min, czeka na nagranie). Wizualizacje: plany/benzo-2-wizualizacje.md. Stałe zasady: plany/zasady-scenariusza.md. NIE pisać od nowa.
 - Wykres utrzymania filmu 83MkmobFCEA nie był gotowy; sprawdzić ok. 31.12–1.01.
+
+## 30.12.2026 rano – artykuł HALT opublikowany
+- https://ktotyjestes.eu/metoda-halt/ (był zatwierdzony 27.12). Post FB 31.12 8:00 w posty_social.json (id 2026-12-31-artykul-halt); na FB było 10/10, wejdzie po publikacji rolki 30.12 o 15:00 (uruchomić buffer.yml ok. 15:20 i sprawdzić).
