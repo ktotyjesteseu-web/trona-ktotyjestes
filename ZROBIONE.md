@@ -556,3 +556,10 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
   - W Bufferze brakuje miejsca, dojdą same (buffer.yml, wg dat): FB HALT, potknięcie, szyba, broszura; IG potknięcie, broszura; TikTok morze, szyba, broszura. SPRAWDZAĆ 31.12, 1.01, 2.01 i 3.01 rano.
   - TikTok: rolka o przewodniku JUŻ OPUBLIKOWANA i przypięta (Marek, 30.12). NIE dodawać ponownie. 7.01 idzie tylko na FB, IG i YouTube.
 - 30.12 9:52 MAREK: nowych rolek z benzo 1 NIE wycinać, bo 5.01 (wtorek 18:00) będzie nowy film „Kiedy to minie?”. 5.01 15:00 rolka o przewodniku (FB, IG, YT VVfX8FEwLKM); „Czego życzę Ci” na 7.01 (FB, IG, YT XoG05-0ZQXQ), na TikToku zostaje 5.01. Po nagraniu: 6.01 pierwsza rolka z nowego filmu, tt-04 (6.01, YT Zw2hi1F99w8 i TikTok) wtedy przesunąć.
+
+## 30.12.2026 – ODCINEK „KIEDY TO MINIE?” (benzo 2) ZMONTOWANY, czeka na „tak” Marka
+- Nagranie z 30.12 (VHS\Benzzo film kolejny odcinek.mp4; części w czesci-benzo2). Film 11:24, /home/claude/benzo2/pelny.mp4 (pełna jakość 349 MB), lżejszy „Kiedy to minie - gotowy film.mp4”.
+- NOWY WYGLĄD (stały styl odcinków): Marek odcięty od tła (RVM), ciemne studio ze złotym światłem, hasła ZA Markiem, panele, 14 animowanych scen, plansza tytułowa 3,6 s, plansza końcowa z miejscami na 2 filmy + subskrypcję. Skrypty: narzedzia/odcinek2.
+- Miniatura plany/benzo-2-miniatura.jpg, opis plany/benzo-2-opis.txt, tagi plany/benzo-2-tagi.txt (397 zn.).
+- Tytuły do testu A/B: A „Kiedy to minie? Ile naprawdę trwa odstawianie benzodiazepin”; B „Odstawiłem benzodiazepiny. Po ilu miesiącach wróciła mi głowa?”; C „Objawy po odstawieniu benzodiazepin. Kiedy to się skończy?”
+- PO „TAK”: wgrać na 5.01 18:00; ekran końcowy w Studio: J4l-YFJLg5Y od 11:08 (duże okno prawy górny róg: x 55–94%, y 14–52%), 83MkmobFCEA od 11:13 (prawy dolny 55–81%, 61–87%), subskrypcja od 11:13 (koło 83–93%, 63–83%). Playlisty jak poprzedni. Potem rolki, pierwsza 6.01 15:00 (tt-04 przesunąć).
