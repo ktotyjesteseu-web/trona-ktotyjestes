@@ -26,5 +26,17 @@ if g:
         n={k:s[k] for k in ("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia") if k in s}
         n.update(privacyStatus="private",publishAt=b.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         y.req(API+"videos?part=status",json.dumps({"id":v["id"],"status":n}).encode(),t,"PUT"); print("ZMIANA GODZINY",v["id"],b)
+pr=dict(x.split("=") for x in os.environ.get("PRZESTAW","").replace(" ","").split(",") if "=" in x)   # id=2026-12-30T15:00 (czas polski)
+if pr:
+    import datetime, zoneinfo
+    Z=zoneinfo.ZoneInfo("Europe/Warsaw")
+    for v in czytaj():
+        s=v["status"]
+        if v["id"] not in pr: continue
+        b=datetime.datetime.fromisoformat(pr[v["id"]]).replace(tzinfo=Z)
+        if s["privacyStatus"]!="private" or not s.get("publishAt") or b<datetime.datetime.now(Z)+datetime.timedelta(minutes=15): print("POMIJAM",v["id"]); continue
+        n={k:s[k] for k in ("license","embeddable","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia") if k in s}
+        n.update(privacyStatus="private",publishAt=b.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        y.req(API+"videos?part=status",json.dumps({"id":v["id"],"status":n}).encode(),t,"PUT"); print("PRZESTAWIONY",v["id"],b)
 for v in sorted(czytaj(),key=lambda v:v["status"].get("publishAt") or ""):
     if v["status"].get("publishAt"): print("PLAN",v["status"]["publishAt"],v["id"],v["contentDetails"]["duration"],len(",".join(v["snippet"].get("tags",[]))),"zn. tagów |",v["snippet"]["title"])
