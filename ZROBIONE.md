@@ -550,3 +550,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 ## 30.12.2026 rano – artykuł HALT opublikowany
 - https://ktotyjestes.eu/metoda-halt/ (był zatwierdzony 27.12). Post FB 31.12 8:00 w posty_social.json (id 2026-12-31-artykul-halt); na FB było 10/10, wejdzie po publikacji rolki 30.12 o 15:00 (uruchomić buffer.yml ok. 15:20 i sprawdzić).
 - Wdrożenie sprawdzone (200, w mapie strony, IndexNow w workflow). ZOSTAŁO: wpis w wizytówce Google (laptop był wyłączony 30.12 rano). Pakietu 4 postów nie robić: kolejka pełna do 20.01.
+- 30.12 9:10: YOUTUBE PARTIA 30.12 ZROBIONA (3/3, limit vidIQ do 31.12 9:00): 4.01 da7xQPkTgbg, 6.01 Zw2hi1F99w8, 8.01 dNFsoq0pg-Y, wszystkie 15:00, sprawdzone w YouTube. Przypomnienie 9:03 o filmie Xanax nieaktualne (film wyszedł 29.12) – pominięte. Późniejsze przypomnienia o Shortach z 30.12 pominąć. NASTĘPNA partia: 31.12 (10, 12, 13.01).
