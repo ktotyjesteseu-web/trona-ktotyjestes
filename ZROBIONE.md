@@ -564,3 +564,11 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - Tytuły do testu A/B: A „Kiedy to minie? Ile naprawdę trwa odstawianie benzodiazepin”; B „Odstawiłem benzodiazepiny. Po ilu miesiącach wróciła mi głowa?”; C „Objawy po odstawieniu benzodiazepin. Kiedy to się skończy?”
 - PO „TAK”: wgrać na 5.01 18:00; ekran końcowy w Studio: J4l-YFJLg5Y od 11:08 (duże okno prawy górny róg: x 55–94%, y 14–52%), 83MkmobFCEA od 11:13 (prawy dolny 55–81%, 61–87%), subskrypcja od 11:13 (koło 83–93%, 63–83%). Playlisty jak poprzedni. Potem rolki, pierwsza 6.01 15:00 (tt-04 przesunąć).
 - 30.12 15:00: „KIEDY TO MINIE?” ZATWIERDZONY („Wspaniały. Zaplanuj go na wtorek”) I ZAPLANOWANY: https://youtu.be/luA4wWa2dL0, 5.01 18:00, bez premiery (Marek zostawił decyzję mnie). NIE wgrywać ponownie. ZOSTAŁO w Studio (laptop): ekran końcowy, karty, test A/B 3 tytułów, zarabianie, sprawdzić „dla dzieci: nie”. Karty (późno, żeby nie odciągać): ok. 6:46 „nie rzucaj z dnia na dzień” -> Tapering dN1UvUwC-Po; ok. 8:20 lęk -> 83MkmobFCEA. Po publikacji: przypięty komentarz z pytaniem „Co pierwsze do Ciebie wróciło?”, link do nowego filmu w opisie 83MkmobFCEA.
+
+## 30.12.2026 15:35 – Studio dla „Kiedy to minie?” (luA4wWa2dL0) KOMPLET, nie robić ponownie
+- Ekran końcowy: J4l-YFJLg5Y od 11:08, 83MkmobFCEA i subskrypcja od 11:13. Karty: 6:50 Tapering („Jak odstawiać powoli”), 8:49 83MkmobFCEA („Skąd ten lęk?”).
+- Test A/B 3 tytułów zapisany. Studio pokazuje „Nieodpowiedni”, bo film nie jest publiczny. SPRAWDZIĆ 5.01 po 18:00, czy test ruszył (jeśli nie – uruchomić w Studio).
+- Zarabianie włączone (było wyłączone), reklamy w trakcie włączone, ocena: można wyświetlać reklamy.
+- Wizytówka Google: wpis o artykule HALT opublikowany z przyciskiem do artykułu.
+- FB: rolka wózek wyszła 30.12 15:02. Post HALT stoi w Bufferze na 31.12 8:00.
+- 4 rolki z filmu gotowe, pokazane Markowi, CZEKAJĄ NA ZGODĘ (propozycja 6–9.01, 15:00).
