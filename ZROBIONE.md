@@ -542,3 +542,7 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - Pomysł z danych: „toksyczny dorosły syn” – /odcinki/syndrom-doroslego-dziecka…/ poz. 3,2, 5 wyświetleń, 0 kliknięć → lepszy tytuł i opis strony (czeka na zgodę).
 - 30.12 1:25: „Toksyczny dorosły syn” i DDA/syndrom dorosłego dziecka to RÓŻNE rzeczy (poprawka Marka) – tytułu tamtej strony nie zmieniać. Marek nagra ODCINEK o toksycznym dorosłym synu (dopisać do planu, dobry w parze z przewodnikiem).
 - Strona przewodnika (NIE sam PDF): nowa sekcja „Gdy pije dorosły syn albo dorosła córka” (#dorosly-syn), 2 nowe pytania w FAQ, nowy opis meta. Frazy: toksyczny dorosły syn, dorosły syn pije i mieszka z rodzicami, syn alkoholik, dorosły syn agresywny po alkoholu.
+
+## 30.12.2026 – nowy scenariusz „Kiedy to minie?”
+- Wersja 3 po analizie wykresów i źródeł: plany/benzo-2-tekst.txt (~11 min, czeka na nagranie). Wizualizacje: plany/benzo-2-wizualizacje.md. Stałe zasady: plany/zasady-scenariusza.md. NIE pisać od nowa.
+- Wykres utrzymania filmu 83MkmobFCEA nie był gotowy; sprawdzić ok. 31.12–1.01.
