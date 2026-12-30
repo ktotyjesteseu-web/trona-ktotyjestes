@@ -578,3 +578,7 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - Buffer: 6.01 TikTok, 7.01 FB+IG, 8.01 TikTok, 9.01 FB+IG+TikTok ustawione (podmienione wpisy). Czekają na wolne miejsce (dojdą same): 6.01 FB+IG, 7.01 TikTok, 8.01 FB+IG. SPRAWDZIĆ 3.01 i 5.01 rano.
 - PRZESUNIĘTE 15:00: „Czego życzę Ci” FB/IG/YT na 10.01; tt-04 na 21.01; tt-05 na 22.01; detoks-8 na 23.01; tt-06 na 24.01.
 - PARTIA YOUTUBE 31.12: szkic tt-06 (aed25b5d) ustawić na 24.01, NIE 10.01. Reszta partii bez zmian. Kolejka Buffera sięga teraz 24.01, harmonogram buffer.yml usunąć po 12.01, dopiero gdy wszystko jest w Bufferze.
+
+## 31.12.2026 1:00 – „Kiedy to minie?”: POPRAWKA ŚWIATŁA (uwaga Marka: „jestem mocno prześwietlony”)
+- Nowe światło studyjne: narzedzia/odcinek2/svet.py (siatka twarzy) + kam.py, film.py. Próbka 40 s wysłana, CZEKA NA „TAK”. Dopiero potem pełny render (2 części, ok. 30 min) i 4 rolki (też prześwietlone).
+- Film na YouTube (luA4wWa2dL0) i rolki (aEb6kAmq6Ug, HT1v6NCZ0NA, LoHCcMykGEE, ejwI7d4LZbY) mają STARE światło. Pliku na YouTube nie da się podmienić: nowe wgranie = nowy link, zdjąć stare z terminu, poprawić linki (Buffer, posty_social.json, plany/benzo2-rolki.json), ustawić od nowa planszę, karty, test A/B i reklamy w Studio (laptop).

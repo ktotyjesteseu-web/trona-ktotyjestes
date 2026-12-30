@@ -1,7 +1,7 @@
 """python3 film.py glowy | klatki out.jpg t.. | czesc k a b"""
 import subprocess,time,sys,os
 from plan import *
-import sc2; from sc2 import *; import kam as KK
+import sc2; from sc2 import *; import kam as KK; from svet import Svet; SV=Svet()
 cv2.setNumThreads(1); N=int(round(DUR*F)); MS=372
 SY='../sylwester/'
 class Zr:
@@ -76,9 +76,9 @@ def dymek(u,d,WS,sub):
 # ---------------- plansza tytulowa
 MF=None
 def wyc(t,z,X,Y,W_=W):
-    Q=Wej(t); f,a=Q.get(t); f=f.copy(); a=a.copy(); Q.v.p.kill(); cx,cy=GS[round(t*F)]
+    Q=Wej(t); f,a=Q.get(t); f=f.copy(); a=a.copy(); Q.v.p.kill(); mk0=a.copy(); cx,cy=GS[round(t*F)]
     M=np.float32([[z,0,X-cx*z],[0,z,Y-cy*z]]); im=cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_CUBIC); M2=np.float32([[2*z,0,X-cx*z],[0,2*z,Y-cy*z]]); a=cv2.warpAffine(a,M2,(W,H),flags=cv2.INTER_CUBIC); a=cv2.GaussianBlur(a,(0,0),1.5); a=np.clip((a.astype(np.float32)-60)*1.32,0,255).astype(np.uint8)
-    im=cv2.LUT(im,KK.LF); im=cv2.addWeighted(im,1.35,cv2.GaussianBlur(im,(0,0),2.2),-.35,0); return im,a
+    im=cv2.LUT(im,KK.LF); _s=Svet()(f,mk0); im=cv2.multiply(im,cv2.warpAffine(_s,np.float32([[4*z,0,X-cx*z],[0,4*z,Y-cy*z]]),(W,H),borderMode=cv2.BORDER_REPLICATE),dtype=cv2.CV_8U); im=cv2.addWeighted(im,1.35,cv2.GaussianBlur(im,(0,0),2.2),-.35,0); return im,a
 TK=598.0
 def logo(im,cx,cy,r,al=1.):
     k=r*2/LOGO.shape[1]*1.2; l=cv2.resize(LOGO,None,fx=k,fy=k,interpolation=cv2.INTER_AREA); h,w_=l.shape[:2]; mm=np.zeros((h,w_),np.uint8); cv2.circle(mm,(w_//2,h//2),r,int(255*al),-1,cv2.LINE_AA); y0,x0=cy-h//2,cx-w_//2; m3=cv2.merge([mm]*3); roi=im[y0:y0+h,x0:x0+w_]; im[y0:y0+h,x0:x0+w_]=cv2.add(cv2.multiply(l,m3,scale=1/255),cv2.multiply(roi,255-m3,scale=1/255)); return im
@@ -146,7 +146,7 @@ def klatka(i,Z):
     else: g='C'
     D=(lambda im:poswiata(im,dep,28,.30)) if dep else None
     # GS srednio 70% sledzenia
-    im=KK.komp(f,mk,s0,cx,cy,px,py,glow=g,ciem=ciem,dep=D,mood=mood)
+    im=KK.komp(f,mk,s0,cx,cy,px,py,glow=g,ciem=ciem,dep=D,mood=mood,sw=SV(f,mk))
     for x in S:
         if x[1]<=t<x[2]:
             if x[0]=='b': im=pasek(im,t-x[1],x[2]-x[1],x[3],x[4])
