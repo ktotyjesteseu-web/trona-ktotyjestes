@@ -549,3 +549,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 
 ## 30.12.2026 rano – artykuł HALT opublikowany
 - https://ktotyjestes.eu/metoda-halt/ (był zatwierdzony 27.12). Post FB 31.12 8:00 w posty_social.json (id 2026-12-31-artykul-halt); na FB było 10/10, wejdzie po publikacji rolki 30.12 o 15:00 (uruchomić buffer.yml ok. 15:20 i sprawdzić).
+- Wdrożenie sprawdzone (200, w mapie strony, IndexNow w workflow). ZOSTAŁO: wpis w wizytówce Google (laptop był wyłączony 30.12 rano). Pakietu 4 postów nie robić: kolejka pełna do 20.01.
