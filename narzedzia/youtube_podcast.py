@@ -36,4 +36,7 @@ if os.environ.get("USTAW")=="1":
     q=urllib.request.Request("https://youtube.googleapis.com/upload/youtube/v3/playlistImages?part=snippet&uploadType=multipart",data=b,method="PUT" if ist else "POST",headers={"Authorization":"Bearer "+t,"Content-Type":"multipart/related; boundary=ktj"})
     try: print("OKLADKA",urllib.request.urlopen(q).read().decode())
     except urllib.error.HTTPError as e: print("BLAD OKLADKI",e.code,e.read().decode()[:600]); 
+    for v in C.get("usun_z_playlisty",[]):
+        for x in y.req(API+f"playlistItems?part=id&playlistId={pid}&videoId={v}",token=t)["items"]:
+            urllib.request.urlopen(urllib.request.Request(API+"playlistItems?id="+x["id"],method="DELETE",headers={"Authorization":"Bearer "+t})); print("Z PLAYLISTY ZDJETY (film zostaje)",v)
     print("--- PO ---"); pokaz()
