@@ -3,7 +3,7 @@
   "PLSRy8acl-vIA": {
    "tytul": "Benzodiazepiny – jak bezpiecznie odstawić",
    "stan": "public",
-   "ile": 6,
+   "ile": 7,
    "el": [
     [
      "UExTUnk4YWNsLXZJQS41NkI0NEY2RDEwNTU3Q0M2",
@@ -28,6 +28,10 @@
     [
      "UExTUnk4YWNsLXZJQS4xMkVGQjNCMUM1N0RFNEUx",
      "luA4wWa2dL0"
+    ],
+    [
+     "UExTUnk4YWNsLXZJQS41MzJCQjBCNDIyRkJDN0VD",
+     "227DCEe4q6I"
     ]
    ]
   },
@@ -284,8 +288,12 @@
   "PLP8G-KWnPecH2LDv4hqF7zg_oz69ywW3O": {
    "tytul": "KTO TY JESTEŚ?",
    "stan": "public",
-   "ile": 70,
+   "ile": 71,
    "el": [
+    [
+     "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy43QzNCNkZENzIyMDY2MjZB",
+     "227DCEe4q6I"
+    ],
     [
      "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy42RTNCOEMxREI3Q0VDMjU2",
      "luA4wWa2dL0"
@@ -1373,6 +1381,11 @@
    ]
   }
  },
- "dodac": [],
+ "dodac": [
+  "yUYDREzPNDg",
+  "qc4tswhHuGY",
+  "6mtaJnKYFps",
+  "k3moGxdmsxU"
+ ],
  "zdjac": []
 }
