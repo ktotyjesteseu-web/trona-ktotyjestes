@@ -155,6 +155,7 @@ for i,(t,w,a) in enumerate(SL):
     if w[-1] in '.,?!:' or len(g)==4 or nx>18 or (i+1<len(SL) and SL[i+1][0]-t>.9):
         ws=[(x.strip('.,:„”').upper(),y) for x,y in g]; hi=max(ws,key=lambda z:(z[0].lower() not in KROT,len(z[0])))[0]; CAP.append((g[0][1]-.04,ws,hi)); g=[]
 CAP=[(max(a,0),b,c) for a,b,c in CAP]
+from svet import Svet; SV=Svet()
 def marek(t,i,k,t0,t1):
     ii=min(i,T.n-1); seg_=max(j for j,x in enumerate(MP) if x[2]<=t+1e-6); z=(1.72 if seg_%4<2 else 1.98)+.05*(t%8)/8; mood=(ss(t,.0,.5) if NM=='y1' else 0)*(1-ss(t,m(431.6),m(431.9)) if NM=='y1' else 1); dep=None; cm=.25
     H_=(t<2.6)
@@ -170,7 +171,7 @@ def marek(t,i,k,t0,t1):
     if akt:
         cm=.6
         def dep(im): f=Fr(im); f.add(dr,28,.35); return f.im
-    cx,cy=HD[ii]; return KV['komp'](T.get(ii),np.array(MK[ii]),z,cx,cy,540,880,ciem=cm,dep=dep,mood=mood)
+    cx,cy=HD[ii]; f_=T.get(ii); mk_=np.array(MK[ii]); return KV['komp'](f_,mk_,z,cx,cy,540,880,ciem=cm,dep=dep,mood=mood,sw=SV(f_,mk_))
 def frame(i):
     t=i/FPS
     if t>=END: return PL.plansza('XA',t-END,i)
