@@ -596,3 +596,8 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 ## 31.12.2026 15:35
 - 3 Shorty z 31.12 WGRANE i w playliście Shorts: 12.01 HiWYGwx_Saw, 13.01 6lPeUav-9ZQ, 24.01 wQUjbJOHZ7g. Rolka „głód” 31.12 wyszła na YT, FB, IG, TikTok.
 - NAGRYWANIE: Marek przechodzi z kamerki internetowej na iPhone 17 Pro Max (tylny aparat, 4K 30 kl., HDR wyłączone, bez OBS), odbiornik mikrofonu prosto do USB-C iPhone'a. Najpierw minuta próby w folderze vhs: sprawdzić obraz, światło, dźwięk z mikrofonu. Montaż dotąd na 50 kl./s – dostosować do 30.
+
+## 31.12.2026 18:00 – STAŁA ZASADA (Marek): KAŻDY nowy odcinek w dniu premiery także na Spotify i w innych aplikacjach podcastowych (przez RSS), bez pytania
+- Jak: po publikacji na YT uruchomić podcast-lista.yml, mp3 z gotowego filmu (mono 96 kb/s) do www/podcast/<id>.mp3, dopisać w podcast.json, `python3 narzedzia/podcast.py`, `python3 build.py`, commit BEZ [skip ci]. Bez Shortów.
+- Dodany odcinek 83MkmobFCEA (64. w RSS). 5.01 po 18:00 dodać 227DCEe4q6I z /home/claude/benzo2/pelny.mp4.
+- W podcaście nadal brakuje: kBG78TKmBzw, AsCLTkM6bQg, R3vpCivqu_I, F0Sbr1xoqYs (brak pliku dźwiękowego).
