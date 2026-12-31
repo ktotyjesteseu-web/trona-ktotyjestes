@@ -589,6 +589,6 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - STARE, zdjęte z terminu, prywatne, NIE PUBLIKOWAĆ: luA4wWa2dL0, aEb6kAmq6Ug, HT1v6NCZ0NA, LoHCcMykGEE, ejwI7d4LZbY (Marek może je skasować).
 - STAŁE: światło studyjne (svet.py) używać w kolejnych odcinkach. Pełny render ok. 28 min.
 
-## 31.12.2026 9:25 – partia YouTube 31.12 ZROBIONA (wg listy z 30.12; stare przypomnienie z 27.12 z innymi datami pominięte)
-- 12.01 tt-07 (5e22b4de), 13.01 detoks-9 (bd176b5b), 24.01 tt-06 (aed25b5d), 15:00, w playliście Shorts. Następna partia 1.01: 14, 15 i 16.01.
+## 31.12.2026 9:25 – partia YouTube 31.12 WYSŁANA Z vidIQ, NIEPOTWIERDZONA (YouTube chwilowo ogranicza wgrania, vidIQ ponawia sam; NIE publikować drugi raz, najpierw status) (wg listy z 30.12; stare przypomnienie z 27.12 z innymi datami pominięte)
+- 12.01 tt-07 (5e22b4de), 13.01 detoks-9 (bd176b5b), 24.01 tt-06 (aed25b5d), 15:00. Po wgraniu: youtube-shorty.yml dry=0. Następna partia 1.01: 14, 15 i 16.01.
 - Post HALT wyszedł na FB 31.12 8:01. Buffer: doszło potknięcie FB 1.01.
