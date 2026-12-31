@@ -605,3 +605,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 ## 31.12.2026 18:05 – Strona: znak zapytania w tle
 - Marek zgłosił kolizję „?” z tekstem. Przyczyna: rozszerzenie trybu ciemnego w jego Safari zmieniało ciemny znak na biały. Teraz to obrazek www/assets/znak.webp (złoty, rozmyty „pod wodą”, za tekstem) + meta color-scheme dark i darkreader-lock.
 - 18:10: stopka strony: „Tematy” jako kafelki w dwóch kolumnach ze złotą strzałką, ikony rozłożone równo (prośba Marka).
+- 31.12 18:15 STATYSTYKI (bez laptopa: statystyki.yml + Windsor searchconsole działa). Licznik 25–31.12: 33 wejścia, 47 odsłon (FB 16, YT 9, Google 6, bezp. 2); 28.12: 16, 29.12: 8, 30.12: 1, 31.12: 4. Google 23–29.12: 122 wyświetlenia, 2 kliknięcia (16–22.12: 77 i 4). Brevo lista 4: 1 osoba, lista 7: 0.
