@@ -592,3 +592,7 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 ## 31.12.2026 9:25 – partia YouTube 31.12 WYSŁANA Z vidIQ, NIEPOTWIERDZONA (YouTube chwilowo ogranicza wgrania, vidIQ ponawia sam; NIE publikować drugi raz, najpierw status) (wg listy z 30.12; stare przypomnienie z 27.12 z innymi datami pominięte)
 - 12.01 tt-07 (5e22b4de), 13.01 detoks-9 (bd176b5b), 24.01 tt-06 (aed25b5d), 15:00. Po wgraniu: youtube-shorty.yml dry=0. Następna partia 1.01: 14, 15 i 16.01.
 - Post HALT wyszedł na FB 31.12 8:01. Buffer: doszło potknięcie FB 1.01.
+
+## 31.12.2026 15:35
+- 3 Shorty z 31.12 WGRANE i w playliście Shorts: 12.01 HiWYGwx_Saw, 13.01 6lPeUav-9ZQ, 24.01 wQUjbJOHZ7g. Rolka „głód” 31.12 wyszła na YT, FB, IG, TikTok.
+- NAGRYWANIE: Marek przechodzi z kamerki internetowej na iPhone 17 Pro Max (tylny aparat, 4K 30 kl., HDR wyłączone, bez OBS), odbiornik mikrofonu prosto do USB-C iPhone'a. Najpierw minuta próby w folderze vhs: sprawdzić obraz, światło, dźwięk z mikrofonu. Montaż dotąd na 50 kl./s – dostosować do 30.
