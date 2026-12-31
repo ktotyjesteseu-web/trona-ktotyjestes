@@ -141,11 +141,17 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
 
 /* Stopka */
 .site-foot{background:#050505;border-top:1px solid var(--line);padding:3rem 0 2rem;font-size:1.02rem;color:var(--muted)}
-.foot-grid{display:grid;gap:2rem;grid-template-columns:2fr 1fr 1fr}
+.foot-grid{display:grid;gap:2rem 3rem;grid-template-columns:1.2fr 1.5fr auto}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
 .site-foot h3{font-size:1.2rem;color:var(--text)}
 .site-foot ul{list-style:none;padding:0}
 .site-foot a{color:var(--text)}
+.foot-links{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.9rem 0 0}
+.foot-links li{margin:0;display:flex}
+.site-foot .foot-links a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.1rem;padding:.55rem .9rem;background:var(--bg2);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600;line-height:1.25;transition:border-color .15s,background .15s}
+.site-foot .foot-links a::after{content:"›";color:var(--accent);font-size:1.4em;line-height:1}
+.site-foot .foot-links a:hover,.site-foot .foot-links a:focus-visible{border-color:var(--accent);background:var(--bg3)}
+@media (max-width:760px){.site-foot .socials{justify-content:space-between;flex-wrap:nowrap;gap:.4rem}}
 .legal{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.95rem}
 
 .socials{display:flex;gap:.8rem;flex-wrap:wrap;margin:.4rem 0 0}

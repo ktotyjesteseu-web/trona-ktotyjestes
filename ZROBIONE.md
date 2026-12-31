@@ -604,3 +604,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 
 ## 31.12.2026 18:05 – Strona: znak zapytania w tle
 - Marek zgłosił kolizję „?” z tekstem. Przyczyna: rozszerzenie trybu ciemnego w jego Safari zmieniało ciemny znak na biały. Teraz to obrazek www/assets/znak.webp (złoty, rozmyty „pod wodą”, za tekstem) + meta color-scheme dark i darkreader-lock.
+- 18:10: stopka strony: „Tematy” jako kafelki w dwóch kolumnach ze złotą strzałką, ikony rozłożone równo (prośba Marka).

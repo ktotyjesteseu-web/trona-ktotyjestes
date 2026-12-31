@@ -231,7 +231,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
         <p>Marek Środziński · wsparcie w wychodzeniu z uzależnień, depresji i kryzysu. Szczecin i online.</p>
         <p>{contact_line()}</p>
       </div>
-      <div><h3>Tematy</h3><ul>{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV[:5])}<li><a href="/grupa-wsparcia/">Grupa wsparcia</a></li><li><a href="/blog/">Blog</a></li><li><a href="/jak-pracuje/#pytania">Częste pytania</a></li></ul></div>
+      <div><h3>Tematy</h3><ul class="foot-links">{"".join(f'<li><a href="{h}">{l}</a></li>' for h, l in NAV[:5])}<li><a href="/grupa-wsparcia/">Grupa wsparcia</a></li><li><a href="/blog/">Blog</a></li><li><a href="/jak-pracuje/#pytania">Częste pytania</a></li></ul></div>
       <div><h3>Obserwuj</h3><ul class="socials">{social}</ul></div>
     </div>
     <p class="legal">Spotkania to wsparcie i psychoedukacja, nie leczenie ani psychoterapia. Nie zastępują pomocy lekarza.
