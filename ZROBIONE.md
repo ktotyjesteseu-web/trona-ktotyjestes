@@ -601,3 +601,6 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - Jak: po publikacji na YT uruchomić podcast-lista.yml, mp3 z gotowego filmu (mono 96 kb/s) do www/podcast/<id>.mp3, dopisać w podcast.json, `python3 narzedzia/podcast.py`, `python3 build.py`, commit BEZ [skip ci]. Bez Shortów.
 - Dodany odcinek 83MkmobFCEA (64. w RSS). 5.01 po 18:00 dodać 227DCEe4q6I z /home/claude/benzo2/pelny.mp4.
 - W podcaście nadal brakuje: kBG78TKmBzw, AsCLTkM6bQg, R3vpCivqu_I, F0Sbr1xoqYs (brak pliku dźwiękowego).
+
+## 31.12.2026 18:05 – Strona: znak zapytania w tle
+- Marek zgłosił kolizję „?” z tekstem. Przyczyna: rozszerzenie trybu ciemnego w jego Safari zmieniało ciemny znak na biały. Teraz to obrazek www/assets/znak.webp (złoty, rozmyty „pod wodą”, za tekstem) + meta color-scheme dark i darkreader-lock.

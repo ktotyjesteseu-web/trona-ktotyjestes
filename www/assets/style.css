@@ -70,7 +70,8 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 /* Hero */
 .hero{padding-top:clamp(3rem,8vw,6rem);position:relative;overflow:hidden}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero:not(.about-bg)::after{content:"?";position:absolute;right:-2vw;top:-4vw;font:400 clamp(16rem,40vw,34rem)/1 var(--head);color:#1a1a1a;z-index:-1;pointer-events:none}
+.hero:not(.about-bg)::after{content:"";position:absolute;right:-1vw;top:0;width:clamp(15rem,34vw,31rem);aspect-ratio:3/4;background:url(/assets/znak.webp?v=1) center/contain no-repeat;z-index:-1;pointer-events:none}
+@media(max-width:700px){.hero:not(.about-bg)::after{opacity:.65;right:-3rem}}
 .hero .wrap{position:relative;z-index:1}
 .trust{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:2.2rem;color:var(--muted);font-weight:700;padding:0;list-style:none}
 .trust li::before{content:"■ ";color:var(--accent)}

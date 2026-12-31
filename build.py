@@ -192,7 +192,7 @@ def page(path, title, description, body, schema=None, active=None, noindex=False
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 {"<meta name=robots content=noindex>" if noindex else f'<link rel="canonical" href="{canonical}">'}
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#0b0b0b"><meta name="color-scheme" content="dark"><meta name="darkreader-lock">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="KTO TY JESTEŚ?">
