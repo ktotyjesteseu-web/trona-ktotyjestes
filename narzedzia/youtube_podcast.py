@@ -26,8 +26,6 @@ def pokaz():
             for x in L: print("  ",x["snippet"]["position"],x["contentDetails"]["videoId"],x["status"]["privacyStatus"],x["snippet"]["title"])
     return {p["id"]:p for p in P}
 P=pokaz()
-import base64
-print("STARA64",base64.b64encode(urllib.request.urlopen(f"https://i.ytimg.com/pl_c/{C['playlista']}/studio_square_thumbnail.jpg").read()).decode())
 if os.environ.get("USTAW")=="1":
     pid=C["playlista"]; p=P[pid]
     sn={"title":C["tytul"],"description":C["opis"],"defaultLanguage":"pl"}
