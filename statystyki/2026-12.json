@@ -60,5 +60,24 @@
    "/jak-pracuje/23zapisy": 2,
    "/pije-i-nie-chce-sie-leczyc/": 1
   }
+ },
+ "2026-12-30": {
+  "wejscia": {
+   "Facebook": 1
+  },
+  "odslony": {
+   "/sylwester-bez-alkoholu/": 1
+  }
+ },
+ "2026-12-31": {
+  "wejscia": {
+   "Facebook": 2,
+   "YouTube": 2
+  },
+  "odslony": {
+   "/metoda-halt/": 2,
+   "/jak-pracuje/": 1,
+   "/": 1
+  }
  }
 }
