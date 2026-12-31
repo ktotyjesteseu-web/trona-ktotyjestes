@@ -6,8 +6,14 @@ import youtube_opisy as y
 API=y.API; t=y.access_token(); C=json.load(open("plany/yt-podcast.json")) if os.path.exists("plany/yt-podcast.json") else {}
 def pobierz(u):
     try: return y.req(u,token=t)
-    except urllib.error.HTTPError as e: return {"BLAD":e.code,"tresc":e.read().decode()[:400]}
-def obraz(pid): return pobierz(API+f"playlistImages?part=snippet&parent=playlists%2F{pid}") if False else pobierz(API+f"playlistImages?part=snippet&playlistId={pid}")
+    except RuntimeError as e: return {"BLAD":1,"tresc":str(e)}
+def obraz(pid):
+    w={}
+    for u in (f"parent=channels/UCNusieepc7t_GyHy7hBfenw/playlists/{pid}",f"parent={pid}",f"parent=playlists/{pid}"):
+        w=pobierz(API+"playlistImages?part=snippet&"+u)
+        if "BLAD" not in w: return w
+        print("PROBA",u,w["tresc"].replace(chr(10)," ")[:300])
+    return w
 def pokaz():
     P=y.req(API+"playlists?part=snippet,status,contentDetails&mine=true&maxResults=50",token=t)["items"]
     for p in P:
