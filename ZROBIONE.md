@@ -582,3 +582,9 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 ## 31.12.2026 1:00 – „Kiedy to minie?”: POPRAWKA ŚWIATŁA (uwaga Marka: „jestem mocno prześwietlony”)
 - Nowe światło studyjne: narzedzia/odcinek2/svet.py (siatka twarzy) + kam.py, film.py. Próbka 40 s wysłana, CZEKA NA „TAK”. Dopiero potem pełny render (2 części, ok. 30 min) i 4 rolki (też prześwietlone).
 - Film na YouTube (luA4wWa2dL0) i rolki (aEb6kAmq6Ug, HT1v6NCZ0NA, LoHCcMykGEE, ejwI7d4LZbY) mają STARE światło. Pliku na YouTube nie da się podmienić: nowe wgranie = nowy link, zdjąć stare z terminu, poprawić linki (Buffer, posty_social.json, plany/benzo2-rolki.json), ustawić od nowa planszę, karty, test A/B i reklamy w Studio (laptop).
+
+## 31.12.2026 2:00 – NOWE ŚWIATŁO WSZĘDZIE, zatwierdzone przez Marka („Dużo lepiej – popraw całość i ogarnij publikację”). WAŻNE NOWE ID (zastępują wszystkie wcześniejsze):
+- FILM „Kiedy to minie?”: https://youtu.be/227DCEe4q6I, 5.01 18:00. Playlisty, nowa miniatura, ekran końcowy, karty 6:50 i 8:49, test A/B 3 tytułów, reklamy – USTAWIONE. 5.01 po 18:00: sprawdzić, czy test ruszył, przypiąć komentarz, dodać link w opisie 83MkmobFCEA.
+- ROLKI 15:00: 6.01 yUYDREzPNDg, 7.01 k3moGxdmsxU, 8.01 6mtaJnKYFps, 9.01 qc4tswhHuGY (w playliście Shorts). Pliki www/rolki/benzo2-*-v2.mp4. Buffer: 7 wpisów podmienionych na nowe wideo i link; 6.01 FB+IG, 7.01 TikTok, 8.01 FB+IG dojdą same.
+- STARE, zdjęte z terminu, prywatne, NIE PUBLIKOWAĆ: luA4wWa2dL0, aEb6kAmq6Ug, HT1v6NCZ0NA, LoHCcMykGEE, ejwI7d4LZbY (Marek może je skasować).
+- STAŁE: światło studyjne (svet.py) używać w kolejnych odcinkach. Pełny render ok. 28 min.
