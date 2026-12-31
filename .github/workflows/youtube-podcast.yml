@@ -1,0 +1,17 @@
+name: YouTube – podcast (tytuł, opis, okładka; ręcznie)
+on:
+  workflow_dispatch:
+    inputs:
+      ustaw: {description: "1 = zapisz zmiany, puste = podgląd", default: ""}
+concurrency: youtube-api
+jobs:
+  podcast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          USTAW: ${{ github.event.inputs.ustaw }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 narzedzia/youtube_podcast.py
