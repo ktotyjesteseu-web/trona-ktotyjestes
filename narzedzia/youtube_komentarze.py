@@ -7,7 +7,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from youtube_opisy import req, access_token, API, Limit
 
 KANAL = "UCNusieepc7t_GyHy7hBfenw"
-FILMY = os.environ.get("FILMY", "xZNmkZQ0JbM,J4l-YFJLg5Y,dN1UvUwC-Po,9crGaUYsWm4,0YNHFV71H8E").split(",")
+FILMY = [f for f in os.environ.get("FILMY", "").split(",") if f.strip()]
+if not FILMY:  # domyślnie wszystkie pełne odcinki (podcast_odcinki.json)
+    FILMY = [o["id"] for o in json.load(open("podcast_odcinki.json", encoding="utf-8"))]
 TRYB = os.environ.get("TRYB", "pobierz")
 os.makedirs("komentarze", exist_ok=True)
 
