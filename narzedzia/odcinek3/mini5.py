@@ -38,7 +38,7 @@ e=np.clip(q[...,0]-cv2.GaussianBlur(cv2.warpAffine(Q,np.float32([[1,0,-15],[0,1,
 im=(bg*(1-q)+Af*q); im*=(1-.55*np.clip((yy-800)/330,0,1)**1.4)[...,None]; im=im.clip(0,255).astype(np.uint8)
 s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s)
 top=70 if VAR=='A' else 52
-rr(c,80,top,470,88,14); c.set_source_rgba(*Y_,1); c.fill(); tx(c,"SUCHY STYCZEŃ",315,top+63,58,(.04,.04,.04),1,sp=4,mx=440)
+rr(c,80,top,470,88,14); c.set_source_rgba(*Y_,1); c.fill(); tx(c,"BEZ ALKOHOLU",315,top+63,58,(.04,.04,.04),1,sp=4,mx=440)
 if VAR=='A': tx(c,"30 DNI",74,535,400,TXT,1,-1,mx=915); tx(c,"I CO DALEJ?",74,850,300,Y_,1,-1,mx=915); tx(c,"KTO TY JESTEŚ",228,1020,58,TXT,1,-1); font(c,"Anton",58); tx(c,"?",228+tw(c,"KTO TY JESTEŚ",1)+2,1020,58,Y_,1,-1)
 else:
     tx(c,"KIEDY TO",74,440,300,TXT,1,-1,mx=940); tx(c,"MINIE?",74,800,370,Y_,1,-1,mx=930)

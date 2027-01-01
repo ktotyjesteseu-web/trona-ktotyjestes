@@ -5,7 +5,7 @@ L=[]
 for t,x in R_: q=int(m(t)); L.append(f"{q//60}:{q%60:02d} {x}")
 d=f"""👉 Bezpłatna, 15-minutowa rozmowa ze mną: https://ktotyjestes.eu/zapisy
 
-30 dni bez alkoholu: dlaczego suchy styczeń może być pułapką i co zrobić 31. dnia? Mówię o „od poniedziałku nie piję”, o trzech pytaniach, które mówią więcej niż liczba dni, i o czterech rzeczach, które możesz zacząć dziś. Na końcu opowiadam o jednym poniedziałku. Moim.
+Co daje 30 dni bez alkoholu i dlaczego najważniejszy jest 31. dzień? Miesiąc bez picia może coś zmienić. Może też być tylko dowodem, że „nie mam problemu”. Mówię o „od poniedziałku nie piję”, o trzech pytaniach, które mówią więcej niż liczba dni, i o czterech rzeczach, które możesz zacząć dziś. Na końcu opowiadam o jednym poniedziałku. Moim.
 
 ⚠️ Jeśli pijesz codziennie i dużo, nie odstawiaj alkoholu nagle ani sam. Zacznij od lekarza. Drgawki, majaczenie, utrata przytomności: dzwoń 112.
 
@@ -26,8 +26,8 @@ Andrzej z filmu jest postacią wymyśloną. Nie jestem lekarzem. Ten film to moj
 Jeśli jesteś w kryzysie, zadzwoń na telefon zaufania dla dorosłych 116 123, a przy zagrożeniu życia pod 112.
 Więcej: https://ktotyjestes.eu
 
-#alkohol #suchystyczeń #niepiję
+#alkohol #30dnibezalkoholu #trzeźwość
 """
 open('opis.txt','w').write(d)
-tg="30 dni bez alkoholu,suchy styczeń,miesiąc bez alkoholu,jak przestać pić,jak przestać pić alkohol,od poniedziałku nie piję,postanowienia noworoczne alkohol,co daje miesiąc bez alkoholu,dry january po polsku,czy jestem alkoholikiem,uzależnienie od alkoholu,efekty niepicia alkoholu,nawrót alkoholowy,mąż pije,jak nie wrócić do picia,trzeźwość,życie bez alkoholu,Marek Środziński,Kto ty jesteś"
+tg="30 dni bez alkoholu,co daje 30 dni bez alkoholu,wyzwanie 30 dni bez alkoholu,miesiąc bez alkoholu,jak przestać pić,jak przestać pić alkohol,jak przestać chcieć pić,przestałem pić,nie piję alkoholu,czy jestem alkoholikiem,co się stanie gdy przestaniesz pić alkohol,suchy styczeń,dry january,od poniedziałku nie piję,alkoholizm,uzależnienie od alkoholu,Marek Środziński,Kto ty jesteś"
 open('tagi.txt','w').write(tg); print(len(tg)); print('\n'.join(L))
