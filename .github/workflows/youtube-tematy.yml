@@ -1,0 +1,21 @@
+name: YouTube – badanie tematów (ręcznie, tylko odczyt)
+on:
+  workflow_dispatch:
+    inputs:
+      hasla: {description: "hasła do podpowiedzi |", default: ""}
+      szukaj: {description: "zapytania o filmy |", default: ""}
+      dni: {description: "z ilu dni", default: "365"}
+concurrency: youtube-api
+jobs:
+  tematy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          HASLA: ${{ github.event.inputs.hasla }}
+          SZUKAJ: ${{ github.event.inputs.szukaj }}
+          DNI: ${{ github.event.inputs.dni }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 narzedzia/youtube_tematy.py
