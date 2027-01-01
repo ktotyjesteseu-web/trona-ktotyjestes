@@ -623,3 +623,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 ## 1.01.2027 – komentarze YouTube
 - youtube-komentarze.yml i narzedzia/youtube_komentarze.py: domyślnie pobierają komentarze ze WSZYSTKICH pełnych odcinków z podcast_odcinki.json (68), nie z 5 filmów.
 - Pobrano 75 komentarzy bez odpowiedzi. Propozycje: komentarze/propozycje_2027-01-01.json. Czekają na akceptację Marka. PILNE (Marek sam): 53, 59, 64. Proponowane pominięcie: 16, 55, 62.
+- 1.01 11:25: 83MkmobFCEA na Spotify JEST (widziane w panelu 31.12). Apple Podcasts NIESPRAWDZONE (brak zgody na otwarcie itunes lookup); RSS 200, odcinek w kanale. Życzenia 1.01 wyszły 10:04–10:07 na FB, TikTok, IG; rolka 15:00 czeka na 3 kanałach.
