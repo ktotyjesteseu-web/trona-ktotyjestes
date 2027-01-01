@@ -288,8 +288,12 @@
   "PLP8G-KWnPecH2LDv4hqF7zg_oz69ywW3O": {
    "tytul": "KTO TY JESTEŚ? – Marek Środziński",
    "stan": "public",
-   "ile": 70,
+   "ile": 71,
    "el": [
+    [
+     "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy5EQkE3RTJCQTJEQkFBQTcz",
+     "y75j5Xpi0q8"
+    ],
     [
      "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy43QzNCNkZENzIyMDY2MjZB",
      "227DCEe4q6I"
@@ -742,7 +746,7 @@
   "PLP8G-KWnPecFj2vAfBMrZSaxvnubrev_N": {
    "tytul": "Shorts",
    "stan": "public",
-   "ile": 133,
+   "ile": 136,
    "el": [
     [
      "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi41NkI0NEY2RDEwNTU3Q0M2",
@@ -1275,6 +1279,18 @@
     [
      "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi42RDgxQ0M2OUIwREZCNjZF",
      "6lPeUav-9ZQ"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi40MzEwNkU4RUE0MjhBRjg4",
+     "hDEbN9VVZ1w"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi5DODY2Qzc5Mzc1QkZEQ0NF",
+     "wsiB6dppN_Y"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi44NzQ1OTI1OUFFM0NFRTc5",
+     "BiyHLkIej84"
     ]
    ]
   },
@@ -1300,7 +1316,7 @@
   "PLP8G-KWnPecEmXH7K7Vw4754Lr2aklFTu": {
    "tytul": "Jak przestać pić – alkoholizm krok po kroku",
    "stan": "public",
-   "ile": 25,
+   "ile": 26,
    "el": [
     [
      "UExQOEctS1duUGVjRW1YSDdLN1Z3NDc1NExyMmFrbEZUdS45NzUwQkI1M0UxNThBMkU0",
@@ -1375,6 +1391,10 @@
      "oG-kazzB9IQ"
     ],
     [
+     "UExQOEctS1duUGVjRW1YSDdLN1Z3NDc1NExyMmFrbEZUdS5DNzE1RjZEMUZCMjA0RDBB",
+     "XRoxPSYxWAM"
+    ],
+    [
      "UExQOEctS1duUGVjRW1YSDdLN1Z3NDc1NExyMmFrbEZUdS4yMDhBMkNBNjRDMjQxQTg1",
      "ewg3aHDaKWM"
     ],
@@ -1399,16 +1419,17 @@
      "9w0wRMKHNgA"
     ],
     [
-     "UExQOEctS1duUGVjRW1YSDdLN1Z3NDc1NExyMmFrbEZUdS5DNzE1RjZEMUZCMjA0RDBB",
-     "XRoxPSYxWAM"
+     "UExQOEctS1duUGVjRW1YSDdLN1Z3NDc1NExyMmFrbEZUdS43MTI1NDIwOTMwQjIxMzNG",
+     "y75j5Xpi0q8"
     ]
    ]
   }
  },
  "dodac": [
-  "hDEbN9VVZ1w",
-  "wsiB6dppN_Y",
-  "BiyHLkIej84"
+  "Dy3qf7NlbXw",
+  "hkPOg6Mbru8",
+  "BMP-ezdsjAQ",
+  "GG7K5OKTb18"
  ],
  "zdjac": []
 }
