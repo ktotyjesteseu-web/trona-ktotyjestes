@@ -619,3 +619,7 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - !!! TERMIN 31.01.2027: YouTube – w Studio (Zarabianie) trzeba ZAAKCEPTOWAĆ nowe warunki programu partnerskiego, inaczej polski kanał może stracić pełne zarabianie (support.google.com/youtube/answer/72851). Robi/zatwierdza Marek, najlepiej 5.01 przy laptopie (Brave z kontem kanału).
 - 1.01 1:58 KANAŁ ANGIELSKI – pomysł: osobny kanał, Marek mówi sam po angielsku (czuje się swobodnie), próba luty: 3 filmy (Kiedy to minie / lęk / co pomogło) + rolki, ocena po 60 dniach. Od 1.02.2027 próg reklam dla NOWYCH kanałów: 1000 sub + 8000 h (było 4000). Ruch teraz: PL 39 991, DE 184, GB 113 (od 1.10). Czeka na decyzję.
 - 1.01 9:20: PARTIA YOUTUBE 1.01 ZROBIONA (15:00, playlista Shorts): 14.01 wsiB6dppN_Y, 15.01 BiyHLkIej84, 16.01 hDEbN9VVZ1w. Zostało: 2.01 → 17, 18, 19.01; 3.01 → 20.01. Stary Short 11.01 był już zdjęty 29.12.
+
+## 1.01.2027 – komentarze YouTube
+- youtube-komentarze.yml i narzedzia/youtube_komentarze.py: domyślnie pobierają komentarze ze WSZYSTKICH pełnych odcinków z podcast_odcinki.json (68), nie z 5 filmów.
+- Pobrano 75 komentarzy bez odpowiedzi. Propozycje: komentarze/propozycje_2027-01-01.json. Czekają na akceptację Marka. PILNE (Marek sam): 53, 59, 64. Proponowane pominięcie: 16, 55, 62.
