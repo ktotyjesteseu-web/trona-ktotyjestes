@@ -286,17 +286,13 @@
    ]
   },
   "PLP8G-KWnPecH2LDv4hqF7zg_oz69ywW3O": {
-   "tytul": "KTO TY JESTEŚ?",
+   "tytul": "KTO TY JESTEŚ? – Marek Środziński",
    "stan": "public",
-   "ile": 71,
+   "ile": 70,
    "el": [
     [
      "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy43QzNCNkZENzIyMDY2MjZB",
      "227DCEe4q6I"
-    ],
-    [
-     "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy42RTNCOEMxREI3Q0VDMjU2",
-     "luA4wWa2dL0"
     ],
     [
      "UExQOEctS1duUGVjSDJMRHY0aHFGN3pnX296Njl5d1czTy40MDNEMzA0QTBFRThFMzBE",
@@ -746,7 +742,7 @@
   "PLP8G-KWnPecFj2vAfBMrZSaxvnubrev_N": {
    "tytul": "Shorts",
    "stan": "public",
-   "ile": 130,
+   "ile": 133,
    "el": [
     [
      "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi41NkI0NEY2RDEwNTU3Q0M2",
@@ -1267,6 +1263,18 @@
     [
      "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi5FQjcyRDZBMEMyNTY3OTdE",
      "k3moGxdmsxU"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi44REI4QUZDRDI5MDc4Q0NF",
+     "HiWYGwx_Saw"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi40ODU2MTBGM0M5MkIwQzU0",
+     "wQUjbJOHZ7g"
+    ],
+    [
+     "UExQOEctS1duUGVjRmoydkFmQk1yWlNheHZudWJyZXZfTi42RDgxQ0M2OUIwREZCNjZF",
+     "6lPeUav-9ZQ"
     ]
    ]
   },
@@ -1398,9 +1406,9 @@
   }
  },
  "dodac": [
-  "HiWYGwx_Saw",
-  "wQUjbJOHZ7g",
-  "6lPeUav-9ZQ"
+  "hDEbN9VVZ1w",
+  "wsiB6dppN_Y",
+  "BiyHLkIej84"
  ],
  "zdjac": []
 }
