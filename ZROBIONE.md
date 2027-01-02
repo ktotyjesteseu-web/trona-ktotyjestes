@@ -644,3 +644,4 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - 2.01 9:35: PARTIA YOUTUBE 2.01 ZROBIONA (3/3, 15:00, playlista Shorts): 17.01 pqjupDZCW9I, 18.01 bqDueLWB9TY, 19.01 pnbagkY1VE4. Zostało: 3.01 → 20.01 (249c5a7a-22b4-49d7-bb2e-7b5858cd051d).
 - 1.01: wtyczka TokenEconomizer zainstalowana w środowisku czatu, toolprune=propose globalnie (Marek: „Niech pyta”).
 - 2.01 10:40: MAREK: film o WYSOKOFUNKCJONUJĄCYM ALKOHOLIKU JUŻ JEST: pll5iCJKlBI „Idealne życie, ukryty nałóg. Jak wygląda alkoholizm z klasą?” (20.09.2026). NIE PROPONOWAĆ. ZASADA: przed każdą propozycją tematu sprawdzić listę filmów w podcast_odcinki.json. „Pierwszy rok bez alkoholu” też już jest (HJQ9u3gkfZI, 2023).
+- 2.01 11:00: NASTĘPNY FILM: „Dorosły syn pije i Cię nie szanuje?” (19.01 18:00). Scenariusz plany/dorosly-syn-tekst.txt, PDF wysłany Markowi, CZEKA NA „TAK”. Szczegóły: plany/dorosly-syn-zrodla.md. Potem propozycja: pregabalina 26.01.
