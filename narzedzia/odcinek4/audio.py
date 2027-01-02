@@ -2,10 +2,10 @@ from plan import *
 import subprocess,wave
 SR=48000
 def rd(f,af=None): return np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f,*(["-af",af] if af else []),"-ac","2","-ar",str(SR),"-f","f32le","-"]),np.float32).reshape(-1,2).astype(np.float64)
-v=rd('v48.wav')
+v=rd('n1.wav')
 g_=np.repeat(np.convolve(np.pad(on.astype(float),4,'edge'),np.ones(9)/9,'valid'),480); g_=np.pad(g_,(0,max(0,len(v)-len(g_))))[:len(v)]; v*=(.02+.98*g_)[:,None]
 W_w=wave.open('gate.wav','wb'); W_w.setnchannels(2);W_w.setsampwidth(2);W_w.setframerate(SR);W_w.writeframes((v*32767).clip(-32768,32767).astype('<i2').tobytes());W_w.close()
-v=rd('gate.wav',"highpass=f=65,equalizer=f=420:t=q:w=1.1:g=-2.5,equalizer=f=3200:t=q:w=1.1:g=3,equalizer=f=9000:t=q:w=.8:g=2,acompressor=threshold=-24dB:ratio=2.6:attack=10:release=160:makeup=1,deesser=i=0.3")
+v=rd('gate.wav',"highpass=f=60,equalizer=f=130:t=q:w=.9:g=4.5,equalizer=f=430:t=q:w=1:g=-3,equalizer=f=3000:t=q:w=.9:g=1.5,acompressor=threshold=-24dB:ratio=2:attack=15:release=200:makeup=1,deesser=i=0.25")
 N=int(DUR*SR); o=np.zeros((N,2)); fd=int(.006*SR); ram=np.linspace(0,1,fd)[:,None]
 for a,b,q in SEG:
     x=v[int(a*SR):int(b*SR)].copy(); x[:fd]*=ram; x[-fd:]*=ram[::-1]; i=round(q*SR); o[i:i+len(x)]+=x[:N-i]

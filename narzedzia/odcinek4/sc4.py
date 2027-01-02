@@ -195,7 +195,7 @@ def uchylone(u,d,C):
     f.add(t,24,.4); return fin(f)
 def kapcie(u,d,C):
     """rodzic u sasiadki w kapciach, w domu syn"""
-    f=tlo('w'); a,b,e=C[:3]; 
+    f=tlo('w'); a,b=C[:2]; 
     f.add(lambda c:(dom(c,560,FL,760,640,GL,.8,7),dom(c,1380,FL,760,640,MUT,.6,7),c.rectangle(1200,FL-330,150,150),c.set_source_rgba(1,.82,.4,.35+.2*(sin(u*9)>.7)),c.fill(),P(c,MUT,.8,5),c.rectangle(1200,FL-330,150,150),c.stroke(),P(c,GL,.9,8),c.move_to(430,FL-116),c.line_to(590,FL-116),c.move_to(440,FL-112),c.line_to(440,FL),c.move_to(580,FL-112),c.line_to(580,FL),c.move_to(438,FL-116),c.line_to(425,FL-280),c.stroke()),22,.35)
     f.people(lambda c: R.sit(c,500,FL,420,1,None,.5),GL,1); f.people(lambda c: fig(c,1500,FL,440,hands=((-1,(1410,FL-250)),(1,None))),AMB,1); k=eo(u,b,b+.3)
     def t(c):
@@ -203,8 +203,12 @@ def kapcie(u,d,C):
         butelka(c,1408,FL-236,120,AMB,1,.5); tx(c,"U SĄSIADKI, W KAPCIACH",560,FL+110,62,GL,k); tx(c,"U CIEBIE",1380,FL+110,62,AMB,k); wj(c,"KTO MA WTEDY WYJŚĆ Z DOMU?",W/2,150,104,TXT,eo(u,a,a+.3))
     f.add(t,22,.35); return fin(f)
 def nakaz(u,d,C):
+    z=ss(u,C[2]-.5,C[2])
+    if 0<z<1: return cv2.addWeighted(_nakaz(u,d,C,0.),1-z,_nakaz(u,d,C,1.),z,0)
+    return _nakaz(u,d,C,z)
+def _nakaz(u,d,C,z):
     """policja nakazuje opuscic; 14 dni"""
-    f=tlo('w'); a,b,e,g_=C[:4]; z=ss(u,e-.5,e)
+    f=tlo('w'); a,b,e,g_=C[:4]
     if z<1:
         k=1-z; X=560; q=ss(u,b-.2,e-.2); x=lerp(620,1560,q)
         bl=.5+.5*sin(u*8); f.add(lambda c:(c.rectangle(0,0,W/2,H),c.set_source_rgba(.15,.3,1,.07*bl*k),c.fill(),c.rectangle(W/2,0,W/2,H),c.set_source_rgba(1,.15,.1,.06*(1-bl)*k),c.fill(),dom(c,X,FL,760,640,GL,k,8)),0)
