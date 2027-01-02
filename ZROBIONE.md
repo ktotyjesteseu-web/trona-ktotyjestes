@@ -641,3 +641,5 @@ Kolejność w każdej partii: draft_get (termin nie może być null) → publish
 - PRZESUNIĘTE 15:00 (YouTube + social): detoks-9 i 6lPeUav-9ZQ na 25.01; tt-08 i wsiB6dppN_Y na 26.01; detoks-10 i BiyHLkIej84 na 27.01; tt-09 i hDEbN9VVZ1w na 28.01.
 - Kolejka sięga teraz 28.01: harmonogram buffer.yml usunąć dopiero, gdy wszystko do 28.01 jest w Bufferze.
 - Rolka o poradniku: 5.01 15:00 FB, IG, YouTube. Na TikToku wyszła już 26.12.
+- 2.01 9:35: PARTIA YOUTUBE 2.01 ZROBIONA (3/3, 15:00, playlista Shorts): 17.01 pqjupDZCW9I, 18.01 bqDueLWB9TY, 19.01 pnbagkY1VE4. Zostało: 3.01 → 20.01 (249c5a7a-22b4-49d7-bb2e-7b5858cd051d).
+- 1.01: wtyczka TokenEconomizer zainstalowana w środowisku czatu, toolprune=propose globalnie (Marek: „Niech pyta”).
